@@ -197,13 +197,118 @@ table.dt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:82
 .foot{text-align:center;color:var(--muted);font-size:11.5px;margin:26px 0 6px}
 .skel{height:120px;border-radius:var(--r);background:linear-gradient(90deg,var(--empty),var(--card2),var(--empty));background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
+
+/* ---- v2 additions ---- */
+.who{cursor:pointer}
+.who .motto{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .stl{font-size:11px;color:var(--muted)}
+.nb{font-size:10.5px;min-width:0}
+.goalchip{display:flex;align-items:center;gap:8px;margin:4px 0 10px;padding:9px 12px;border-radius:14px;background:var(--acc-soft);font-size:12.5px;color:var(--ink2);cursor:pointer}
+.goalchip b{color:var(--acc)}
+.gentle{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--vio-soft);color:var(--ink2);font-size:13px;line-height:1.9;border:1px solid var(--line)}
+.gentle b{color:var(--vio)}
+.cov{display:flex;gap:10px}
+.cov>div{flex:1;min-width:0}
+.cov .big{font-size:24px;font-weight:700;line-height:1.3}
+.cov .big small{font-size:13px;color:var(--muted);font-weight:500}
+.bar{height:8px;border-radius:4px;background:var(--empty);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.dots30{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin-top:6px}
+.dots30 i{height:6px;border-radius:3px;background:var(--empty)}
+.dots30 i.y{background:var(--good)}
+.goal{padding:9px 0;border-bottom:1px solid var(--line)}
+.goal:last-child{border-bottom:0}
+.goal .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.goal .r span{font-size:12px;color:var(--muted);white-space:nowrap}
+.hdrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lnk{border:0;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.minirow{display:flex;gap:8px;margin-top:10px}
+.minirow div{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:7px 10px;min-width:0}
+.minirow span{display:block;font-size:11px;color:var(--muted)}
+.minirow b{font-size:16px}
+/* day summary */
+.arc{display:flex;align-items:stretch;gap:6px;margin:6px 0 12px}
+.arc .s{flex:1;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 2px;min-width:0}
+.arc .s span{display:block;font-size:11px;color:var(--muted)}
+.arc .s b{font-size:18px;display:block;line-height:1.4}
+.arc .s em{font-style:normal;font-size:16px}
+.arc .s.na{opacity:.45}
+.kv{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.kv .k{color:var(--muted);font-size:12px;width:82px;flex-shrink:0}
+.kv .v{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--ink2)}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.refl div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.refl span{display:block;font-size:11px;color:var(--muted)}
+.refl b{font-size:13px;display:block;overflow-wrap:anywhere}
+.refl small{font-size:11px;color:var(--muted)}
+.refl .w2{grid-column:1/-1}
+/* family */
+.fam{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fam:last-child{border-bottom:0}
+.fam .m{flex:1;min-width:0}
+.fam .m b{display:block;font-size:13px}
+.fam .m span{font-size:11.5px;color:var(--muted)}
+.fam .e{text-align:left;font-size:13px;font-weight:700;white-space:nowrap}
+.insuf{margin-top:8px;padding:9px 12px;border-radius:12px;background:var(--empty);color:var(--muted);font-size:12.5px}
+/* narrative */
+.nar h4{font-size:14px;margin:16px 0 4px;color:var(--ink)}
+.nar h4:first-of-type{margin-top:4px}
+.nar p{font-size:13.5px;line-height:2;color:var(--ink2);margin-bottom:6px}
+.nar ol{margin:4px 22px 0 0;font-size:13.5px;line-height:2;color:var(--ink2)}
+.nar ol li{margin-bottom:6px}
+.nar b{color:var(--ink)}
+.stamp{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.cmpg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:720px){.cmpg{grid-template-columns:repeat(4,1fr)}}
+.cmpg .kpi .v{font-size:20px}
+/* growth */
+.lvl{display:flex;align-items:center;gap:16px}
+.lvl .badge-l{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--acc),var(--vio));color:#fff;display:grid;place-items:center;text-align:center;flex-shrink:0}
+.lvl .badge-l b{font-size:32px;line-height:1;display:block}
+.lvl .badge-l small{font-size:11px;opacity:.85}
+.lvl .r{flex:1;min-width:0}
+.bdg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:720px){.bdg{grid-template-columns:repeat(4,1fr)}}
+.bd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow);min-width:0}
+.bd .i{font-size:26px;line-height:1.3}
+.bd b{display:block;font-size:12.5px;margin-top:2px}
+.bd .st{font-size:11px;margin-top:4px;color:var(--muted)}
+.bd.lock .i{filter:grayscale(1);opacity:.4}
+.bd.lost{border-style:dashed}
+.bd.lost .i{filter:grayscale(.6);opacity:.6}
+.bd.got{border-color:var(--good)}
+.bd .bar{height:5px}
+/* sheet */
+.sbg{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.sbg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:90vh;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));z-index:51;transform:translateY(105%);transition:transform .25s ease;max-width:560px;margin:0 auto}
+.sheet{visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:16px;margin-bottom:12px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.fld input[type=text],.fld input[type=number]{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:15px;outline:none}
+.fld input:focus{border-color:var(--acc)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw button.on{border-color:var(--ink)}
+.prow{display:flex;align-items:center;gap:12px}
+.prow .av{width:56px;height:56px;border-radius:16px;font-size:22px}
+.btns{display:flex;gap:8px;margin-top:6px}
+.btn{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:14px;cursor:pointer;font-weight:700}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.s{flex:0 0 auto;padding:8px 12px;font-size:12.5px;font-weight:500}
+
+#kGr{grid-template-columns:repeat(3,1fr)}
+#kGr .kpi .v{font-size:20px}
+.nar ol{list-style:persian}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="av" id="av" title="تغییر عکس" onclick="document.getElementById('photoIn').click()">س</div>
-  <input type="file" id="photoIn" accept="image/*" hidden onchange="changePhoto(this)">
-  <div class="who"><h1>سینا بافتی</h1><p><span class="dot" id="dot"></span><span id="st">در حال بارگذاری…</span></p></div>
+  <div class="av" id="av" onclick="openProfile()">س</div>
+  <div class="who" onclick="openProfile()"><h1 id="pName">سینا بافتی</h1><p class="motto" id="pMotto"></p><p class="stl"><span class="dot" id="dot"></span><span id="st">در حال بارگذاری…</span></p></div>
   <button class="icbtn" id="rb" onclick="load(true)" aria-label="بروزرسانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button>
 </div></header>
 
@@ -212,6 +317,7 @@ table.dt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:82
   <button class="nb" data-t="bk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M19 19v3H6.5"/></svg>مطالعه</button>
   <button class="nb" data-t="md"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg>رسانه</button>
   <button class="nb" data-t="sk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>خودشناسی</button>
+  <button class="nb" data-t="gr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 16.8 6.1 20l1.3-6.5L2.5 8.9l6.6-.8z"/></svg>رشد</button>
   <button class="nb" data-t="an"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>تحلیل</button>
 </div></nav>
 
@@ -220,19 +326,26 @@ table.dt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:82
 
   <!-- کلی -->
   <section class="tab on" id="t-ov">
+    <div class="goalchip" id="goalChip" onclick="openProfile()" style="display:none"></div>
+    <div class="gentle" id="lowMood" style="display:none"></div>
     <div class="card" id="heroCard"><div class="skel"></div></div>
-    <div class="sec-t">این هفته</div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h3>پوشش ثبت</h3><div class="sub" id="covSub">روزهایی که در شیت ثبت شده‌اند</div><div id="cov"></div></div>
+      <div class="card"><div class="hdrow"><h3>هدف‌های این هفته</h3><button class="lnk" onclick="openGoals()">ویرایش</button></div><div class="sub" id="goalSub">شنبه تا جمعه</div><div id="goals"></div></div>
+    </div>
+    <div class="sec-t">۷ روز اخیر</div>
     <div class="kpis" id="kOv"></div>
     <div class="sec-t">روند امتیاز روز</div>
     <div class="grid g2">
       <div class="card"><h3>۱۴ روز اخیر</h3><div class="sub" id="s14">—</div><div class="ch sm"><canvas id="c14"></canvas></div></div>
-      <div class="card"><h3>۶۰ روز اخیر</h3><div class="sub">خط پررنگ: میانگین متحرک ۷ روزه</div><div class="ch sm"><canvas id="c60"></canvas></div></div>
+      <div class="card"><h3>۶۰ روز اخیر</h3><div class="sub">روزهای ثبت‌نشده = ۰ · خط پررنگ: میانگین ۷ روزه</div><div class="ch sm"><canvas id="c60"></canvas></div></div>
     </div>
     <details class="info"><summary>ⓘ امتیاز روز چطور حساب می‌شود؟</summary>
-      <p><b>امتیاز روز (۰ تا ۱۰۰) = ۵۰٪ حال + ۵۰٪ چک‌لیست رفتار.</b><br>
-      <b>حال:</b> میانگین ساده‌ی شش امتیاز ذهن، رابطه، خودپذیری، انرژی، انگیزه و بدن (هرکدام از ۱۰)، تقسیم بر ۱۰ و ضرب در ۵۰.<br>
-      <b>چک‌لیست رفتار</b> (هر مورد وزن برابر): مطالعه کردم · کیفیت خواب ۳ یا بیشتر · کاری برای خودم کردم · قلیون نکشیدم · وقت تلف‌شده ۶۰ دقیقه یا کمتر. سهم چک‌لیست = (موارد انجام‌شده ÷ موارد ثبت‌شده) × ۵۰.<br>
-      روزهایی که موردی خالی مانده، فقط با موارد ثبت‌شده سنجیده می‌شوند (برای روزهای قدیمی که خواب، قلیون و کار برای خودم ثبت نمی‌شد، چک‌لیست فقط مطالعه و وقت تلف است). روزهایی که همه‌ی امتیازهای حال ۳ پیش‌فرض‌اند «حال ثبت‌نشده» حساب می‌شوند و امتیاز روز ندارند. ستون «برآیند» شیت دیگر استفاده نمی‌شود.</p>
+      <p><b>امتیاز روز (۰ تا ۱۰۰) = حال (تا ۵۰) + چک‌لیست رفتار (تا ۵۰) − ۱۵ برای روز قلیون</b> (حداقل صفر).<br>
+      <b>حال:</b> میانگین شش امتیاز ذهن، رابطه، خودپذیری، انرژی، انگیزه و بدن (از ۱۰) × ۵. اگر این شش امتیاز پر نشده باشند، از «حال روز» چک‌این‌ها (۱ تا ۵) استفاده می‌شود: حال ۱–۵ × ۲ × ۵. روزی که حالش ثبت نشده (یا هر شش امتیاز روی ۳ پیش‌فرض مانده) نصف این بخش، یعنی ۲۵، می‌گیرد.<br>
+      <b>چک‌لیست</b> (وزن برابر): مطالعه · کیفیت خواب ≥ ۳ · کاری برای خودم · بدون قلیون · وقت تلف ≤ ۶۰ دقیقه. سهم = (انجام‌شده ÷ ثبت‌شده) × ۵۰.<br>
+      <b>قلیون:</b> هم در چک‌لیست یک مورد است و هم جریمه‌ی ثابت ۱۵ امتیازی دارد، هر قدر هم حالت خوب بوده باشد.<br>
+      <b>روز ثبت‌نشده = صفر.</b> همه‌ی میانگین‌ها روی روزهای تقویمی‌اند، پس هفته‌ای بدون ثبت تقریباً صفر گزارش می‌شود. امروز تا وقتی ردیفش در شیت پر نشده (رول‌آپ شبانه‌ی چک‌این‌ها) حساب نمی‌شود و بازه‌ها به دیروز ختم می‌شوند.</p>
     </details>
     <div class="grid g2" style="margin-top:12px">
       <div class="card"><h3>ابعاد حال</h3><div class="sub" id="dimSub">آخرین روز ثبت‌شده در برابر میانگین ۳۰ روز</div><div id="dims"></div></div>
@@ -250,7 +363,7 @@ table.dt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:82
     </div>
     <div class="grid g2" style="margin-top:12px">
       <div class="card"><h3>کتاب‌ها</h3><div class="sub" id="bkSub">—</div><div class="scroll" id="books"></div></div>
-      <div class="card"><h3>مطالعه بر اساس روز هفته</h3><div class="sub">درصد روزهایی که مطالعه کردی</div><div class="ch"><canvas id="cRw"></canvas></div></div>
+      <div class="card"><h3>مطالعه بر اساس روز هفته</h3><div class="sub">درصد روزهای ثبت‌شده‌ای که مطالعه کردی</div><div class="ch"><canvas id="cRw"></canvas></div></div>
     </div>
   </section>
 
@@ -271,36 +384,95 @@ table.dt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:82
 
   <!-- خودشناسی -->
   <section class="tab" id="t-sk">
-    <div class="sec-t" style="margin-top:8px">الگوهای تو، از روی داده‌ها</div>
+    <div class="grid g2" style="margin-top:8px">
+      <div class="card"><h3>روز تو</h3><div class="sub" id="daySub">—</div><div id="daySum"></div></div>
+      <div class="card"><h3>بازتاب ۷ روز</h3><div class="sub" id="reflSub">—</div><div id="refl"></div></div>
+    </div>
+    <div class="sec-t">آدم‌ها و جاها</div>
+    <div class="grid g2" id="people"></div>
+    <div class="sec-t">الگوهای تو، از روی داده‌ها</div>
     <div class="grid g2" id="patterns"></div>
     <div class="muted" id="patNote" style="margin:10px 4px 0"></div>
     <div class="grid g2" style="margin-top:18px">
       <div class="card"><h3>تقویم قلیون</h3><div class="sub" id="hkSub">۸ هفته‌ی اخیر</div><div class="cal" id="cal"></div>
-        <div class="leg"><span><i style="background:var(--warn)"></i>قلیون</span><span><i style="background:var(--good-soft);border:1px solid var(--good)"></i>بدون قلیون</span><span><i style="background:var(--empty)"></i>ثبت نشده</span></div></div>
-      <div class="card"><h3>امتیاز روز بر اساس روز هفته</h3><div class="sub">میانگین همه‌ی روزهای دارای امتیاز</div><div class="ch"><canvas id="cWd"></canvas></div></div>
+        <div class="leg"><span><i style="background:var(--warn)"></i>قلیون</span><span><i style="background:var(--good-soft);border:1px solid var(--good)"></i>بدون قلیون</span><span><i style="background:var(--empty)"></i>ثبت نشده</span></div>
+        <div class="minirow" id="hkLost"></div></div>
+      <div class="card"><h3>امتیاز روز بر اساس روز هفته</h3><div class="sub">میانگین روزهای ثبت‌شده</div><div class="ch"><canvas id="cWd"></canvas></div></div>
     </div>
     <div class="grid g2" style="margin-top:12px">
       <div class="card"><h3>محرک‌های منفی پرتکرار</h3><div class="sub">چند روز ثبت شده</div><div id="trig"></div></div>
-      <div class="card"><h3>آخرین ثبت خودشناسی</h3><div class="sub" id="skDate">—</div><div id="skLast"></div></div>
+      <div class="card"><h3>انرژی اجتماعی (محاسبه‌شده)</h3><div class="sub">حال روزهای با جمع در برابر تنها</div><div id="social"></div></div>
     </div>
+  </section>
+
+  <!-- رشد -->
+  <section class="tab" id="t-gr">
+    <div class="card" id="lvlCard" style="margin-top:8px"></div>
+    <div class="kpis" id="kGr" style="margin-top:12px"></div>
+    <div class="card" style="margin-top:12px"><h3>امتیاز تجربه (XP) در ۱۴ روز اخیر</h3><div class="sub" id="xpSub">—</div><div class="ch sm"><canvas id="cXp"></canvas></div></div>
+    <div class="sec-t">نشان‌ها</div>
+    <div class="bdg" id="badges"></div>
+    <details class="info"><summary>ⓘ XP و سطح چطور حساب می‌شوند؟</summary>
+      <p><b>هر روز ثبت‌شده:</b> +۵ ثبت · +۱۰ مطالعه · +۵ خواب ≥ ۳ · +۵ بدون قلیون · +۵ وقت تلف ≤ ۶۰ · +۵ کاری برای خودم · +۱۰ هر چهار چک‌این · +۱۰ دانشگاه · +۱۰ دیدار خانواده.<br>
+      <b>منفی:</b> −۱۵ قلیون · −۱۰ وقت تلف بیش از ۱۲۰ دقیقه · −۱۰ روز ثبت‌نشده.<br>
+      XP از اولین روز ثبت جمع می‌شود و هیچ‌وقت زیر صفر نمی‌رود. <b>سطح</b> از XP فعلی حساب می‌شود (سطح n از ۵۰×n×(n−۱) XP شروع می‌شود: سطح ۲ = ۱۰۰، سطح ۳ = ۳۰۰، سطح ۵ = ۱۰۰۰، سطح ۱۰ = ۴۵۰۰)، پس با روزهای بد یا ثبت‌نشده سطح پایین هم می‌آید.<br>
+      <b>نشان‌ها:</b> نشان‌های «پشت‌سرهم» (زنجیره‌ای) با شکستن زنجیره «از دست رفت» می‌شوند تا دوباره به حدش برسی؛ نشان‌های جمعی (صفحات، روزهای مطالعه، کتاب‌ها) ماندگارند. امروز تا ثبت نشده زنجیره را نمی‌شکند.</p>
+    </details>
   </section>
 
   <!-- تحلیل -->
   <section class="tab" id="t-an">
-    <div class="sec-t" style="margin-top:8px">بزرگ‌ترین تغییرها</div>
+    <div class="card nar" style="margin-top:8px" id="narrative"><h3>تحلیل کامل داده‌هات</h3>
+<span class="stamp">به‌روزرسانی: ۲۸ آذر ۱۴۰۵ · بر اساس ۴۱۴ روز ثبت، ۹ تیر ۱۴۰۴ تا ۲۶ مرداد ۱۴۰۵</span>
+
+<h4>در یک نگاه</h4>
+<p>۴۱۴ روز پشت‌سرهم ثبت کردی، بدون حتی یک روز جاافتاده؛ این خودش کم چیزی نیست. بعد از ۲۶ مرداد ثبت قطع شد و تا امروز ۱۲۴ روز خالی مانده. داشبورد از این نسخه این روزها را صفر حساب می‌کند. یک نکته‌ی صادقانه هم درباره‌ی داده: در بیشتر روزهای ۱۴۰۴ امتیازهای حال یا روی ۳ پیش‌فرض مانده‌اند یا چند روز پشت‌سرهم یکسان پر شده‌اند. برای همین محکم‌ترین نتیجه‌ها از خرداد تا مرداد ۱۴۰۵ می‌آیند: ۷۸ روز با حال واقعی، خواب، محرک و کیفیت تعامل.</p>
+
+<h4>روند ماه‌ها</h4>
+<p>تابستان ۱۴۰۴ سنگین‌ترین دوره‌ات بود. میانگین حال در مرداد <b>۳٫۴</b> و در شهریور <b>۳٫۸</b> از ۱۰ بود، با ده روز پشت‌سرهم «۱ از ۱۰» از اواخر شهریور تا اول مهر؛ همان روزهایی که نوشتی «سیگار خریدم و خیلی بده» و «رابطه‌ی آخر هفته‌ی خوبی رو تجربه نکردم». بخش بزرگی از دی و بهمن با اعتراض‌ها و قطع اینترنت گذشت و حالی ثبت نشد. از خرداد ۱۴۰۵ ورق برگشت: <b>۵٫۵</b> در خرداد، <b>۷٫۴</b> در تیر (بهترین ماه کل شیت) و <b>۶٫۶</b> در مرداد. آخر خرداد اپ خودت را ساختی و تیر ماهِ آدم‌ها بود: سالگرد ازدواج را با دوستان جشن گرفتی، با همکارها کافه رفتی و با وحید بیرون رفتی.</p>
+
+<h4>چه چیزی حالت را بالا می‌برد</h4>
+<p><b>خواب، قوی‌ترین اهرم تو.</b> روزهایی که کیفیت خوابت ۵ بود حال میانگین <b>۸٫۱</b> داشتی. با خواب ۴ این عدد ۷٫۳، با خواب ۳ برابر ۵٫۹ و با خواب ۲ برابر ۵٫۲ است. تقریباً هر پله‌ی خواب یک نمره حال است.</p>
+<p><b>آدم‌های خوب.</b> وقتی کیفیت تعاملت ۵ بود حالت <b>۸٫۰</b> بود و وقتی ۱ بود <b>۴٫۸</b>. از ۱۹ روزی که حالت ۸ یا بیشتر بود، دست‌کم ۸ روز به آدم‌ها گره خورده‌اند: جشن سالگرد، کافه با همکارها، دانشگاه با دوستان، بیرون رفتن با وحید.</p>
+<p><b>خانواده.</b> خودت نوشتی «چقد وقتایی که پیش خانوادمم حالم خوبه» و داده هم همین را می‌گوید. دیدارهای ۱۱ تیر، ۲ مرداد و ۹ مرداد (خانه‌ی مادربزرگ) حال ۸٫۲، ۷٫۰ و ۷٫۲ داشتند، بالاتر از میانگین ۶٫۶ همان دوره.</p>
+<p><b>رضایت از خودت، نه فقط تلاش.</b> روزهایی که قدردانی‌ات «برای چیزی که هستم از خودم ممنونم» بود حالت <b>۸٫۲</b> بود. روزهای «برند شخصیمو دارم میسازم» ۶٫۴ و روزهای «از اینکه بخاطر همه از خودم میگذرم ناراحتم» ۶٫۳ بودند.</p>
+
+<h4>چه چیزی پایینت می‌کشد</h4>
+<p><b>تنش در رابطه، بزرگ‌ترین عامل منفی کل شیت.</b> روزهای دارای محرک منفی حال <b>۵٫۷</b> داشتند و روزهای بدون محرک <b>۷٫۷</b>؛ دو نمره اختلاف. بُعد «رابطه» در این روزها به ۴٫۷ می‌رسد، در حالی که در روزهای آرام ۸٫۶ است. ۱۶ روز از ۲۶ روز محرک‌دار مستقیم به سارا یا رابطه برمی‌گردد («سارا و دعوا باهاش» ۱۰ روز، «رابطه» ۶ روز). اثرش به فردا هم می‌رسد: روز بعد از محرک ۵٫۹ است، در برابر ۷٫۶.</p>
+<p><b>حس بی‌اختیاری.</b> سفر اجباری تیر به سمنان روزهای خوبی بود (۸ به بالا) ولی سفری که در مرداد «بیخود» حسش کردی به ۵٫۵ رسید. به نظر می‌رسد مسئله خود سفر نیست، این است که انتخاب با تو نباشد.</p>
+<p><b>وقت تلف و آخر هفته.</b> در کل شیت روزهایی که ۳۰ دقیقه یا بیشتر وقت تلف شد حال ۴٫۰ داشتند و بقیه ۵٫۴. جمعه (۶٫۰) و شنبه (۶٫۳) ضعیف‌ترین روزهای هفته‌اند و سه‌شنبه و چهارشنبه (حدود ۷٫۰) بهترین‌ها. «بدن» هم پایین‌ترین بُعد حال توست (۵٫۲ در برابر ذهن ۷٫۴) و هیچ عادتی در شیت مستقیم برایش ثبت نمی‌شود.</p>
+
+<h4>قلیون، صادقانه</h4>
+<p>در <b>۲۹ روز از ۷۷ روزی</b> که قلیون را ثبت کردی (۳۸٪، حدود ۲٫۶ روز در هفته) قلیون کشیدی. همان روز حالت پایین‌تر نیست (۶٫۷ در برابر ۶٫۵)، و شاید برای همین بی‌ضرر به نظر می‌رسد. هزینه‌اش جای دیگری است: کیفیت خواب شب بعدش <b>۳٫۵</b> در برابر ۳٫۹ است و وقت تلف همان روز ۱۴ در برابر ۱۰ دقیقه. چون خواب قوی‌ترین اهرم حال توست، قلیون از در پشتی روی حالت اثر می‌گذارد. از این نسخه هر روز قلیون ۱۵ امتیاز کم می‌کند، هر قدر هم حالت خوب باشد.</p>
+
+<h4>مطالعه و رسانه</h4>
+<p>۱۳۷ روز مطالعه، <b>۳٬۸۹۲ صفحه</b>، حدود ۸۹ ساعت و ۱۵ کتاب. بیشترین صفحه را «ملت عشق» (۵۵۰) و «تفکر کند و سریع» (۵۳۲) گرفتند و بهترین زنجیره‌ات ۱۲ روز پشت‌سرهم بود. مطالعه حالت را زیاد جابه‌جا نمی‌کند (۶٫۸ در برابر ۶٫۴) ولی بخشی از هویت توست و حتی در هفته‌های پرتنش ادامه‌اش دادی. نقطه‌ی کورش آخر هفته است: پنج‌شنبه‌ها فقط ۸٪ و جمعه‌ها ۳٪ روزها مطالعه کردی، در برابر ۵۵٪ دوشنبه‌ها. سریال و فیلم از اسفند تا اردیبهشت اوج گرفتند و اثر روشنی روی حال ندارند.</p>
+
+<h4>حرف‌هایی که به خودت زدی</h4>
+<p>پرتکرارترین جمله‌ات «از خودگذشتگی حد و اندازه داره» است (۲۵ بار) و بعد «پافشاری کن روی خواسته هات… بدون دعوا» (۲۳ بار). این دو، کنار قدردانیِ «از اینکه بخاطر همه از خودم میگذرم ناراحتم»، یک موضوع ثابت را نشان می‌دهند: مرز گذاشتن بدون جنگ. بهترین روزهایت وقتی بوده که هم کنار آدم‌ها بودی و هم از خودت راضی.</p>
+
+<h4>پیشنهادها</h4>
+<ol>
+<li><b>خواب، هدف شماره‌ی یک.</b> حداقل ۵ شب در هفته خواب ۴ یا ۵. فاصله‌ی خواب ۳ تا خواب ۵ برای تو ۲٫۲ نمره حال است، بیشتر از هر عادت دیگری.</li>
+<li><b>قلیون از ۲٫۶ به حداکثر ۲ روز در هفته</b> (هدف هفتگی داشبورد)، و هیچ‌وقت شب قبل از دانشگاه یا یک روز کاری مهم. هر روز قلیون حالا ۱۵ امتیاز و ۱۵ XP هزینه دارد.</li>
+<li><b>پروتکل ۲۴ ساعته بعد از تنش.</b> چون اثر محرک به فردا می‌رسد (۵٫۹ به جای ۷٫۶)، روز بعد از هر دعوا را سبک بچین، یک بیرون رفتن کوتاه یا دیدار خانواده بگذار و گفت‌وگو را برای وقت آرام نگه دار؛ همان «پافشاری بدون دعوا»ی خودت.</li>
+<li><b>هفته‌ای دو قرار ثابت با آدم‌ها:</b> مافیا، دانشگاه با دوستان یا خانه‌ی خانواده. روزهای تعامل ۴ و ۵ حال ۷٫۵ دارند و روزهای ۱ تا ۳ حال ۵٫۵.</li>
+<li><b>ثبت را برگردان، حتی کوتاه.</b> ۱۲۴ روز سکوت از کل دوره‌ی خرداد تا مرداد، که بهترین داده‌ات را داد، طولانی‌تر است. یک چک‌این در روز کافی است؛ هدف اول ۵ از ۷ روز. به آن ۱۵ دقیقه مطالعه در پنج‌شنبه و جمعه را هم اضافه کن.</li>
+</ol>
+</div>
+    <div class="sec-t" style="margin-top:22px">بزرگ‌ترین تغییرها</div>
     <div class="hlc" id="hl"></div>
     <div class="sec-t"><span>مقایسه</span><span class="seg" id="seg"><button class="on" data-p="w">هفته</button><button data-p="m">ماه</button></span></div>
-    <div class="card"><div class="sub" id="cmpSub">—</div><table class="ct" id="cmp"></table>
-      <div class="muted" style="margin-top:8px" id="cmpNote"></div></div>
-    <div class="sec-t">همه‌ی روزها</div>
-    <div class="card">
-      <input class="search" id="q" type="search" placeholder="جستجو: کتاب، سریال، اتفاق، تاریخ…">
-      <div class="tw"><table class="dt" id="dt"></table></div>
-      <button class="more" id="moreBtn">نمایش بیشتر</button>
-    </div>
+    <div class="sub" id="cmpSub" style="margin:0 4px 8px;font-size:12px;color:var(--muted)">—</div>
+    <div class="cmpg" id="cmp"></div>
+    <div class="muted" style="margin:8px 4px 0" id="cmpNote"></div>
   </section>
   <div class="foot" id="foot"></div>
 </main>
+
+<div class="sbg" id="sbg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<input type="file" id="photoIn" accept="image/*" hidden onchange="pickPhoto(this)">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
@@ -312,19 +484,19 @@ const AS='https://script.google.com/macros/s/AKfycbzowgnoArqF6VjgJySyZ6QQLrBOsCr
 const CACHE_KEY='dash_rows_v2';
 const $=id=>document.getElementById(id);
 const CH={};
-let D=null; // computed model
+let D=null;
 
 /* ---------- formatting ---------- */
 const FA='۰۱۲۳۴۵۶۷۸۹';
 const fa=x=>x==null?'—':String(x).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/,/g,'٬').replace(/\d/g,d=>FA[d]);
-const fmt=(n,dec=0)=>(n==null||isNaN(n))?'—':fa(Number((+n).toFixed(dec)).toLocaleString('en-US',{maximumFractionDigits:dec}));
+const fmt=(n,dec=0)=>(n==null||isNaN(n))?'—':fa(Number((+n).toFixed(dec)).toLocaleString('en-US',{maximumFractionDigits:dec})).replace(/^-/,'\u200E−');
+const sgn=n=>n>0?'\u200E+'+fmt(n):fmt(n);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 const WD=['شنبه','یک‌شنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنج‌شنبه','جمعه'];
-const normDay=s=>String(s||'').replace(/\s+|\u200c/g,'');
-const WDN=WD.map(normDay);
+const nh=s=>String(s||'').replace(/[\s\u200c]/g,'');
 
-/* ---------- Jalali calendar (jalaali algorithm) ---------- */
+/* ---------- Jalali calendar ---------- */
 const dv=(a,b)=>~~(a/b),md=(a,b)=>a-~~(a/b)*b;
 const BR=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
 function jalCal(jy){let gy=jy+621,leapJ=-14,jp=BR[0],jm,jump=0,n,i;
@@ -342,67 +514,89 @@ const mLen=(jy,jm)=>jm<=6?31:jm<=11?30:(jalCal(jy).leap===0?30:29);
 const wcol=j=>(j+2)%7; // 0 = شنبه
 const jstr=j=>{const x=d2j(j);return `${x.jy}/${String(x.jm).padStart(2,'0')}/${String(x.jd).padStart(2,'0')}`};
 const jshort=j=>{const x=d2j(j);return fa(x.jd)+' '+MN[x.jm-1]};
-const todayJ=()=>{const n=new Date();return g2d(n.getFullYear(),n.getMonth()+1,n.getDate())};
+const jlong=j=>{const x=d2j(j);return `${WD[wcol(j)]} ${fa(x.jd)} ${MN[x.jm-1]} ${fa(x.jy)}`};
+function tehranToday(){
+  const q=new URLSearchParams(location.search).get('asof');
+  const m=q&&q.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(m)return j2d(+m[1],+m[2],+m[3]);
+  try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const g=k=>+p.find(x=>x.type===k).value;return g2d(g('year'),g('month'),g('day'))}
+  catch(e){const n=new Date(Date.now()+3.5*36e5);return g2d(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate())}
+}
 
 /* ---------- parsing ---------- */
 const cl=v=>{if(v==null)return'';const s=String(v).trim();return(s==='-'||s==='—')?'':s};
 const num=v=>{const s=cl(v).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace('٫','.');if(s==='')return null;const n=+s;return isNaN(n)?null:n};
-const yn=v=>{const s=cl(v);return s==='بله'?true:s==='خیر'?false:null};
+const yn=v=>{const s=cl(v);return s==='بله'?true:(s==='خیر'||s==='نه')?false:null};
 const NO_TRIG=/^(نداشتم|ندارم|نداشت|خیر|نه|هیچ|هیچی|ندارم\.?)$/;
 const NO_SELF=/نکردم|^خیر$|^نه$|^هیچ/;
+const COLN={uni:'دانشگاه',mafia:'مافیا',fam:'خانواده',moodDay:'حال روز (۱-۵)',s0:'حال صبح',s1:'حال ظهر',s2:'حال عصر',s3:'حال شب',energy:'انرژی (۱-۵)',company:'وقت باکیفیت با',tension:'تنش (تعداد نوبت)',ps:'پلی‌استیشن؟',game:'بازی',gameMin:'دقیقه بازی',ci:'تعداد چک‌این'};
+const SLOTS=['صبح','ظهر','عصر','شب'];
+const FAMP=['پدر و مادرم','پدر و مادر سارا','مادربزرگم','مادربزرگ سارا'];
+const splitList=s=>cl(s).split(/\s*[،,]\s*/).map(x=>x.trim()).filter(Boolean);
 function parse(rows){
-  const H=(rows.find(r=>cl(r&&r[0])==='تاریخ')||[]).map(h=>String(h||''));
-  const psI=H.findIndex(h=>/پلی|playstation|ps5|ps4|گیم|بازی/i.test(h)&&!/دقیقه|زمان|min/i.test(h));
-  const psM=H.findIndex(h=>/پلی|playstation|ps5|ps4|گیم|بازی/i.test(h)&&/دقیقه|زمان|min/i.test(h));
+  const H=(rows.find(r=>Array.isArray(r)&&cl(r[0])==='تاریخ')||[]).map(h=>String(h||''));
+  const ix={};for(const k in COLN){ix[k]=H.findIndex(h=>nh(h)===nh(COLN[k]))}
+  const g=(r,k)=>ix[k]>=0?r[ix[k]]:'';
   const out=[];
   for(const r of rows){
     if(!Array.isArray(r))continue;
     const m=cl(r[0]).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)continue;
-    if(!r.slice(2).some(x=>cl(x)!==''))continue; // future/empty day
+    if(!r.slice(2).some((x,i)=>i+2!==20&&cl(x)!==''))continue; // nothing logged (U is a formula)
     const jdn=j2d(+m[1],+m[2],+m[3]);
     const pages=num(r[6]),mins=num(r[7]);
     let read=yn(r[4]);if(read==null&&((pages||0)>0||(mins||0)>0))read=true;
     const six=[14,15,16,17,18,19].map(i=>num(r[i]));
-    let mood=null;
-    if(six.every(v=>v!=null)){
-      const placeholder=six.every(v=>v===3)&&(num(r[20])===3||num(r[20])==null);
-      if(!placeholder)mood=six.reduce((a,b)=>a+b,0)/6;
-    }
+    let mood=null,moodSrc=null;
+    if(six.every(v=>v!=null)&&!six.every(v=>v===3)){mood=six.reduce((a,b)=>a+b,0)/6;moodSrc='six'}
+    const moodDay=num(g(r,'moodDay'));
+    if(mood==null&&moodDay!=null){mood=moodDay*2;moodSrc='ci'}
     const trigT=cl(r[23]),selfT=cl(r[24]);
-    const o={jdn,date:jstr(jdn),wd:wcol(jdn),wake:num(r[2]),waste:num(r[3]),read,book:cl(r[5]),pages:pages||0,mins:mins||0,
+    const comp=splitList(g(r,'company'));
+    const o={jdn,date:jstr(jdn),wd:wcol(jdn),logged:true,wake:num(r[2]),waste:num(r[3]),read,book:cl(r[5]),pages:pages||0,mins:mins||0,
       film:cl(r[8]),filmGenre:cl(r[9]),series:cl(r[10]),seriesGenre:cl(r[11]),ep:num(r[12]),
-      hookah:yn(r[13]),six:mood!=null?six:null,mood,social:cl(r[21]),inter:num(r[22]),
+      hookah:yn(r[13]),six:moodSrc==='six'?six:null,mood,moodSrc,social:cl(r[21]),inter:num(r[22]),
       trigT,trigger:trigT===''?null:!NO_TRIG.test(trigT),selfT,selfCare:selfT===''?null:(selfT==='بله'?true:!NO_SELF.test(selfT)),
       sleep:num(r[25]),grat:cl(r[26]),note:cl(r[27]),event:cl(r[28]),
-      game:psI>=0?cl(r[psI]):'',gameMin:psM>=0?num(r[psM]):null};
+      uni:yn(g(r,'uni')),mafia:yn(g(r,'mafia')),fam:splitList(g(r,'fam')).filter(x=>FAMP.includes(x)),
+      slots:[num(g(r,'s0')),num(g(r,'s1')),num(g(r,'s2')),num(g(r,'s3'))],energy:num(g(r,'energy')),company:comp,
+      tension:num(g(r,'tension')),ps:yn(g(r,'ps')),game:cl(g(r,'game')),gameMin:num(g(r,'gameMin')),ci:num(g(r,'ci'))};
     const items=[['مطالعه',o.read],['خواب ≥ ۳',o.sleep==null?null:o.sleep>=3],['کار برای خودم',o.selfCare],['بدون قلیون',o.hookah==null?null:!o.hookah],['تلف ≤ ۶۰ دقیقه',o.waste==null?null:o.waste<=60]];
     o.items=items;const known=items.filter(i=>i[1]!=null);
-    o.behav=known.length>=2?known.filter(i=>i[1]).length/known.length:null;
-    o.score=(o.mood!=null&&o.behav!=null)?Math.round(o.mood*5+o.behav*50):null;
+    o.behav=known.length?known.filter(i=>i[1]).length/known.length:null;
+    o.moodPart=o.mood!=null?o.mood*5:25;
+    o.behPart=o.behav!=null?o.behav*50:25;
+    o.base=Math.round(o.moodPart+o.behPart);
+    o.hkLost=o.hookah===true?Math.min(15,o.base):0;
+    o.score=Math.max(0,o.base-(o.hookah===true?15:0));
     o.media=(o.film?1:0)+(o.series?(o.ep||1):0);
     out.push(o);
   }
   out.sort((a,b)=>a.jdn-b.jdn);
-  return{rows:out,hasPS:psI>=0||psM>=0};
+  return{rows:out,hasNew:ix.moodDay>=0};
 }
 
-/* ---------- helpers on the model ---------- */
+/* ---------- model ---------- */
 function model(p){
   const rows=p.rows,by=new Map(rows.map(r=>[r.jdn,r]));
-  const A=rows.length?rows[rows.length-1].jdn:todayJ();
-  return{rows,by,A,hasPS:p.hasPS};
+  const T=tehranToday(),F=rows.length?rows[0].jdn:T;
+  const E=by.has(T)?T:T-1; // today counts once its row exists
+  const last=rows.length?rows[rows.length-1].jdn:null;
+  return{rows,by,T,F,E,last,hasNew:p.hasNew};
 }
+const blank=j=>({jdn:j,date:jstr(j),wd:wcol(j),logged:false,score:0,pages:0,mins:0,media:0,read:false,hookah:null,waste:null,mood:null,fam:[],slots:[],company:[]});
+const day=j=>D.by.get(j)||blank(j);
+function cal(a,b){const o=[];for(let j=Math.max(a,D.F);j<=Math.min(b,D.T);j++)o.push(day(j));return o}
 function win(a,b){const o=[];for(let j=a;j<=b;j++){const r=D.by.get(j);if(r)o.push(r)}return o}
 function agg(rs,f){let s=0,n=0;for(const r of rs){const v=f(r);if(v!=null&&!isNaN(v)){s+=v;n++}}return{s,n,avg:n?s/n:null}}
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const sc=v=>v==null?'var(--muted)':v>=70?'var(--good)':v>=50?'var(--acc)':v>=35?'var(--warn)':'var(--bad)';
-const scBg=v=>v==null?'var(--empty)':v>=70?'var(--good-soft)':v>=50?'var(--acc-soft)':v>=35?'var(--warn-soft)':'var(--bad-soft)';
-function delta(cur,prev,better=1,unit=''){
+function delta(cur,prev,better=1,unit='',lbl='نسبت به ۷ روز قبل'){
   if(cur==null||prev==null)return'<span class="nt">بدون داده‌ی قبلی</span>';
-  const d=cur-prev;if(Math.abs(d)<1e-9)return'<span class="nt">بدون تغییر نسبت به هفته‌ی قبل</span>';
+  const d=cur-prev;if(Math.abs(d)<1e-9)return`<span class="nt">بدون تغییر ${lbl}</span>`;
   const cls=better===0?'nt':(d*better>0?'up':'dn');
-  return `<span class="${cls}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}${unit}</span> <span class="nt">نسبت به هفته‌ی قبل (${fmt(prev)})</span>`;
+  return `<span class="${cls}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}${unit}</span> <span class="nt">${lbl} (${fmt(prev)})</span>`;
 }
+function kpi(l,v,d,extra=''){return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${extra}<div class="d">${d||''}</div></div>`}
 
 /* ---------- charts ---------- */
 const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -424,102 +618,174 @@ function lineChart(id,labels,sets,y){
   mk(id,{type:'line',data:{labels,datasets:sets.map(s=>({tension:.35,borderWidth:2,pointRadius:0,pointHoverRadius:4,spanGaps:true,fill:false,...s}))},options:baseOpts(y)});
 }
 function barChart(id,labels,data,color,y,opts={}){
-  const o=baseOpts(y);if(opts.horizontal){o.indexAxis='y';o.scales={x:o.scales.y,y:{...o.scales.x,ticks:{...o.scales.x.ticks,autoSkip:false}}};}
+  const o=baseOpts(y);
   mk(id,{type:'bar',data:{labels,datasets:[{data,backgroundColor:color,borderRadius:7,borderSkipped:false,maxBarThickness:34}]},options:o});
 }
 
+/* ---------- profile & goals (localStorage) ---------- */
+const ACC=[{n:'آبی',l:'#2f5bea',d:'#6d8bff'},{n:'بنفش',l:'#7c5cf0',d:'#a08bff'},{n:'فیروزه‌ای',l:'#0f9fa8',d:'#2cc4cc'},{n:'سبز',l:'#12936b',d:'#34c99a'},{n:'نارنجی',l:'#d9770b',d:'#ffa630'},{n:'سرخابی',l:'#d63a7a',d:'#ff6fa8'}];
+const PK='profile_v2',GK='goals_v1';
+const GDEF={read:5,hookah:2,log:7};
+function lsGet(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('ذخیره نشد: فضای مرورگر پر است (عکس را کوچک‌تر انتخاب کن).');return false}}
+function profile(){const p=lsGet(PK,null)||{};if(!p.name)p.name='سینا بافتی';if(p.accent==null)p.accent=0;
+  if(!p.photo){try{const old=localStorage.getItem('av_img');if(old)p.photo=old}catch(e){}}return p}
+function goals(){return Object.assign({},GDEF,lsGet(GK,{}))}
+const dark=()=>window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(v*t+y[i]*(1-t)).toString(16).padStart(2,'0')).join('')}
+function applyProfile(){
+  const p=profile(),a=ACC[p.accent]||ACC[0],dk=dark(),c=dk?a.d:a.l;
+  const R=document.documentElement.style;R.setProperty('--acc',c);R.setProperty('--acc-soft',dk?mixHex(c,'#171a1f',.22):mixHex(c,'#ffffff',.12));
+  $('pName').textContent=p.name;document.title=p.name+' — داشبورد شخصی';
+  $('pMotto').textContent=p.motto||'';$('pMotto').style.display=p.motto?'':'none';
+  $('av').innerHTML=p.photo?`<img src="${p.photo}" alt="">`:esc((p.name||'س').trim().charAt(0));
+  const gc=$('goalChip');if(p.goal){gc.innerHTML=`🎯 <span>هدف فعلی: <b>${esc(p.goal)}</b></span>`;gc.style.display='flex'}else gc.style.display='none';
+}
+let draft=null;
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheet').classList.add('on');$('sbg').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on');$('sbg').classList.remove('on');draft=null}
+function openProfile(){
+  draft=profile();
+  openSheet(`<h3>ویرایش پروفایل</h3>
+  <div class="fld prow"><div class="av" id="pvAv"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" onclick="$('photoIn').click()">انتخاب عکس</button><button class="btn s" onclick="draft.photo='';pvAv()">حذف عکس</button></div></div>
+  <div class="fld"><label>نام</label><input type="text" id="fName" maxlength="40" value="${esc(draft.name)}"></div>
+  <div class="fld"><label>شعار یک‌خطی</label><input type="text" id="fMotto" maxlength="80" placeholder="مثلاً: قدم اول انجام هست" value="${esc(draft.motto||'')}"></div>
+  <div class="fld"><label>هدف فعلی</label><input type="text" id="fGoal" maxlength="80" placeholder="مثلاً: ۵ شب خواب خوب در هفته" value="${esc(draft.goal||'')}"></div>
+  <div class="fld"><label>رنگ اصلی</label><div class="sw" id="sw">${ACC.map((a,i)=>`<button aria-label="${a.n}" data-i="${i}" class="${i===draft.accent?'on':''}" style="background:${dark()?a.d:a.l}"></button>`).join('')}</div></div>
+  <div class="btns"><button class="btn" onclick="closeSheet()">انصراف</button><button class="btn p" onclick="saveProfile()">ذخیره</button></div>
+  <div class="muted" style="margin-top:10px">همه‌چیز فقط در همین مرورگر ذخیره می‌شود.</div>`);
+  pvAv();
+  document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{draft.accent=+b.dataset.i;document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b))});
+}
+function pvAv(){const e=$('pvAv');if(e)e.innerHTML=draft.photo?`<img src="${draft.photo}" alt="">`:esc((draft.name||'س').charAt(0))}
+function pickPhoto(inp){const f=inp.files[0];inp.value='';if(!f||!draft)return;
+  const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const s=Math.min(1,320/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    draft.photo=c.toDataURL('image/jpeg',.85);pvAv()};img.onerror=()=>{draft.photo=e.target.result;pvAv()};img.src=e.target.result};r.readAsDataURL(f)}
+function saveProfile(){
+  draft.name=$('fName').value.trim()||'سینا بافتی';draft.motto=$('fMotto').value.trim();draft.goal=$('fGoal').value.trim();
+  if(lsSet(PK,draft)){try{localStorage.removeItem('av_img')}catch(e){}applyProfile();closeSheet();if(D)renderAll()}
+}
+function openGoals(){
+  const g=goals();
+  openSheet(`<h3>هدف‌های هفتگی</h3>
+  <div class="fld"><label>حداقل روزهای مطالعه در هفته</label><input type="number" id="gR" min="0" max="7" value="${g.read}"></div>
+  <div class="fld"><label>حداکثر روزهای قلیون در هفته</label><input type="number" id="gH" min="0" max="7" value="${g.hookah}"></div>
+  <div class="fld"><label>حداقل روزهای ثبت در هفته</label><input type="number" id="gL" min="0" max="7" value="${g.log}"></div>
+  <div class="btns"><button class="btn" onclick="localStorage.removeItem('${GK}');closeSheet();renderAll()">پیش‌فرض</button><button class="btn p" onclick="saveGoals()">ذخیره</button></div>`);
+}
+function saveGoals(){const c=v=>Math.max(0,Math.min(7,Math.round(+v||0)));lsSet(GK,{read:c($('gR').value),hookah:c($('gH').value),log:c($('gL').value)});closeSheet();if(D)renderAll()}
+
 /* ---------- render: overview ---------- */
 function renderOverview(){
-  const A=D.A,rows=D.rows;
-  const lastS=[...rows].reverse().find(r=>r.score!=null);
-  const hero=$('heroCard');
-  if(lastS){
-    const v=lastS.score,C=2*Math.PI*52;
-    const s7=agg(win(A-6,A),r=>r.score).avg;
-    hero.innerHTML=`<div class="hero">
-      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--empty)" stroke-width="11"/>
-      <circle cx="60" cy="60" r="52" fill="none" stroke="${sc(v)}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}"/></svg>
-      <div class="v"><div><b style="color:${sc(v)}">${fmt(v)}</b><small>از ۱۰۰</small></div></div></div>
-      <div class="hero-r"><div class="lbl">امتیاز روز · ${WD[lastS.wd]} ${jshort(lastS.jdn)} ${fa(d2j(lastS.jdn).jy)}</div>
-      <div class="big">میانگین ۷ روز اخیر: <span style="color:${sc(s7)}">${fmt(s7)}</span></div>
-      <div class="split"><div><span>حال (۵۰٪)</span><b>${fmt(lastS.mood*5)}</b><small class="muted"> / ۵۰</small></div>
-      <div><span>چک‌لیست (۵۰٪)</span><b>${fmt(lastS.behav*50)}</b><small class="muted"> / ۵۰</small></div></div>
-      <div class="chips">${lastS.items.map(([t,v])=>`<span class="chip ${v==null?'':v?'y':'n'}">${v==null?'–':v?'✓':'✗'} ${t}</span>`).join('')}</div></div></div>`;
-  }else hero.innerHTML='<div class="empty">هنوز روزی با امتیاز کامل ثبت نشده</div>';
-
-  const w=win(A-6,A),pw=win(A-13,A-7);
-  const rd=[];for(let j=A-6;j<=A;j++){const r=D.by.get(j);rd.push(!!(r&&r.read))}
-  const nRead=rd.filter(Boolean).length,nReadP=pw.filter(r=>r.read).length;
-  const pg=agg(w,r=>r.pages).s,pgP=agg(pw,r=>r.pages).s,mi=agg(w,r=>r.mins).s,miP=agg(pw,r=>r.mins).s;
-  const ws=agg(w,r=>r.waste),wsP=agg(pw,r=>r.waste);
-  const hk=agg(w,r=>r.hookah==null?null:+r.hookah),hkP=agg(pw,r=>r.hookah==null?null:+r.hookah);
-  const s7=agg(w,r=>r.score).avg,s7p=agg(pw,r=>r.score).avg;
+  const {T,E}=D;
+  // hero
+  const hd=day(E),isT=E===T,v=hd.score,C=2*Math.PI*52;
+  const w7=cal(E-6,E),pw7=cal(E-13,E-7);
+  const s7=avg(w7.map(d=>d.score)),s7p=pw7.length?avg(pw7.map(d=>d.score)):null;
+  const lbl=isT?'امروز':'دیروز';
+  $('heroCard').innerHTML=`<div class="hero">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--empty)" stroke-width="11"/>
+    ${v>0?`<circle cx="60" cy="60" r="52" fill="none" stroke="${sc(v)}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}"/>`:''}</svg>
+    <div class="v"><div><b style="color:${sc(v)}">${fmt(v)}</b><small>از ۱۰۰</small></div></div></div>
+    <div class="hero-r"><div class="lbl">امتیاز ${lbl} · ${jlong(E)}</div>
+    <div class="big">میانگین ۷ روز: <span style="color:${sc(s7)}">${fmt(s7)}</span></div>
+    ${hd.logged?`<div class="split"><div><span>حال</span><b>${fmt(hd.moodPart)}</b><small class="muted"> / ۵۰</small></div>
+      <div><span>چک‌لیست</span><b>${fmt(hd.behPart)}</b><small class="muted"> / ۵۰</small></div>${hd.hookah?`<div><span>قلیون</span><b class="dn">‎−${fmt(15)}</b></div>`:''}</div>
+      <div class="chips">${hd.items.map(([t,x])=>`<span class="chip ${x==null?'':x?'y':'n'}">${x==null?'–':x?'✓':'✗'} ${t}</span>`).join('')}</div>`
+    :`<div class="muted" style="line-height:1.9">${lbl} ثبت نشده، پس امتیازش صفر است.${!isT?' امروز هم بعد از رول‌آپ شبانه‌ی چک‌این‌ها اضافه می‌شود.':''}</div>`}
+    </div></div>`;
+  // low mood notice
+  const lm=$('lowMood'),lg=win(T-9,T).filter(r=>r.mood!=null).slice(-3);
+  if(lg.length===3&&lg.every(r=>r.mood<4)){lm.innerHTML=`<b>یه لحظه برای خودت.</b> سه روز ثبت‌شده‌ی اخیرت حال پایینی داشتند. لازم نیست امروز همه‌چیز درست شود؛ یک کار کوچک و مهربان برای خودت کافی است: یک پیاده‌روی کوتاه، یک تماس با کسی که حالت را خوب می‌کند، یا زودتر خوابیدن. اگر این سنگینی ادامه داشت، حرف زدن با یک مشاور می‌تواند کمک کند.`;lm.style.display='block'}else lm.style.display='none';
+  // coverage
+  const c7=cal(E-6,E),c30=cal(E-29,E),n7=c7.filter(d=>d.logged).length,n30=c30.filter(d=>d.logged).length;
+  const ago=D.last!=null?T-D.last:null;
+  $('cov').innerHTML=`<div class="cov"><div><div class="muted">۷ روز</div><div class="big">${fmt(n7)}<small> / ${fmt(c7.length)}</small></div>
+    <div class="dots7">${c7.map(d=>`<i class="${d.logged?'y':''}"></i>`).join('')}</div></div>
+    <div><div class="muted">۳۰ روز</div><div class="big">${fmt(n30)}<small> / ${fmt(c30.length)}</small></div>
+    <div class="dots30">${c30.map(d=>`<i class="${d.logged?'y':''}"></i>`).join('')}</div></div></div>
+    <div class="muted" style="margin-top:10px">${D.last==null?'هنوز ثبتی نیست.':ago===0?'آخرین ثبت: امروز.':`آخرین ثبت: ${jlong(D.last)} (${fmt(ago)} روز پیش).`} کل: ${fmt(D.rows.length)} روز از ${fmt(D.T-D.F+1)} روز.</div>`;
+  // goals (current week Sat..Fri)
+  const g=goals(),ws=T-wcol(T),wk=cal(ws,T),left=6-wcol(T);
+  const gr=wk.filter(d=>d.read).length,gh=wk.filter(d=>d.hookah===true).length,gl=wk.filter(d=>d.logged).length;
+  const gbar=(t,cur,tgt,isMax)=>{const ok=isMax?cur<=tgt:cur>=tgt,pct=tgt?Math.min(100,cur/tgt*100):(isMax?(cur?100:0):100);
+    const col=isMax?(cur>tgt?'var(--bad)':cur===tgt&&tgt>0?'var(--warn)':'var(--good)'):(ok?'var(--good)':'var(--acc)');
+    return `<div class="goal"><div class="r"><b>${t}</b><span>${fmt(cur)} از ${isMax?'حداکثر ':''}${fmt(tgt)} ${ok?(isMax?'✓ در محدوده':'✓ رسیدی'):(isMax?'✗ رد شد':'')}</span></div><div class="bar"><i style="width:${isMax&&!tgt&&!cur?0:pct}%;background:${col}"></i></div></div>`};
+  $('goalSub').textContent=`${jshort(ws)} تا ${jshort(ws+6)} · ${left?fa(left)+' روز مانده':'روز آخر هفته'}`;
+  $('goals').innerHTML=gbar('📖 روزهای مطالعه',gr,g.read,false)+gbar('💨 روزهای قلیون',gh,g.hookah,true)+gbar('📝 روزهای ثبت',gl,g.log,false);
+  // KPIs
+  const nRead=w7.filter(d=>d.read).length,nReadP=pw7.filter(d=>d.read).length;
+  const S=(a,f)=>a.reduce((s,d)=>s+(f(d)||0),0);
+  const pg=S(w7,d=>d.pages),pgP=S(pw7,d=>d.pages),mi=S(w7,d=>d.mins),miP=S(pw7,d=>d.mins);
+  const ws7=agg(w7,d=>d.waste),wsP=agg(pw7,d=>d.waste);
+  const hk=w7.filter(d=>d.hookah===true).length,hkP=pw7.filter(d=>d.hookah===true).length;
+  const ms=d2j(T),mStart=j2d(ms.jy,ms.jm,1);
+  const lostW=S(w7,d=>d.hkLost),lostM=S(cal(mStart,T),d=>d.hkLost);
   $('kOv').innerHTML=[
-    kpi('روزهای مطالعه در ۷ روز اخیر',`${fmt(nRead)}<small> / ۷</small>`,delta(nRead,nReadP,1,' روز'),`<div class="dots7">${rd.map(x=>`<i class="${x?'y':''}"></i>`).join('')}</div>`),
-    kpi('صفحات این هفته',fmt(pg),delta(pg,pgP,1)),
-    kpi('دقیقه مطالعه این هفته',fmt(mi),delta(mi,miP,1)),
-    kpi('میانگین امتیاز روز (۷ روز)',`<span style="color:${sc(s7)}">${fmt(s7)}</span>`,delta(s7==null?null:Math.round(s7),s7p==null?null:Math.round(s7p),1)),
-    kpi('دقیقه تلف این هفته',fmt(ws.n?ws.s:null),delta(ws.n?ws.s:null,wsP.n?wsP.s:null,-1)),
-    kpi('روزهای قلیون (۷ روز)',hk.n?`${fmt(hk.s)}<small> / ${fmt(hk.n)}</small>`:'—',delta(hk.n?hk.s:null,hkP.n?hkP.s:null,-1,' روز')),
+    kpi('میانگین امتیاز روز',`<span style="color:${sc(s7)}">${fmt(s7)}</span>`,delta(s7==null?null:Math.round(s7),s7p==null?null:Math.round(s7p),1)),
+    kpi('روزهای مطالعه',`${fmt(nRead)}<small> / ۷</small>`,delta(nRead,pw7.length?nReadP:null,1,' روز')),
+    kpi('صفحات',fmt(pg),delta(pg,pw7.length?pgP:null,1)),
+    kpi('دقیقه مطالعه',fmt(mi),delta(mi,pw7.length?miP:null,1)),
+    kpi('دقیقه تلف',ws7.n?fmt(ws7.s):'—',ws7.n?delta(ws7.s,wsP.n?wsP.s:null,-1):'<span class="nt">ثبت نشده</span>'),
+    kpi('روزهای قلیون',`${fmt(hk)}<small> روز</small>`,`<span class="${lostW?'dn':'nt'}">‎−${fmt(lostW)} امتیاز این هفته</span> <span class="nt">· ${MN[ms.jm-1]}: ‎−${fmt(lostM)}</span>`),
   ].join('');
-
-  const l14=[],v14=[];for(let j=A-13;j<=A;j++){l14.push(jshort(j));const r=D.by.get(j);v14.push(r&&r.score!=null?r.score:null)}
-  const n14=v14.filter(v=>v!=null);
-  $('s14').textContent=n14.length?`میانگین ${fmt(avg(n14))} · بیشترین ${fmt(Math.max(...n14))} · کمترین ${fmt(Math.min(...n14))}`:'داده‌ای در این بازه نیست';
-  lineChart('c14',l14,[{data:v14,borderColor:cv('--acc'),pointRadius:3,pointBackgroundColor:cv('--acc'),label:'امتیاز',fill:true,backgroundColor:cv('--acc-soft')}],{min:0,max:100});
+  // charts
+  const l14=[],v14=[],p14=[];for(let j=E-13;j<=E;j++){if(j<D.F)continue;const d=day(j);l14.push(jshort(j));v14.push(d.score);p14.push(d.logged?cv('--acc'):cv('--muted'))}
+  $('s14').textContent=v14.length?`میانگین ${fmt(avg(v14))} · ${fa(v14.length-p14.filter(c=>c===cv('--muted')).length)} روز ثبت‌شده از ${fa(v14.length)} · نقطه‌ی خاکستری = ثبت‌نشده`:'—';
+  lineChart('c14',l14,[{data:v14,borderColor:cv('--acc'),pointRadius:3,pointBackgroundColor:p14,pointBorderColor:p14,label:'امتیاز',fill:true,backgroundColor:cv('--acc-soft'),tension:.25}],{min:0,max:100});
   const l60=[],v60=[],m60=[];
-  for(let j=A-59;j<=A;j++){l60.push(jshort(j));const r=D.by.get(j);v60.push(r&&r.score!=null?r.score:null);
-    const ww=agg(win(j-6,j),x=>x.score);m60.push(ww.n>=3?Math.round(ww.avg*10)/10:null)}
+  for(let j=E-59;j<=E;j++){if(j<D.F)continue;l60.push(jshort(j));v60.push(day(j).score);const ww=cal(j-6,j);m60.push(Math.round(avg(ww.map(d=>d.score))*10)/10)}
   lineChart('c60',l60,[{data:v60,borderColor:cv('--muted'),borderWidth:1,label:'روز',tension:.2},{data:m60,borderColor:cv('--vio'),borderWidth:3,label:'میانگین ۷ روزه'}],{min:0,max:100});
-
-  // dimensions
+  // dims & quote
   const DN=['🧠 ذهن','💞 رابطه','🪞 خودپذیری','⚡ انرژی','🚀 انگیزه','💪 بدن'];
   const lastM=[...D.rows].reverse().find(r=>r.six);
   if(lastM){
     const r30=win(lastM.jdn-29,lastM.jdn).filter(r=>r.six);
-    $('dimSub').textContent=`${jshort(lastM.jdn)} در برابر میانگین ۳۰ روز (خط تیره)`;
+    $('dimSub').textContent=`${jshort(lastM.jdn)} ${fa(d2j(lastM.jdn).jy)} در برابر میانگین ۳۰ روز قبلش (خط تیره)`;
     $('dims').innerHTML=DN.map((n,i)=>{const v=lastM.six[i],a=avg(r30.map(r=>r.six[i]));
       return `<div class="hb"><div class="n">${n}</div><div class="t" style="position:relative"><i style="width:${v*10}%;background:${sc(v*10)}"></i><span style="position:absolute;top:-3px;bottom:-3px;right:${a*10}%;width:2px;background:var(--ink2)"></span></div><div class="c" style="min-width:74px"><b style="color:var(--ink);font-size:13px">${fmt(v)}</b> <span style="font-size:11px">میانگین ${fmt(a,1)}</span></div></div>`}).join('');
   }else $('dims').innerHTML='<div class="empty">ثبت نشده</div>';
   const lq=[...D.rows].reverse().find(r=>r.note);
   $('quote').textContent=lq?lq.note:'—';
-  const le=[...D.rows].reverse().find(r=>r.event&&!/^(اتفاق مهمی نبود|شاید هیچی|نداشتم)$/.test(r.event));
+  const le=[...D.rows].reverse().find(r=>r.event&&!NOEV.test(r.event));
   $('qev').textContent=le?`مهم‌ترین اتفاق (${jshort(le.jdn)}): ${le.event}`:'';
 }
-function kpi(l,v,d,extra=''){return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${extra}<div class="d">${d||''}</div></div>`}
+const NOEV=/^(اتفاق مهمی نبود|شاید هیچی|نداشتم|اتفاق خاصی نبود.*|اتفاق خاصی نداشتم)$/;
 
 /* ---------- render: reading ---------- */
 function renderReading(){
-  const A=D.A,rows=D.rows;
+  const {E,rows}=D;
   const books={};
   rows.forEach(r=>{if(!r.book||!(r.read||r.pages||r.mins))return;const b=books[r.book]||(books[r.book]={n:r.book,pages:0,mins:0,days:0,first:r.jdn,last:r.jdn});
     b.pages+=r.pages;b.mins+=r.mins;b.days++;b.last=Math.max(b.last,r.jdn);b.first=Math.min(b.first,r.jdn)});
   const bl=Object.values(books).sort((a,b)=>b.last-a.last);
   const rdAll=rows.filter(r=>r.read);
   const totP=agg(rows,r=>r.pages).s,totM=agg(rows,r=>r.mins).s;
-  const r30=win(A-29,A),pr30=win(A-59,A-30);
+  const r30=cal(E-29,E),pr30=cal(E-59,E-30);
   const rd30=r30.filter(r=>r.read).length,rdp30=pr30.filter(r=>r.read).length;
   const ppd=avg(rdAll.filter(r=>r.pages>0).map(r=>r.pages));
   $('kBk').innerHTML=[
-    kpi('روزهای مطالعه (۳۰ روز)',`${fmt(rd30)}<small> / ۳۰</small>`,rdp30!=null?`<span class="nt">۳۰ روز قبل از آن: ${fmt(rdp30)}</span>`:''),
+    kpi('روزهای مطالعه (۳۰ روز)',`${fmt(rd30)}<small> / ${fmt(r30.length)}</small>`,`<span class="nt">۳۰ روز قبل از آن: ${fmt(rdp30)}</span>`),
     kpi('صفحات (۳۰ روز)',fmt(agg(r30,r=>r.pages).s),`<span class="nt">کل: ${fmt(totP)} صفحه</span>`),
     kpi('میانگین صفحه در روزِ مطالعه',fmt(ppd),`<span class="nt">${fmt(rdAll.length)} روز مطالعه از ${fmt(rows.length)} روز ثبت‌شده</span>`),
     kpi('کتاب‌ها',fmt(bl.length),`<span class="nt">${fmt(Math.round(totM/60))} ساعت مطالعه در کل</span>`)].join('');
-  const l=[],v=[];for(let j=A-59;j<=A;j++){l.push(jshort(j));const r=D.by.get(j);v.push(r?r.mins:null)}
+  const l=[],v=[];for(let j=E-59;j<=E;j++){if(j<D.F)continue;l.push(jshort(j));v.push(day(j).mins)}
   lineChart('cRd',l,[{data:v,borderColor:cv('--teal'),fill:true,backgroundColor:cv('--good-soft'),label:'دقیقه',tension:.25}]);
-  const mo={};rows.forEach(r=>{const x=d2j(r.jdn),k=x.jy*100+x.jm;mo[k]=(mo[k]||0)+r.pages});
-  const mk=Object.keys(mo).map(Number).sort((a,b)=>a-b).slice(-10);
-  barChart('cRm',mk.map(k=>MN[k%100-1]+' '+fa(String(Math.floor(k/100)).slice(2))),mk.map(k=>mo[k]),cv('--acc'));
+  const mo={};cal(D.F,D.T).forEach(r=>{const x=d2j(r.jdn),k=x.jy*100+x.jm;mo[k]=(mo[k]||0)+r.pages});
+  const mk_=Object.keys(mo).map(Number).sort((a,b)=>a-b).slice(-12);
+  barChart('cRm',mk_.map(k=>MN[k%100-1]+' '+fa(String(Math.floor(k/100)).slice(2))),mk_.map(k=>mo[k]),cv('--acc'));
   const wd=WD.map((_,i)=>{const rs=rows.filter(r=>r.wd===i&&r.read!=null);return rs.length?Math.round(rs.filter(r=>r.read).length/rs.length*100):0});
   barChart('cRw',WD,wd,cv('--teal'),{max:100,ticks:{callback:x=>fmt(x)+'٪',color:cv('--muted'),font:{size:10,family:'Vazir'},maxTicksLimit:5}});
   $('bkSub').textContent=`${fmt(bl.length)} کتاب · جدیدترین بالا`;
-  $('books').innerHTML=bl.length?bl.map((b,i)=>`<div class="li"><div class="ic">📘</div><div class="m"><b>${esc(b.n)}${i===0&&A-b.last<=7?'<span class="tag">در حال خواندن</span>':''}</b>
+  $('books').innerHTML=bl.length?bl.map((b,i)=>`<div class="li"><div class="ic">📘</div><div class="m"><b>${esc(b.n)}${i===0&&D.T-b.last<=7?'<span class="tag">در حال خواندن</span>':''}</b>
     <span>${fmt(b.days)} روز مطالعه · ${fmt(b.mins)} دقیقه · ${jshort(b.first)} تا ${jshort(b.last)}</span></div><div class="e">${fmt(b.pages)}<div class="muted" style="font-weight:400;font-size:11px">صفحه</div></div></div>`).join(''):'<div class="empty">کتابی ثبت نشده</div>';
 }
 
 /* ---------- render: media ---------- */
+function splitFilms(s){const out=[];for(const p of s.split(/\s+[-–]\s+|\s*\/\s*/)){const t=p.trim();if(!t)continue;if(/^\(?\d{4}\)?$/.test(t)&&out.length)out[out.length-1]+=' '+t;else out.push(t)}return out}
 function renderMedia(){
-  const rows=D.rows,A=D.A;
+  const {rows,E,T}=D;
   const films=[];rows.forEach(r=>{if(r.film)splitFilms(r.film).forEach(n=>films.push({film:n,filmGenre:r.filmGenre,jdn:r.jdn}))});
   const ser={};rows.forEach(r=>{if(!r.series)return;const m=r.series.match(/^(.*?)[\s_-]*S(\d+)\s*$/i),base=(m?m[1]:r.series).trim(),sn=m?+m[2]:null,key=base.toLowerCase();
     const s=ser[key]||(ser[key]={n:base,g:r.seriesGenre,eps:0,days:0,first:r.jdn,last:r.jdn,seasons:{},cur:null});
@@ -529,172 +795,277 @@ function renderMedia(){
   const genres={};const addG=g=>{if(!g)return;g.split(/\s*[-–\/،,]\s*/).map(x=>x.trim()).filter(Boolean).forEach(x=>genres[x]=(genres[x]||0)+1)};
   rows.forEach(r=>{if(r.film)addG(r.filmGenre);if(r.series)addG(r.seriesGenre)});
   const gl=Object.entries(genres).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const m30=agg(win(A-29,A),r=>r.media).s;
+  const m30=agg(cal(E-29,E),r=>r.media).s;
   $('kMd').innerHTML=[kpi('فیلم‌ها',fmt(films.length),`<span class="nt">${fmt(new Set(films.map(f=>f.film)).size)} عنوان</span>`),
     kpi('سریال‌ها',fmt(sl.length),`<span class="nt">${fmt(totEp)} قسمت</span>`),
     kpi('رسانه در ۳۰ روز اخیر',fmt(m30),'<span class="nt">فیلم + قسمت</span>'),
     kpi('ژانر اول',gl.length?esc(gl[0][0]):'—',gl.length?`<span class="nt">${fmt(gl[0][1])} بار</span>`:'')].join('');
   const gmax=gl.length?gl[0][1]:1;const cols=['--acc','--vio','--teal','--warn','--good','--bad','--acc','--vio'];
   $('genres').innerHTML=gl.length?gl.map(([g,c],i)=>`<div class="hb"><div class="n">${esc(g)}</div><div class="t"><i style="width:${c/gmax*100}%;background:var(${cols[i]})"></i></div><div class="c">${fmt(c)}</div></div>`).join(''):'<div class="empty">ژانری ثبت نشده</div>';
-  const mo={};rows.forEach(r=>{const x=d2j(r.jdn),k=x.jy*100+x.jm;mo[k]=(mo[k]||0)+(r.film?splitFilms(r.film).length:0)});
-  const mk=Object.keys(mo).map(Number).sort((a,b)=>a-b).slice(-12);
-  barChart('cFm',mk.map(k=>MN[k%100-1]+' '+fa(String(Math.floor(k/100)).slice(2))),mk.map(k=>mo[k]),cv('--vio'),{ticks:{precision:0,color:cv('--muted'),font:{size:10,family:'Vazir'},callback:v=>fmt(v)}});
-  $('series').innerHTML=sl.length?sl.map(s=>{const live=A-s.last<=21,ns=Object.keys(s.seasons).length,ce=s.cur!=null?s.seasons[s.cur]:s.eps;
+  const mo={};cal(D.F,D.T).forEach(r=>{const x=d2j(r.jdn),k=x.jy*100+x.jm;mo[k]=(mo[k]||0)+(r.film?splitFilms(r.film).length:0)});
+  const mk_=Object.keys(mo).map(Number).sort((a,b)=>a-b).slice(-12);
+  barChart('cFm',mk_.map(k=>MN[k%100-1]+' '+fa(String(Math.floor(k/100)).slice(2))),mk_.map(k=>mo[k]),cv('--vio'),{ticks:{precision:0,color:cv('--muted'),font:{size:10,family:'Vazir'},callback:v=>fmt(v)}});
+  $('series').innerHTML=sl.length?sl.map(s=>{const live=T-s.last<=21,ns=Object.keys(s.seasons).length,ce=s.cur!=null?s.seasons[s.cur]:s.eps;
     return `<div class="li"><div class="ic" style="background:var(--acc-soft)">📺</div><div class="m"><b><bdi>${esc(s.n)}</bdi>${s.cur!=null?' · فصل '+fa(s.cur):''}<span class="tag ${live?'':'g'}">${live?'در حال تماشا':'متوقف / تمام'}</span></b>
     <span>آخرین تماشا ${jshort(s.last)}${ns>1?` · مجموعاً ${fmt(s.eps)} قسمت در ${fmt(ns)} فصل`:''}${s.g?' · '+esc(s.g):''}</span></div><div class="e">${fmt(ce)}<div class="muted" style="font-weight:400;font-size:11px">${s.cur!=null?'قسمت این فصل':'قسمت'}</div></div></div>`}).join(''):'<div class="empty">سریالی ثبت نشده</div>';
   $('filmSub').textContent=`${fmt(films.length)} فیلم`;
   $('films').innerHTML=films.length?[...films].reverse().map(f=>`<div class="li"><div class="ic" style="background:var(--bad-soft)">🎬</div><div class="m"><b dir="auto" style="text-align:right">${esc(f.film)}</b><span>${esc(f.filmGenre||'—')}</span></div><div class="e muted" style="font-weight:400">${jshort(f.jdn)}</div></div>`).join(''):'<div class="empty">فیلمی ثبت نشده</div>';
-  const g=rows.filter(r=>r.game||r.gameMin);
-  if(!D.hasPS||!g.length){
-    $('ps').innerHTML=`<div class="soon"><div class="ic">🎮</div><div><h3>بازی و دقیقه‌ی پلی‌استیشن</h3><div class="muted">به‌زودی از چک‌این — به‌محض اینکه ستون‌های «بازی» و «دقیقه بازی» به شیت اضافه شوند، این بخش خودکار پر می‌شود.</div></div></div>`;
+  const g=rows.filter(r=>r.ps||r.game||r.gameMin);
+  if(!g.length){
+    $('ps').innerHTML=`<div class="soon"><div class="ic">🎮</div><div><h3>بازی و دقیقه‌ی پلی‌استیشن</h3><div class="muted">ستون‌هایش در شیت آماده است؛ از اولین شبی که چک‌این‌ها رول‌آپ شوند، این بخش خودکار پر می‌شود.</div></div></div>`;
   }else{
     const gm={};g.forEach(r=>{const k=r.game||'بدون نام';gm[k]=(gm[k]||0)+(r.gameMin||0)});
-    const tot=agg(win(A-6,A),r=>r.gameMin).s,ge=Object.entries(gm).sort((a,b)=>b[1]-a[1]),mx=ge[0][1]||1;
-    $('ps').innerHTML=`<h3>🎮 پلی‌استیشن</h3><div class="sub">${fmt(tot)} دقیقه در ۷ روز اخیر</div>`+ge.slice(0,6).map(([n,m])=>`<div class="hb"><div class="n">${esc(n)}</div><div class="t"><i style="width:${m/mx*100}%;background:var(--vio)"></i></div><div class="c">${fmt(m)} د</div></div>`).join('');
+    const tot=agg(cal(E-6,E),r=>r.gameMin).s,ge=Object.entries(gm).sort((a,b)=>b[1]-a[1]),mx=ge[0][1]||1;
+    $('ps').innerHTML=`<h3>🎮 پلی‌استیشن</h3><div class="sub">${fmt(tot)} دقیقه در ۷ روز اخیر · ${fmt(g.length)} روز بازی در کل</div>`+ge.slice(0,6).map(([n,m])=>`<div class="hb"><div class="n">${esc(n)}</div><div class="t"><i style="width:${m/mx*100}%;background:var(--vio)"></i></div><div class="c">${fmt(m)} د</div></div>`).join('');
   }
 }
 
 /* ---------- render: self-knowledge ---------- */
 const MIN_N=8;
-function grp(pa,pb){const a=D.rows.filter(r=>r.score!=null&&pa(r)),b=D.rows.filter(r=>r.score!=null&&pb(r));
-  return{na:a.length,nb:b.length,a:avg(a.map(r=>r.score)),b:avg(b.map(r=>r.score)),ma:avg(a.map(r=>r.mood)),mb:avg(b.map(r=>r.mood)),ok:a.length>=MIN_N&&b.length>=MIN_N}}
+const moodEmo=v=>v==null?'·':v>=4.5?'😄':v>=3.5?'🙂':v>=2.5?'😐':v>=1.5?'🙁':'😞';
+function grp(pa,pb){const a=D.rows.filter(r=>pa(r)),b=D.rows.filter(r=>pb(r));
+  return{na:a.length,nb:b.length,a:avg(a.map(r=>r.score)),b:avg(b.map(r=>r.score)),ma:avg(a.filter(r=>r.mood!=null).map(r=>r.mood)),mb:avg(b.filter(r=>r.mood!=null).map(r=>r.mood)),ok:a.length>=MIN_N&&b.length>=MIN_N}}
+function mgrp(a,b){a=a.filter(r=>r.mood!=null);b=b.filter(r=>r.mood!=null);return{na:a.length,nb:b.length,a:avg(a.map(r=>r.mood)),b:avg(b.map(r=>r.mood))}}
+function topTriggers(rs){const o={};(rs||D.rows).forEach(r=>{if(r.trigger)splitTrig(r.trigT).forEach(t=>o[t]=(o[t]||0)+1)});return Object.entries(o).sort((a,b)=>b[1]-a[1])}
+function splitTrig(t){return t.split(/\s*\|\s*/).map(x=>x.replace(/^(صبح|ظهر|عصر|شب)\s*:\s*/,'').split(/\s+—\s+/)[0].trim()).filter(Boolean)}
+const insuf=(n1,n2,l1,l2,min=MIN_N)=>`<div class="insuf">داده‌ی کافی نیست — ${l1}: ${fmt(n1)} روز، ${l2}: ${fmt(n2)} روز (حداقل ${fmt(min)} روز در هر گروه).</div>`;
+function cmpBox(la,a,na,lb,b,nb){return `<div class="cmp"><div><span>${la} · ${fmt(na)} روز</span><b style="color:${sc(a*10)}">${fmt(a,1)}</b></div><div><span>${lb} · ${fmt(nb)} روز</span><b style="color:${sc(b*10)}">${fmt(b,1)}</b></div></div>`}
+function daySummary(d){
+  const ar=d.slots.some(v=>v!=null)?`<div class="arc">${SLOTS.map((s,i)=>{const v=d.slots[i];return `<div class="s ${v==null?'na':''}"><span>${s}</span><em>${moodEmo(v)}</em><b>${v==null?'—':fa(v)}</b></div>`}).join('')}</div>`
+    :(d.mood!=null?`<div class="minirow" style="margin:4px 0 10px"><div><span>حال روز</span><b>${fmt(d.mood,1)}</b><small class="muted"> / ۱۰</small></div><div><span>امتیاز روز</span><b style="color:${sc(d.score)}">${fmt(d.score)}</b></div></div>`:'');
+  const kv=(k,v)=>v?`<div class="kv"><div class="k">${k}</div><div class="v">${v}</div></div>`:'';
+  const tens=d.tension!=null?(d.tension>0?`${fa(d.tension)} نوبت تنش`:'بدون تنش'):'';
+  const trig=d.trigger?esc(d.trigT):(d.trigger===false?'بدون محرک منفی':'');
+  const ev=d.event&&!NOEV.test(d.event)?esc(d.event):'';
+  const extra=[d.uni?'🎓 دانشگاه':'',d.mafia?'🃏 مافیا':'',...d.fam.map(f=>'👨‍👩‍👦 '+f),d.selfCare?'💚 کاری برای خودم':'',d.hookah?'💨 قلیون':''].filter(Boolean).join(' · ');
+  const body=ar+kv('تنش و محرک',[tens,trig].filter(Boolean).join(' · '))+kv('اتفاق کلیدی',ev)+kv('قدردانی',esc(d.grat))+kv('امروز',extra)+(d.company.length?kv('وقت با',esc(d.company.join('، '))):'');
+  return body||'<div class="muted">برای این روز جزئیاتی ثبت نشده.</div>';
+}
 function renderSelf(){
+  const {T,E}=D;
+  // today summary
+  const td=D.by.get(T);
+  if(td){$('daySub').textContent='امروز · '+jlong(T);$('daySum').innerHTML=daySummary(td)}
+  else{const lr=D.last;
+    if(lr!=null&&T-lr<=3){$('daySub').textContent=`امروز هنوز ثبت نشده · آخرین روز: ${jlong(lr)}`;$('daySum').innerHTML=daySummary(D.by.get(lr))}
+    else{$('daySub').textContent='امروز · '+jlong(T);$('daySum').innerHTML=`<div class="empty">امروز هنوز در شیت ثبت نشده.<br>چک‌این‌های امروز هر شب جمع‌بندی می‌شوند و این بخش فردا صبح پر است.${lr!=null?`<br><span style="font-size:12px">آخرین ثبت: ${jlong(lr)}</span>`:''}</div>`}}
+  // 7-day reflection
+  const w=cal(E-6,E),wl=w.filter(d=>d.logged);
+  $('reflSub').textContent=`${jshort(E-6)} تا ${jshort(E)} · ${fa(wl.length)} روز ثبت‌شده از ${fa(w.length)}`;
+  if(!wl.length){$('refl').innerHTML=`<div class="empty">در ۷ روز اخیر ثبتی نداشتی؛ همه‌ی این روزها صفر حساب شده‌اند.<br>یک چک‌این کوتاه در روز کافی است تا این بخش جان بگیرد.</div>`}
+  else{
+    const best=wl.reduce((a,b)=>b.score>a.score?b:a),worst=wl.reduce((a,b)=>b.score<a.score?b:a);
+    const tt=topTriggers(wl),rt=tt.length&&tt[0][1]>=2?tt[0]:null;
+    const gc={};wl.forEach(d=>{if(d.grat)d.grat.split(/\s*\|\s*/).forEach(x=>{x=x.trim();if(x&&!/چیزی براش ندارم/.test(x))gc[x]=(gc[x]||0)+1})});
+    const gt=Object.entries(gc).sort((a,b)=>b[1]-a[1])[0];
+    const md=wl.filter(d=>d.mood!=null);
+    $('refl').innerHTML=`<div class="refl">
+      <div><span>بهترین روز</span><b>${WD[best.wd]} ${jshort(best.jdn)}</b><small>امتیاز ${fmt(best.score)}${best.event&&!NOEV.test(best.event)?' · '+esc(best.event.slice(0,40)):''}</small></div>
+      <div><span>سخت‌ترین روز</span><b>${wl.length>1?WD[worst.wd]+' '+jshort(worst.jdn):'—'}</b><small>${wl.length>1?'امتیاز '+fmt(worst.score)+(worst.trigger?' · '+esc(splitTrig(worst.trigT)[0]||''):''):'فقط یک روز ثبت شده'}</small></div>
+      <div class="w2"><span>محرک تکراری</span><b>${rt?esc(rt[0])+` <small>(${fa(rt[1])} روز)</small>`:(wl.some(d=>d.trigger===false)?'محرک تکراری‌ای نبود 🌿':'ثبت نشده')}</b></div>
+      <div class="w2"><span>قدردانیِ تکراری</span><b>${gt?esc(gt[0])+` <small>(${fa(gt[1])} روز)</small>`:'ثبت نشده'}</b></div>
+      <div><span>میانگین حال</span><b>${md.length?fmt(avg(md.map(d=>d.mood)),1)+' / ۱۰':'—'}</b></div>
+      <div><span>روزهای ثبت‌نشده</span><b>${fa(w.length-wl.length)}</b></div></div>`;
+  }
+  // people & places
+  renderPeople();
+  // patterns (score-based, logged days)
   const P=[],skipped=[];
-  const add=(key,ic,title,g,la,lb,text,sug,goodIsA)=>{
-    if(!g.ok){skipped.push(`${title} (${fmt(g.na)} و ${fmt(g.nb)} روز)`);return}
-    const d=g.a-g.b;P.push({ic,title,g,la,lb,text:text(g,d),sug:sug(g,d),d,goodIsA})};
-  const mood=(g)=>`میانگین حالِ خالص (بدون چک‌لیست): ${fmt(g.ma,1)} در برابر ${fmt(g.mb,1)} از ۱۰.`;
-  const hkRate=(()=>{const r=win(D.A-29,D.A).filter(x=>x.hookah!=null);return r.length?{y:r.filter(x=>x.hookah).length,n:r.length}:null})();
-  add('hk','💨','قلیون و امتیاز روز',grp(r=>r.hookah===true,r=>r.hookah===false),'با قلیون','بدون قلیون',
-    (g,d)=>`در ${fmt(g.na)} روزِ قلیون، امتیاز روزت به‌طور میانگین ${fmt(g.a)} بود و در ${fmt(g.nb)} روزِ بدون قلیون ${fmt(g.b)}. ${mood(g)}`,
-    (g,d)=>g.b>g.a?`${hkRate?`در ۳۰ روز ثبت‌شده‌ی اخیر ${fmt(hkRate.y)} روز از ${fmt(hkRate.n)} روز قلیون کشیدی. `:''}هدف این هفته: حداکثر ${fmt(Math.max(1,Math.floor((hkRate?hkRate.y/hkRate.n:0.5)*7)-1))} روز، و روزهای بدون قلیون را از قبل در تقویم مشخص کن.`:'فعلاً تفاوت معناداری به نفع روزهای بدون قلیون دیده نمی‌شود؛ برای قضاوت دقیق‌تر ثبت را ادامه بده.');
-  add('rd','📖','مطالعه و امتیاز روز',grp(r=>r.read===true,r=>r.read===false),'روز مطالعه','بدون مطالعه',
-    (g,d)=>`روزهایی که مطالعه کردی (${fmt(g.na)} روز) میانگین امتیازت ${fmt(g.a)} بود؛ روزهای بدون مطالعه (${fmt(g.nb)} روز) ${fmt(g.b)}. ${mood(g)}`,
-    (g,d)=>g.ma-g.mb>=0.3?'حتی حالت در روزهای مطالعه بهتر است. حداقلِ «۱۰ صفحه قبل از خواب» را قانون ثابت کن تا روزهای بدون مطالعه کم شوند.':'مطالعه حالت را مستقیم بالا نمی‌برد ولی امتیاز رفتاری را نگه می‌دارد؛ برای روزهای سنگین یک جلسه‌ی کوتاه ۱۵ دقیقه‌ای کافی است.');
-  add('sl','😴','کیفیت خواب',grp(r=>r.sleep!=null&&r.sleep>=4,r=>r.sleep!=null&&r.sleep<=3),'خواب ۴–۵','خواب ۱–۳',
-    (g,d)=>`بعد از خواب خوب (۴ یا ۵) امتیاز روزت ${fmt(g.a)} است و بعد از خواب متوسط/بد ${fmt(g.b)}. ${mood(g)}`,
-    (g,d)=>g.ma>g.mb?`خواب خوب حدود ${fmt(Math.abs(g.ma-g.mb),1)} نمره حالت را بالا می‌برد. ساعت خواب ثابت بگذار و قلیون/صفحه‌نمایش را از یک ساعت قبل از خواب قطع کن.`:'رابطه‌ی خواب و حالت در داده‌هایت ضعیف است؛ عوامل دیگر (محرک‌ها، رابطه) وزن بیشتری دارند.');
-  add('tg','⚡','روزهای دارای محرک منفی',grp(r=>r.trigger===true,r=>r.trigger===false),'با محرک','بدون محرک',
-    (g,d)=>`در ${fmt(g.na)} روزی که محرک منفی ثبت کردی امتیاز روزت ${fmt(g.a)} بود و در روزهای بدون محرک ${fmt(g.b)}. ${mood(g)}`,
-    (g,d)=>{const top=topTriggers()[0];return g.b>g.a?`پرتکرارترین محرک «${top?top[0]:'—'}» است. برای آن یک پاسخ آماده (مکث ۱۰ دقیقه‌ای، پیاده‌روی، یادداشت) تعریف کن و روز بعد از آن را سبک بچین.`:'محرک‌ها فعلاً امتیازت را پایین نیاورده‌اند؛ همین مدیریت را ادامه بده.'});
-  add('in','🤝','کیفیت تعامل با دیگران',grp(r=>r.inter!=null&&r.inter>=4,r=>r.inter!=null&&r.inter<=3),'تعامل ۴–۵','تعامل ۱–۳',
-    (g,d)=>`روزهایی که کیفیت تعاملت ۴ یا ۵ بود امتیاز روزت ${fmt(g.a)} شد و روزهای ۱ تا ۳ ${fmt(g.b)}. ${mood(g)}`,
-    (g,d)=>g.a>g.b?'تعامل خوب روی روزت اثر واضح دارد. هفته‌ای حداقل دو قرار کوتاه با آدم‌هایی که حالت را خوب می‌کنند از قبل بگذار.':'کیفیت تعامل اثر روشنی ندارد؛ روی انرژی شخصی و استراحت تمرکز کن.');
-  const soc=D.rows.filter(r=>r.social).map(r=>r.social);const topSoc=Object.entries(soc.reduce((o,s)=>(o[s]=(o[s]||0)+1,o),{})).sort((a,b)=>b[1]-a[1])[0];
-  if(topSoc)add('so','🏠','انرژی اجتماعی',grp(r=>r.social===topSoc[0],r=>r.social&&r.social!==topSoc[0]),`«${topSoc[0]}»`,'سایر حالت‌ها',
-    (g,d)=>`روزهایی که نیازت «${topSoc[0]}» بود (${fmt(g.na)} روز) امتیاز روز ${fmt(g.a)} و سایر روزها (${fmt(g.nb)} روز) ${fmt(g.b)}.`,
-    (g,d)=>g.a<g.b?'نیاز به تنهایی/خانه با روزهای ضعیف‌تر همراه است؛ آن روزها را از پیش سبک کن و یک فعالیت کوچک بیرون از خانه اضافه کن.':'وقتی به نیاز اجتماعی‌ات احترام می‌گذاری روز بهتری داری؛ آن را در برنامه‌ریزی جدی بگیر.');
-  add('ws','⏳','وقت تلف‌شده',grp(r=>r.waste!=null&&r.waste<=15,r=>r.waste!=null&&r.waste>15),'تلف ≤ ۱۵ دقیقه','تلف > ۱۵ دقیقه',
-    (g,d)=>`روزهایی که حداکثر ۱۵ دقیقه وقت تلف کردی امتیاز روزت ${fmt(g.a)} و روزهای بیشتر از ۱۵ دقیقه ${fmt(g.b)} بود. ${mood(g)}`,
-    (g,d)=>g.a>g.b?'سقف ۱۵ دقیقه را نگه دار؛ تایمر برای اسکرول بگذار و اپ‌های پرمصرف را از صفحه‌ی اول گوشی بردار.':'وقت تلف‌شده در این بازه اثر روشنی ندارد؛ لازم نیست سخت‌گیر باشی.');
-  add('wk','⏰','ساعت بیداری',grp(r=>r.wake!=null&&r.wake<=7,r=>r.wake!=null&&r.wake>7),'بیداری تا ۷','بیداری بعد از ۷',
-    (g,d)=>`روزهایی که تا ساعت ۷ بیدار شدی امتیاز روزت ${fmt(g.a)} و روزهای دیرتر ${fmt(g.b)} بود. ${mood(g)}`,
-    (g,d)=>g.a>g.b?'زود بیدار شدن به نفع توست؛ ساعت بیداری ۷ را حتی در آخر هفته ثابت نگه دار.':'دیر بیدار شدن به روزت ضرر نزده؛ کیفیت خواب مهم‌تر از ساعت است.');
-  // weekday
-  const wdS=WD.map((n,i)=>{const s=D.rows.filter(r=>r.wd===i&&r.score!=null).map(r=>r.score);return{n,i,c:s.length,a:avg(s)}});
+  const add=(ic,title,g,la,lb,text,sug)=>{if(!g.ok){skipped.push(`${title} (${fmt(g.na)} و ${fmt(g.nb)} روز)`);return}P.push({ic,title,g,la,lb,text:text(g),sug:sug(g),d:g.a-g.b})};
+  const mood=g=>g.ma!=null&&g.mb!=null?`میانگین حالِ خالص: ${fmt(g.ma,1)} در برابر ${fmt(g.mb,1)} از ۱۰.`:'';
+  const hkR=(()=>{const r=win(E-29,E).filter(x=>x.hookah!=null);return r.length?{y:r.filter(x=>x.hookah).length,n:r.length}:null})();
+  add('💨','قلیون و امتیاز روز',grp(r=>r.hookah===true,r=>r.hookah===false),'با قلیون','بدون قلیون',
+    g=>`در ${fmt(g.na)} روزِ قلیون امتیاز روزت (با جریمه‌ی ۱۵) ${fmt(g.a)} و در ${fmt(g.nb)} روزِ بدون قلیون ${fmt(g.b)} بود. ${mood(g)}`,
+    g=>`${hkR?`در ۳۰ روز اخیر ${fmt(hkR.y)} روز از ${fmt(hkR.n)} روز ثبت‌شده قلیون بود. `:''}روزهای بدون قلیون را از اول هفته در تقویم مشخص کن؛ هدف هفتگی‌ات حداکثر ${fmt(goals().hookah)} روز است.`);
+  add('📖','مطالعه و امتیاز روز',grp(r=>r.read===true,r=>r.read===false),'روز مطالعه','بدون مطالعه',
+    g=>`روزهای مطالعه (${fmt(g.na)} روز) میانگین امتیاز ${fmt(g.a)} و روزهای بدون مطالعه (${fmt(g.nb)} روز) ${fmt(g.b)}. ${mood(g)}`,
+    g=>(g.ma-g.mb>=0.3)?'حتی حالت در روزهای مطالعه بهتر است؛ «۱۰ صفحه قبل از خواب» را قانون ثابت کن.':'مطالعه حالت را مستقیم بالا نمی‌برد ولی امتیاز رفتاری را نگه می‌دارد؛ روزهای سنگین ۱۵ دقیقه کافی است.');
+  add('😴','کیفیت خواب',grp(r=>r.sleep!=null&&r.sleep>=4,r=>r.sleep!=null&&r.sleep<=3),'خواب ۴–۵','خواب ۱–۳',
+    g=>`بعد از خواب خوب امتیاز روزت ${fmt(g.a)} و بعد از خواب متوسط/بد ${fmt(g.b)} است. ${mood(g)}`,
+    g=>g.ma>g.mb?`خواب خوب حدود ${fmt(Math.abs(g.ma-g.mb),1)} نمره حالت را بالا می‌برد. ساعت خواب ثابت و قطع قلیون/صفحه‌نمایش یک ساعت قبل از خواب.`:'رابطه‌ی خواب و حالت در این داده‌ها ضعیف است.');
+  add('⚡','روزهای دارای محرک منفی',grp(r=>r.trigger===true,r=>r.trigger===false),'با محرک','بدون محرک',
+    g=>`در ${fmt(g.na)} روزِ دارای محرک، امتیاز ${fmt(g.a)} و در روزهای بدون محرک ${fmt(g.b)}. ${mood(g)}`,
+    g=>{const top=topTriggers()[0];return `پرتکرارترین محرک «${top?esc(top[0]):'—'}» است. برایش یک پاسخ آماده (مکث ۱۰ دقیقه‌ای، پیاده‌روی) تعریف کن و روز بعدش را سبک بچین.`});
+  add('🤝','کیفیت تعامل با دیگران',grp(r=>r.inter!=null&&r.inter>=4,r=>r.inter!=null&&r.inter<=3),'تعامل ۴–۵','تعامل ۱–۳',
+    g=>`روزهای تعامل ۴ یا ۵ امتیاز ${fmt(g.a)} و روزهای ۱ تا ۳ امتیاز ${fmt(g.b)}. ${mood(g)}`,
+    g=>g.a>g.b?'هفته‌ای حداقل دو قرار کوتاه با آدم‌هایی که حالت را خوب می‌کنند از قبل بگذار.':'کیفیت تعامل اثر روشنی ندارد.');
+  add('⏳','وقت تلف‌شده',grp(r=>r.waste!=null&&r.waste<=15,r=>r.waste!=null&&r.waste>15),'تلف ≤ ۱۵ دقیقه','تلف > ۱۵ دقیقه',
+    g=>`روزهای تا ۱۵ دقیقه تلف امتیاز ${fmt(g.a)} و روزهای بیشتر ${fmt(g.b)}. ${mood(g)}`,
+    g=>g.a>g.b?'سقف ۱۵ دقیقه را نگه دار؛ برای اسکرول تایمر بگذار.':'وقت تلف‌شده اثر روشنی ندارد.');
+  add('⏰','ساعت بیداری',grp(r=>r.wake!=null&&r.wake<=7,r=>r.wake!=null&&r.wake>7),'بیداری تا ۷','بعد از ۷',
+    g=>`روزهایی که تا ۷ بیدار شدی امتیاز ${fmt(g.a)} و روزهای دیرتر ${fmt(g.b)}. ${mood(g)}`,
+    g=>g.a>g.b?'زود بیدار شدن به نفع توست؛ ساعت ۷ را آخر هفته هم نگه دار.':'دیر بیدار شدن به روزت ضرر نزده؛ کیفیت خواب مهم‌تر است.');
+  const wdS=WD.map((n,i)=>{const s=D.rows.filter(r=>r.wd===i).map(r=>r.score);return{n,i,c:s.length,a:avg(s)}});
   const okW=wdS.filter(w=>w.c>=MIN_N);
   barChart('cWd',WD,wdS.map(w=>w.a==null?0:Math.round(w.a)),wdS.map(w=>w.c>=MIN_N?cv('--acc'):cv('--empty')),{max:100});
-  let wdCard='';
   if(okW.length>=2){const best=okW.reduce((a,b)=>b.a>a.a?b:a),worst=okW.reduce((a,b)=>b.a<a.a?b:a);
-    P.push({ic:'📅',title:'بهترین و سخت‌ترین روز هفته',g:{a:best.a,b:worst.a,na:best.c,nb:worst.c},la:best.n,lb:worst.n,d:best.a-worst.a,goodIsA:true,
-      text:`${best.n}‌ها بهترین روزت هستند (میانگین ${fmt(best.a)} در ${fmt(best.c)} روز) و ${worst.n}‌ها سخت‌ترین (${fmt(worst.a)} در ${fmt(worst.c)} روز).`,
-      sug:`کارهای مهم و تصمیم‌های سخت را به ${best.n} منتقل کن و برای ${worst.n} یک کار خوشایند و برنامه‌ی سبک‌تر از قبل بچین.`});
-  }else skipped.push('روز هفته');
+    P.push({ic:'📅',title:'بهترین و سخت‌ترین روز هفته',g:{a:best.a,b:worst.a,na:best.c,nb:worst.c},la:best.n,lb:worst.n,d:best.a-worst.a,
+      text:`${best.n}‌ها بهترین روزت هستند (میانگین ${fmt(best.a)} در ${fmt(best.c)} روز) و ${worst.n}‌ها سخت‌ترین (${fmt(worst.a)}).`,
+      sug:`کارهای مهم را به ${best.n} بینداز و برای ${worst.n} از قبل یک کار خوشایند بچین.`})}
   P.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
-  $('patterns').innerHTML=P.length?P.map(p=>{const good=p.goodIsA===undefined?p.d>=0:p.d>=0;
-    return `<div class="card pc"><div class="hd"><div class="ic">${p.ic}</div><h3>${p.title}</h3><span class="badge ${p.d>0?'up':p.d<0?'dn':''}"><bdi dir="ltr" class="${p.d>0?'up':p.d<0?'dn':'nt'}">${p.d>0?'+':p.d<0?'−':''}${fmt(Math.abs(p.d))}</bdi></span></div>
+  $('patterns').innerHTML=P.length?P.map(p=>`<div class="card pc"><div class="hd"><div class="ic">${p.ic}</div><h3>${p.title}</h3><span class="badge ${p.d>0?'up':p.d<0?'dn':''}"><bdi dir="ltr" class="${p.d>0?'up':p.d<0?'dn':'nt'}">${p.d>0?'+':p.d<0?'−':''}${fmt(Math.abs(p.d))}</bdi></span></div>
     <div class="cmp"><div><span>${esc(p.la)} · ${fmt(p.g.na)} روز</span><b style="color:${sc(p.g.a)}">${fmt(p.g.a)}</b></div><div><span>${esc(p.lb)} · ${fmt(p.g.nb)} روز</span><b style="color:${sc(p.g.b)}">${fmt(p.g.b)}</b></div></div>
-    <p>${p.text}</p><div class="sug">${p.sug}</div></div>`}).join(''):'<div class="card empty">هنوز برای هیچ الگویی داده‌ی کافی (حداقل ۸ روز در هر گروه) وجود ندارد.</div>';
-  $('patNote').innerHTML=`الگوها فقط وقتی نشان داده می‌شوند که هر گروه دست‌کم ${fmt(MIN_N)} روزِ دارای امتیاز داشته باشد؛ عدد کنار عنوان، اختلاف امتیاز روز دو گروه است. چون مطالعه، خواب و قلیون خودشان جزو چک‌لیست‌اند، برای آن‌ها «حال خالص» را هم ببین.`+(skipped.length?`<br>داده‌ی کافی نیست برای: ${skipped.join('، ')}.`:'');
-
-  // hookah calendar: 8 weeks aligned to Saturday
-  const A=D.A,start0=A-55,start=start0-wcol(start0);
+    <p>${p.text}</p><div class="sug">${p.sug}</div></div>`).join(''):'<div class="card empty">هنوز برای هیچ الگویی داده‌ی کافی نیست.</div>';
+  $('patNote').innerHTML=`الگوها فقط روی روزهای ثبت‌شده و وقتی هر گروه دست‌کم ${fmt(MIN_N)} روز داشته باشد ساخته می‌شوند؛ عدد کنار عنوان اختلاف امتیاز روز دو گروه است.`+(skipped.length?`<br>داده‌ی کافی نیست برای: ${skipped.join('، ')}.`:'');
+  // hookah calendar
+  const start0=E-55,start=start0-wcol(start0);
   let h=WD.map(w=>`<div class="h">${w.slice(0,1)}</div>`).join('');
-  for(let j=start;j<=A+(6-wcol(A));j++){
-    if(j>A){h+='<div class="c x"></div>';continue}
+  for(let j=start;j<=T+(6-wcol(T));j++){
+    if(j>T){h+='<div class="c x"></div>';continue}
     const r=D.by.get(j),cls=!r?'':r.hookah===true?'y':r.hookah===false?'n':'u';
-    h+=`<div class="c ${cls} ${j===A?'today':''}" title="${fa(jstr(j))}">${fa(d2j(j).jd)}</div>`;
+    h+=`<div class="c ${cls} ${j===T?'today':''}" title="${fa(jstr(j))}">${fa(d2j(j).jd)}</div>`;
   }
   $('cal').innerHTML=h;
-  const cw=win(start,A).filter(r=>r.hookah!=null);
-  $('hkSub').textContent=cw.length?`۸ هفته تا ${jshort(A)} · ${fmt(cw.filter(r=>r.hookah).length)} روز قلیون از ${fmt(cw.length)} روز ثبت‌شده`:'۸ هفته‌ی اخیر — ثبت نشده';
+  const cw=cal(start,T),cwk=cw.filter(r=>r.hookah!=null);
+  $('hkSub').textContent=`۸ هفته تا ${jshort(T)} · ${fmt(cwk.filter(r=>r.hookah).length)} روز قلیون · ${fmt(cw.length-cw.filter(d=>d.logged).length)} روز ثبت‌نشده`;
+  const ms=d2j(T),lw=cal(E-6,E).reduce((s,d)=>s+(d.hkLost||0),0),lmo=cal(j2d(ms.jy,ms.jm,1),T).reduce((s,d)=>s+(d.hkLost||0),0),lall=D.rows.reduce((s,d)=>s+d.hkLost,0);
+  $('hkLost').innerHTML=`<div><span>امتیاز از دست‌رفته · ۷ روز</span><b class="${lw?'dn':''}">‎−${fmt(lw)}</b></div><div><span>${MN[ms.jm-1]}</span><b class="${lmo?'dn':''}">‎−${fmt(lmo)}</b></div><div><span>کل</span><b class="${lall?'dn':''}">‎−${fmt(lall)}</b></div>`;
   // triggers
   const tt=topTriggers(),tm=tt.length?tt[0][1]:1;
   $('trig').innerHTML=tt.length?tt.slice(0,6).map(([t,c])=>`<div class="hb"><div class="n">${esc(t)}</div><div class="t"><i style="width:${c/tm*100}%;background:var(--bad)"></i></div><div class="c">${fmt(c)}</div></div>`).join(''):'<div class="empty">محرکی ثبت نشده</div>';
-  const ls=[...D.rows].reverse().find(r=>r.social||r.trigT||r.sleep||r.grat||r.selfT);
-  if(ls){$('skDate').textContent=`${WD[ls.wd]} ${jshort(ls.jdn)}`;
-    const F=[['🤝','انرژی اجتماعی',ls.social],['💬','کیفیت تعامل',ls.inter!=null?fa(ls.inter)+' / ۵':''],['⚡','محرک منفی',ls.trigT],['💚','کار برای خودم',ls.selfT],['😴','کیفیت خواب',ls.sleep!=null?fa(ls.sleep)+' / ۵':''],['🙏','قدردانی',ls.grat]];
-    $('skLast').innerHTML=F.map(([i,l,v])=>`<div class="li"><div class="ic" style="width:32px;height:32px;font-size:14px;background:var(--card2)">${i}</div><div class="m"><span>${l}</span><b style="white-space:normal">${esc(v||'—')}</b></div></div>`).join('');
-  }
+  // derived social energy
+  const withC=r=>r.company.some(c=>c!=='هیچکس')||r.mafia===true||r.fam.length>0;
+  const alone=r=>!withC(r)&&r.company.length>0&&r.company.every(c=>c==='هیچکس');
+  const sg=mgrp(D.rows.filter(withC),D.rows.filter(alone));
+  const old={};D.rows.forEach(r=>{if(r.social)old[r.social]=(old[r.social]||0)+1});
+  const oldL=Object.entries(old).sort((a,b)=>b[1]-a[1]);
+  let sh='';
+  if(sg.na>=MIN_N&&sg.nb>=MIN_N){const d=sg.a-sg.b;
+    sh=cmpBox('با جمع',sg.a,sg.na,'تنها',sg.b,sg.nb)+`<p class="muted" style="line-height:1.9">${Math.abs(d)<0.3?'حالت با جمع و تنها تقریباً یکی است؛ هر دو را لازم داری.':d>0?`با آدم‌ها حالت ${fmt(d,1)} نمره بهتر است؛ انرژی اجتماعی‌ات مثبت است.`:`تنها بودن ${fmt(-d,1)} نمره بهتر است؛ این روزها به خلوت بیشتری نیاز داری.`}</p>`;
+  }else sh=insuf(sg.na,sg.nb,'با جمع','تنها');
+  sh+=`<div class="muted" style="margin-top:10px;line-height:1.9">«با جمع» یعنی چک‌این «وقت باکیفیت با» کسی غیر از «هیچکس» داشته، یا آن روز مافیا یا دیدار خانواده بوده. «تنها» یعنی فقط «هیچکس». حال از ۱۰.</div>`;
+  if(oldL.length)sh+=`<div style="margin-top:8px"><div class="muted" style="margin-bottom:4px">سابقه‌ی ثبت دستی (قدیمی، دیگر استفاده نمی‌شود):</div><div class="chips">${oldL.map(([k,c])=>`<span class="chip">${esc(k)} · ${fa(c)}</span>`).join('')}</div></div>`;
+  $('social').innerHTML=sh;
 }
-function splitFilms(s){const out=[];for(const p of s.split(/\s+[-–]\s+|\s*\/\s*/)){const t=p.trim();if(!t)continue;if(/^\(?\d{4}\)?$/.test(t)&&out.length)out[out.length-1]+=' '+t;else out.push(t)}return out}
-function topTriggers(){const o={};D.rows.forEach(r=>{if(r.trigger)o[r.trigT]=(o[r.trigT]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])}
+function renderPeople(){
+  const {T,rows}=D,out=[];
+  const allM=avg(rows.filter(r=>r.mood!=null).map(r=>r.mood));
+  // university
+  const ug=mgrp(rows.filter(r=>r.uni===true),rows.filter(r=>r.uni===false));
+  out.push(`<div class="card pc"><div class="hd"><div class="ic">🎓</div><h3>دانشگاه و حال</h3>${ug.na>=MIN_N&&ug.nb>=MIN_N?`<span class="badge ${ug.a>=ug.b?'up':'dn'}"><bdi dir="ltr" class="${ug.a>=ug.b?'up':'dn'}">${ug.a>=ug.b?'+':'−'}${fmt(Math.abs(ug.a-ug.b),1)}</bdi></span>`:''}</div>
+    ${ug.na>=MIN_N&&ug.nb>=MIN_N?cmpBox('روز دانشگاه',ug.a,ug.na,'بقیه‌ی روزها',ug.b,ug.nb)+`<p>${ug.a>=ug.b?'روزهای دانشگاه حالت بهتر است؛ از آن به‌عنوان لنگر هفته استفاده کن.':'روزهای دانشگاه کمی سنگین‌ترند؛ شب قبلش را سبک نگه دار.'}</p>`:insuf(ug.na,ug.nb,'روز دانشگاه','بدون دانشگاه')}</div>`);
+  // mafia: day + day after vs others
+  const maf=new Set(rows.filter(r=>r.mafia===true).map(r=>r.jdn)),after=new Set([...maf].map(j=>j+1).filter(j=>!maf.has(j)));
+  const tracked=rows.filter(r=>r.mafia!=null||maf.has(r.jdn-1));
+  const mA=rows.filter(r=>maf.has(r.jdn)&&r.mood!=null),mB=rows.filter(r=>after.has(r.jdn)&&r.mood!=null),mO=tracked.filter(r=>!maf.has(r.jdn)&&!after.has(r.jdn)&&r.mood!=null);
+  const mok=mA.length>=4&&mO.length>=MIN_N;
+  out.push(`<div class="card pc"><div class="hd"><div class="ic">🃏</div><h3>شب‌های مافیا</h3><span class="badge">${fa(maf.size)} بار</span></div>
+    ${mok?`<div class="cmp"><div><span>روز مافیا · ${fa(mA.length)}</span><b>${fmt(avg(mA.map(r=>r.mood)),1)}</b></div><div><span>فردایش · ${fa(mB.length)}</span><b>${mB.length?fmt(avg(mB.map(r=>r.mood)),1):'—'}</b></div><div><span>بقیه · ${fa(mO.length)}</span><b>${fmt(avg(mO.map(r=>r.mood)),1)}</b></div></div>
+      <p>${avg(mA.map(r=>r.mood))>avg(mO.map(r=>r.mood))?'مافیا حالت را بالا می‌برد':'مافیا حالت را بالا نمی‌برد'}${mB.length?`؛ فردایش ${avg(mB.map(r=>r.mood))>=avg(mO.map(r=>r.mood))?'هم خوب می‌ماند.':'کمی افت می‌کنی (احتمالاً بی‌خوابی).'}`:'.'}</p>`
+    :`<div class="insuf">داده‌ی کافی نیست — روز مافیا: ${fmt(mA.length)} (حداقل ۴)، بقیه‌ی روزها: ${fmt(mO.length)} (حداقل ${fmt(MIN_N)}). حال روز مافیا، فردای آن و بقیه‌ی روزها مقایسه می‌شود.</div>`}</div>`);
+  // family
+  const ms=d2j(T),mStart=j2d(ms.jy,ms.jm,1);
+  const fr=FAMP.map(p=>{const ds=rows.filter(r=>r.fam.includes(p)),dm=ds.filter(r=>r.mood!=null);return{p,n:ds.length,nm:ds.filter(r=>r.jdn>=mStart).length,m:avg(dm.map(r=>r.mood)),c:dm.length}});
+  const famRows=fr.map(f=>`<div class="fam"><div class="ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--good-soft);flex-shrink:0">🏡</div><div class="m"><b>${f.p}</b><span>${MN[ms.jm-1]}: ${fa(f.nm)} بار · کل: ${fa(f.n)} بار</span></div>
+    <div class="e">${f.m==null?'<span class="muted" style="font-weight:400;font-size:12px">—</span>':`<span style="color:${sc(f.m*10)}">${fmt(f.m,1)}</span><div class="${f.m-allM>=0?'up':'dn'}" style="font-size:11px">${f.m-allM>=0?'▲':'▼'} ${fmt(Math.abs(f.m-allM),1)} از میانگین</div>`}</div></div>`).join('');
+  out.push(`<div class="card"><h3>دیدار خانواده</h3><div class="sub">حال روز دیدار در برابر میانگین کل (${fmt(allM,1)} از ۱۰)</div>${famRows}${fr.every(f=>!f.n)?'<div class="muted" style="margin-top:8px">هنوز دیداری از چک‌این ثبت نشده؛ از اولین رول‌آپ پر می‌شود.</div>':''}</div>`);
+  $('people').innerHTML=out.join('');
+}
 
-/* ---------- render: analysis ---------- */
+/* ---------- growth: XP, level, badges ---------- */
+function xpOf(d){
+  if(!d.logged)return{xp:-10,p:[['روز ثبت‌نشده',-10]]};
+  const p=[['ثبت روز',5]];
+  if(d.read)p.push(['مطالعه',10]);
+  if(d.sleep!=null&&d.sleep>=3)p.push(['خواب خوب',5]);
+  if(d.hookah===false)p.push(['بدون قلیون',5]);
+  if(d.hookah===true)p.push(['قلیون',-15]);
+  if(d.waste!=null&&d.waste<=60)p.push(['تلف ≤ ۶۰',5]);
+  if(d.waste!=null&&d.waste>120)p.push(['تلف > ۱۲۰',-10]);
+  if(d.selfCare)p.push(['کاری برای خودم',5]);
+  if(d.ci!=null&&d.ci>=4)p.push(['۴ چک‌این',10]);
+  if(d.uni)p.push(['دانشگاه',10]);
+  if(d.fam.length)p.push(['خانواده',10]);
+  return{xp:p.reduce((s,x)=>s+x[1],0),p};
+}
+const lvlOf=x=>Math.floor((1+Math.sqrt(1+4*x/50))/2);
+const lvlStart=L=>50*L*(L-1);
+function growth(){
+  const {F,T,E}=D;let cum=0,peak=0,peakL=1;const hist=[];
+  for(let j=F;j<=E;j++){const d=day(j),x=xpOf(d);cum=Math.max(0,cum+x.xp);peak=Math.max(peak,cum);peakL=Math.max(peakL,lvlOf(cum));hist.push({j,xp:x.xp,cum,p:x.p,logged:d.logged})}
+  const todayX=D.by.has(T)?xpOf(D.by.get(T)).xp:null;
+  return{cum,peak,peakL,hist,todayX};
+}
+function streaks(pred){ // over F..E calendar; returns {cur,best}
+  let c=0,b=0;for(let j=D.F;j<=D.E;j++){if(pred(day(j))){c++;b=Math.max(b,c)}else c=0}return{cur:c,best:b};
+}
+function renderGrowth(){
+  const G=growth(),L=lvlOf(G.cum),a=lvlStart(L),b=lvlStart(L+1),pct=(G.cum-a)/(b-a)*100;
+  const h7=G.hist.slice(-7).reduce((s,x)=>s+x.xp,0),h30=G.hist.slice(-30).reduce((s,x)=>s+x.xp,0);
+  $('lvlCard').innerHTML=`<div class="lvl"><div class="badge-l"><div><small>سطح</small><b>${fa(L)}</b></div></div><div class="r">
+    <div style="font-size:15px;font-weight:700">${fmt(G.cum)} XP</div>
+    <div class="muted">${fmt(b-G.cum)} XP تا سطح ${fa(L+1)}${L>1?` · زیر ${fmt(G.cum-a)} XP دیگر به سطح ${fa(L-1)} برمی‌گردی`:''}</div>
+    <div class="bar" style="height:10px"><i style="width:${pct}%"></i></div>
+    <div class="muted" style="margin-top:6px">بیشترین سطحی که رسیدی: ${fa(G.peakL)} (${fmt(G.peak)} XP)${G.peakL>L?' — با ثبت و روزهای خوب برمی‌گردی.':''}</div></div></div>`;
+  $('kGr').innerHTML=[kpi('XP امروز',G.todayX==null?'—':`<span class="${G.todayX>=0?'up':'dn'}">${sgn(G.todayX)}</span>`,G.todayX==null?'<span class="nt">امروز هنوز ثبت نشده</span>':''),
+    kpi('XP در ۷ روز',`<span class="${h7>=0?'up':'dn'}">${sgn(h7)}</span>`,''),kpi('XP در ۳۰ روز',`<span class="${h30>=0?'up':'dn'}">${sgn(h30)}</span>`,'')].join('');
+  const h14=G.hist.slice(-14);
+  $('xpSub').textContent=`جمع ۱۴ روز: ${sgn(h14.reduce((s,x)=>s+x.xp,0))} · ستون قرمز = XP منفی`;
+  barChart('cXp',h14.map(x=>jshort(x.j)),h14.map(x=>x.xp),h14.map(x=>x.xp>=0?cv('--good'):cv('--bad')),{beginAtZero:true});
+  // badges
+  const R=D.rows,totP=R.reduce((s,r)=>s+r.pages,0),rd=R.filter(r=>r.read).length,bk=new Set(R.filter(r=>r.book&&(r.read||r.pages)).map(r=>r.book)).size;
+  const uni=R.filter(r=>r.uni).length,full=R.filter(r=>r.ci!=null&&r.ci>=4).length;
+  const ms=d2j(D.T),famM=cal(j2d(ms.jy,ms.jm,1),D.T).filter(d=>d.fam.length).length;
+  const famEver=(()=>{const o={};R.forEach(r=>{if(r.fam.length){const x=d2j(r.jdn),k=x.jy*100+x.jm;o[k]=(o[k]||0)+1}});return Math.max(0,...Object.values(o))})();
+  const B=[];
+  const st=(ic,n,s,tgt)=>B.push({ic,n,kind:'s',cur:s.cur,best:s.best,tgt});
+  const cu=(ic,n,v,tgt)=>B.push({ic,n,kind:'c',cur:v,tgt});
+  st('🚭','۷ روز بدون قلیون',streaks(d=>d.hookah===false),7);
+  st('🛡️','هفته‌ی بی‌تلفات',streaks(d=>d.logged&&d.waste!=null&&d.waste<=60),7);
+  st('📅','یک ماه ثبت کامل',streaks(d=>d.logged),30);
+  st('🔥','۷ روز مطالعه پشت‌سرهم',streaks(d=>d.read),7);
+  cu('📚','۱۰۰۰ صفحه',totP,1000);cu('🏛️','۵۰۰۰ صفحه',totP,5000);
+  cu('📖','۳۰ روز مطالعه',rd,30);cu('🎖️','۱۰۰ روز مطالعه',rd,100);
+  cu('📘','۵ کتاب',bk,5);cu('✅','اولین روز با ۴ چک‌این',full,1);cu('🎓','۱۰ جلسه دانشگاه',uni,10);
+  B.push({ic:'🏡',n:'۴ دیدار خانواده در یک ماه',kind:'m',cur:famM,best:famEver,tgt:4});
+  B.push({ic:'⭐',n:'سطح ۱۰',kind:'l',cur:L,best:G.peakL,tgt:10});
+  const html=B.map(x=>{let cls,stt,p;
+    if(x.kind==='c'){const ok=x.cur>=x.tgt;cls=ok?'got':'lock';stt=ok?'✓ گرفتی':`${fmt(x.cur)} / ${fmt(x.tgt)}`;p=Math.min(100,x.cur/x.tgt*100)}
+    else{const ok=x.cur>=x.tgt,ever=x.best>=x.tgt;cls=ok?'got':ever?'lost':'lock';
+      stt=ok?'✓ فعال':ever?`از دست رفت · ${fmt(x.cur)} / ${fmt(x.tgt)}`:`${fmt(x.cur)} / ${fmt(x.tgt)}${x.kind==='s'&&x.best?` · رکورد ${fmt(x.best)}`:''}`;p=Math.min(100,x.cur/x.tgt*100)}
+    return `<div class="bd ${cls}"><div class="i">${x.ic}</div><b>${x.n}</b><div class="st ${cls==='got'?'up':cls==='lost'?'dn':''}">${stt}</div>${cls==='got'?'':`<div class="bar"><i style="width:${p}%"></i></div>`}</div>`}).join('');
+  $('badges').innerHTML=html;
+}
+
+/* ---------- analysis: live comparisons ---------- */
 const MET=[
-  {t:'امتیاز روز',k:'avg',f:r=>r.score,b:1,u:''},
-  {t:'روزهای مطالعه',k:'cnt',f:r=>r.read==null?null:+r.read,b:1,u:' روز'},
-  {t:'دقیقه مطالعه',k:'sum',f:r=>r.mins,b:1,u:''},
-  {t:'صفحات',k:'sum',f:r=>r.pages,b:1,u:''},
-  {t:'دقیقه تلف',k:'sum',f:r=>r.waste,b:-1,u:''},
-  {t:'روزهای قلیون',k:'cnt',f:r=>r.hookah==null?null:+r.hookah,b:-1,u:' روز'},
-  {t:'رسانه (فیلم + قسمت)',k:'sum',f:r=>r.media,b:0,u:''}];
+  {t:'امتیاز روز',k:'avg',f:d=>d.score,b:1,u:''},
+  {t:'روزهای ثبت‌شده',k:'sum',f:d=>d.logged?1:0,b:1,u:' روز'},
+  {t:'روزهای مطالعه',k:'sum',f:d=>d.read?1:0,b:1,u:' روز'},
+  {t:'صفحات',k:'sum',f:d=>d.pages,b:1,u:''},
+  {t:'دقیقه مطالعه',k:'sum',f:d=>d.mins,b:1,u:''},
+  {t:'دقیقه تلف',k:'sum',f:d=>d.logged?d.waste:null,b:-1,u:''},
+  {t:'روزهای قلیون',k:'sum',f:d=>d.hookah===true?1:0,b:-1,u:' روز'},
+  {t:'رسانه (فیلم + قسمت)',k:'sum',f:d=>d.media,b:0,u:''}];
 function periods(p){
-  const A=D.A;
-  if(p==='w')return{cur:[A-6,A],prev:[A-13,A-7],lc:'۷ روز اخیر',lp:'۷ روز قبل از آن',title:`${jshort(A-6)} تا ${jshort(A)} در برابر ${jshort(A-13)} تا ${jshort(A-7)}`};
-  const x=d2j(A),s=j2d(x.jy,x.jm,1);const py=x.jm===1?x.jy-1:x.jy,pm=x.jm===1?12:x.jm-1,ps=j2d(py,pm,1);
-  return{cur:[s,A],prev:[ps,ps+mLen(py,pm)-1],lc:MN[x.jm-1],lp:MN[pm-1],title:`${MN[x.jm-1]} ${fa(x.jy)} (تا ${jshort(A)}) در برابر ${MN[pm-1]} ${fa(py)}`};
+  const E=D.E;
+  if(p==='w')return{cur:[E-6,E],prev:[E-13,E-7],lc:'۷ روز اخیر',lp:'۷ روز قبل',title:`${jshort(E-6)} تا ${jshort(E)} در برابر ${jshort(E-13)} تا ${jshort(E-7)}`};
+  const x=d2j(E),s=j2d(x.jy,x.jm,1);const py=x.jm===1?x.jy-1:x.jy,pm=x.jm===1?12:x.jm-1,ps=j2d(py,pm,1);
+  return{cur:[s,E],prev:[ps,ps+mLen(py,pm)-1],lc:MN[x.jm-1],lp:MN[pm-1],title:`${MN[x.jm-1]} ${fa(x.jy)} (تا ${jshort(E)}) در برابر ${MN[pm-1]} ${fa(py)}`};
 }
 function compare(p){
-  const P=periods(p),c=win(...P.cur),q=win(...P.prev);
+  const P=periods(p),c=cal(...P.cur),q=cal(...P.prev);
   return{P,res:MET.map(m=>{const a=agg(c,m.f),b=agg(q,m.f);
-    const show=x=>!x.n?null:(m.k==='avg'?x.avg:x.s);
-    const rate=x=>!x.n?null:(m.k==='avg'?x.avg:x.s/x.n);
-    const ra=rate(a),rb=rate(b);let pct=null;
+    const show=(x,len)=>!len?null:(m.k==='avg'?(x.n?x.avg:null):(x.n?x.s:null));
+    const rate=(x,len)=>!len||!x.n?null:(m.k==='avg'?x.avg:x.s/len);
+    const ra=rate(a,c.length),rb=rate(b,q.length);let pct=null;
     if(ra!=null&&rb!=null){pct=rb===0?(ra===0?0:null):(ra-rb)/Math.abs(rb)*100}
-    return{...m,cur:show(a),prev:show(b),na:a.n,nb:b.n,ra,rb,pct}})};
+    return{...m,cur:show(a,c.length),prev:show(b,q.length),ra,rb,pct}})};
 }
 let curP='w';
 function renderAnalysis(){
   const {P,res}=compare(curP);
   $('cmpSub').textContent=P.title;
-  const ranked=res.filter(r=>r.pct!=null&&r.b!==0).sort((a,b)=>Math.abs(b.pct)-Math.abs(a.pct));
-  const top=new Set(ranked.slice(0,3).filter(r=>Math.abs(r.pct)>=10).map(r=>r.t));
-  $('cmp').innerHTML=`<tr><th>شاخص</th><th class="num">${P.lc}</th><th class="num">${P.lp}</th><th class="num">تغییر</th></tr>`+res.map(r=>{
-    const cls=r.pct==null||Math.abs(r.pct)<1?'nt':r.b===0?'nt':(r.pct*r.b>0?'up':'dn');
-    const dec=r.k==='avg'?0:0;
-    return `<tr class="${top.has(r.t)?'hl':''}"><td>${r.t}</td><td class="num"><b>${fmt(r.cur,dec)}</b></td><td class="num">${fmt(r.prev,dec)}</td>
-      <td class="num ${cls}">${r.pct==null?'—':(Math.abs(r.pct)<1?'≈':(r.pct>0?'▲ ':'▼ ')+fmt(Math.abs(r.pct))+'٪')}</td></tr>`}).join('');
-  $('cmpNote').textContent=curP==='m'?'درصد تغییرِ ماهانه بر اساس «میانگین روزانه» حساب شده تا ماه جاری (که هنوز کامل نشده) منصفانه با ماه قبل مقایسه شود. ردیف‌های رنگی بزرگ‌ترین تغییرها هستند.':'ردیف‌های رنگی بزرگ‌ترین تغییرها هستند. روزهای ثبت‌نشده در جمع‌ها حساب نمی‌شوند.';
-  // highlight cards: across week and month
-  const all=[...compare('w').res.map(r=>({...r,per:'هفته'})),...compare('m').res.map(r=>({...r,per:'ماه'}))].filter(r=>r.pct!=null&&r.b!==0&&Math.abs(r.pct)>=10).sort((a,b)=>Math.abs(b.pct)-Math.abs(a.pct));
+  $('cmp').innerHTML=res.map(r=>{const cls=r.pct==null||Math.abs(r.pct)<1||r.b===0?'nt':(r.pct*r.b>0?'up':'dn');
+    const ch=r.pct==null?(r.cur!=null&&r.prev===0&&r.cur>0?'از صفر':'—'):(Math.abs(r.pct)<1?'≈ بدون تغییر':(r.pct>0?'▲ ':'▼ ')+fmt(Math.abs(r.pct))+'٪');
+    return kpi(r.t,`${fmt(r.cur)}${r.cur!=null?`<small>${r.u}</small>`:''}`,`<span class="${cls}">${ch}</span> <span class="nt">· ${P.lp}: ${fmt(r.prev)}</span>`)}).join('');
+  $('cmpNote').textContent=(curP==='m'?'تغییر ماهانه بر اساس میانگین روزانه است تا ماه جاری (که هنوز تمام نشده) منصفانه با ماه قبل مقایسه شود. ':'')+'روزهای ثبت‌نشده صفر حساب می‌شوند.';
+  const all=[...compare('w').res.map(r=>({...r,per:'۷ روز'})),...compare('m').res.map(r=>({...r,per:'ماه'}))].filter(r=>r.pct!=null&&r.b!==0&&Math.abs(r.pct)>=10).sort((a,b)=>Math.abs(b.pct)-Math.abs(a.pct));
   const seen=new Set(),hl=[];for(const r of all){if(seen.has(r.t))continue;seen.add(r.t);hl.push(r);if(hl.length===3)break}
   $('hl').innerHTML=hl.length?hl.map(r=>{const good=r.pct*r.b>0;
     return `<div class="card ${good?'good':'bad'}"><div class="muted">${r.t} · این ${r.per} در برابر ${r.per} قبل</div>
     <div class="big ${good?'up':'dn'}">${r.pct>0?'▲':'▼'} ${fmt(Math.abs(r.pct))}٪</div>
-    <div class="muted">${fmt(r.cur)}${r.u} در برابر ${fmt(r.prev)}${r.u}${r.na!==r.nb&&r.k!=='avg'?` (${fmt(r.na)} و ${fmt(r.nb)} روز ثبت‌شده)`:''}</div></div>`}).join(''):'<div class="card empty">تغییر بزرگی (بیش از ۱۰٪) دیده نمی‌شود.</div>';
-}
-
-/* ---------- data table ---------- */
-let tLimit=40;
-function renderTable(){
-  const q=$('q').value.trim().toLowerCase();
-  const qn=q.replace(/[۰-۹]/g,d=>FA.indexOf(d));
-  let rs=[...D.rows].reverse();
-  if(q)rs=rs.filter(r=>{const t=[r.date,fa(r.date),WD[r.wd],r.book,r.film,r.filmGenre,r.series,r.seriesGenre,r.trigT,r.selfT,r.social,r.grat,r.note,r.event].join(' ').toLowerCase();return t.includes(q)||t.includes(qn)});
-  const head='<tr><th>تاریخ</th><th>امتیاز</th><th>حال</th><th>مطالعه</th><th>تلف</th><th>قلیون</th><th>خواب</th><th>رسانه</th><th>محرک / کار برای خودم</th><th>مهم‌ترین اتفاق</th></tr>';
-  const body=rs.slice(0,tLimit).map(r=>`<tr><td class="w"><b>${fa(r.date)}</b><div class="muted">${WD[r.wd]}</div></td>
-    <td><span class="pill" style="background:${scBg(r.score)};color:${sc(r.score)}">${r.score==null?'—':fa(r.score)}</span></td>
-    <td class="w">${r.mood==null?'<span class="muted">—</span>':fmt(r.mood,1)}</td>
-    <td class="bk">${r.read?`${r.pages?fmt(r.pages)+' ص · ':''}${fmt(r.mins)} د<div class="muted">${esc(r.book)}</div>`:'<span class="muted">—</span>'}</td>
-    <td class="w">${r.waste==null?'—':fmt(r.waste)}</td>
-    <td>${r.hookah==null?'<span class="muted">—</span>':r.hookah?'💨 بله':'خیر'}</td>
-    <td>${r.sleep==null?'<span class="muted">—</span>':fa(r.sleep)+'/۵'}</td>
-    <td>${[r.film?'🎬 '+esc(r.film):'',r.series?'📺 '+esc(r.series)+(r.ep?' ('+fa(r.ep)+' ق)':''):''].filter(Boolean).join('<br>')||'<span class="muted">—</span>'}</td>
-    <td class="ev">${[r.trigT,r.selfT].filter(Boolean).map(esc).join(' · ')||'<span class="muted">—</span>'}</td>
-    <td class="ev">${esc(r.event)||'<span class="muted">—</span>'}</td></tr>`).join('');
-  $('dt').innerHTML=head+(body||'<tr><td colspan="10" class="empty">نتیجه‌ای پیدا نشد</td></tr>');
-  const mb=$('moreBtn');mb.style.display=rs.length>tLimit?'block':'none';mb.textContent=`نمایش بیشتر (${fa(rs.length-tLimit)} روز دیگر)`;
+    <div class="muted">${fmt(r.cur)}${r.u} در برابر ${fmt(r.prev)}${r.u}</div></div>`}).join(''):'<div class="card empty">تغییر بزرگی (بیش از ۱۰٪) دیده نمی‌شود؛ وقتی ثبتی نیست، هر دو دوره صفرند.</div>';
 }
 
 /* ---------- loading ---------- */
@@ -708,15 +1079,15 @@ function fetchData(){
   });
 }
 function renderAll(){
-  const parts=[renderOverview,renderReading,renderMedia,renderSelf,renderAnalysis,renderTable];
+  applyProfile();
+  if(!D)return;
+  const parts=[renderOverview,renderReading,renderMedia,renderSelf,renderGrowth,renderAnalysis];
   for(const f of parts){try{f()}catch(e){console.error(f.name,e)}}
-  const gap=todayJ()-D.A;const n=$('notice');
-  if(gap>2){n.innerHTML=`<b>آخرین ثبت: ${WD[wcol(D.A)]} ${fa(jstr(D.A))}</b> — ${fmt(gap)} روز پیش. همه‌ی «۷ روز اخیر»، «این هفته» و «این ماه» نسبت به آخرین روز ثبت‌شده حساب شده‌اند.`+(n.dataset.extra||'');n.classList.add('show')}
-  else if(n.dataset.extra){n.innerHTML=n.dataset.extra;n.classList.add('show')}else n.classList.remove('show');
-  $('foot').textContent=`${fa(D.rows.length)} روز ثبت‌شده · از ${fa(D.rows[0]?D.rows[0].date:'—')} تا ${fa(jstr(D.A))}`;
+  const n=$('notice');if(n.dataset.extra){n.innerHTML=n.dataset.extra;n.classList.add('show')}else n.classList.remove('show');
+  $('foot').textContent=`${fa(D.rows.length)} روز ثبت‌شده از ${fa(D.T-D.F+1)} روز · ${fa(jstr(D.F))} تا امروز ${fa(jstr(D.T))}`;
 }
 let busy=false;
-async function load(manual){
+async function load(){
   if(busy)return;busy=true;$('rb').classList.add('spin');
   const n=$('notice');n.dataset.extra='';
   try{
@@ -724,13 +1095,13 @@ async function load(manual){
     const p=parse(rows);if(!p.rows.length)throw new Error('داده‌ای پیدا نشد');
     try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),rows}))}catch(e){}
     D=model(p);renderAll();
-    $('dot').className='dot';$('st').textContent='بروزرسانی: '+new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+    $('dot').className='dot';$('st').textContent='بروزرسانی: '+new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tehran'});
   }catch(e){
     let c=null;try{c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null')}catch(_){}
     $('dot').className='dot off';
     if(c&&c.rows){
-      n.dataset.extra=`<br>⚠ دریافت داده ناموفق بود (${esc(e.message)})؛ آخرین داده‌ی ذخیره‌شده (${new Date(c.t).toLocaleString('fa-IR')}) نمایش داده می‌شود.`;
-      if(!D){D=model(parse(c.rows));}renderAll();$('st').textContent='آفلاین — داده‌ی ذخیره‌شده';
+      n.dataset.extra=`⚠ دریافت داده ناموفق بود (${esc(e.message)})؛ آخرین داده‌ی ذخیره‌شده (${new Date(c.t).toLocaleString('fa-IR')}) نمایش داده می‌شود.`;
+      D=model(parse(c.rows));renderAll();$('st').textContent='آفلاین — داده‌ی ذخیره‌شده';
     }else{
       n.innerHTML='⚠ خطا در بارگذاری داده: '+esc(e.message);n.classList.add('show');$('st').textContent='خطا در بارگذاری';
       $('heroCard').innerHTML='<div class="empty">داده‌ای برای نمایش نیست. دکمه‌ی بروزرسانی را بزن.</div>';
@@ -739,22 +1110,21 @@ async function load(manual){
 }
 
 /* ---------- UI wiring ---------- */
+const TABS=['ov','bk','md','sk','gr','an'];
 function tab(t){
   document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
   window.scrollTo({top:0});
   Object.values(CH).forEach(c=>c.resize&&c.resize());
-  try{history.replaceState(null,'','#'+t)}catch(e){}
+  try{history.replaceState(null,'',location.search+'#'+t)}catch(e){}
 }
 document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{curP=b.dataset.p;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));if(D)renderAnalysis()});
-$('q').addEventListener('input',()=>{tLimit=40;if(D)renderTable()});
-$('moreBtn').onclick=()=>{tLimit+=60;renderTable()};
-function changePhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{$('av').innerHTML=`<img src="${e.target.result}" alt="">`;try{localStorage.setItem('av_img',e.target.result)}catch(_){}};r.readAsDataURL(f)}
-try{const img=localStorage.getItem('av_img');if(img)$('av').innerHTML=`<img src="${img}" alt="">`}catch(e){}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 if(window.Chart){Chart.defaults.font.family='Vazir';}
-const h0=location.hash.slice(1);if(['ov','bk','md','sk','an'].includes(h0))tab(h0);
-if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>D&&renderAll());
+applyProfile();
+const h0=location.hash.slice(1);if(TABS.includes(h0))tab(h0);
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',()=>renderAll())}
 load();
 setInterval(()=>{if(!document.hidden)load()},5*60*1000);
 </script>
