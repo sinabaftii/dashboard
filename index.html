@@ -303,6 +303,60 @@ table.dt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:82
 #kGr{grid-template-columns:repeat(3,1fr)}
 #kGr .kpi .v{font-size:20px}
 .nar ol{list-style:persian}
+
+/* ---------- glass dock ---------- */
+:root{--nav-h:84px;--tint-h:35;--tint-s:70%;
+  --glass:hsla(var(--tint-h),var(--tint-s),97%,.74);--glass-b:hsla(var(--tint-h),60%,100%,.75);--glass-sh:0 10px 34px hsla(var(--tint-h),40%,25%,.20),0 2px 6px rgba(0,0,0,.06);
+  --dk-ink:hsl(var(--tint-h),12%,32%);--dk-on:hsla(var(--tint-h),60%,100%,.92)}
+@media (prefers-color-scheme:dark){:root{
+  --glass:hsla(var(--tint-h),25%,15%,.72);--glass-b:hsla(var(--tint-h),40%,80%,.14);--glass-sh:0 10px 34px rgba(0,0,0,.45);
+  --dk-ink:hsl(var(--tint-h),15%,78%);--dk-on:hsla(var(--tint-h),40%,85%,.16)}}
+body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px)}
+body::before{content:"";position:fixed;inset:auto 0 0 0;height:180px;pointer-events:none;z-index:19;
+  background:radial-gradient(60% 100% at 50% 100%,hsla(var(--tint-h),80%,60%,.16),transparent 70%);transition:background 1.2s}
+.dock{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:8px}
+.dock .pill{display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--glass);
+  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  border:1px solid var(--glass-b);box-shadow:var(--glass-sh),inset 0 1px 0 hsla(0,0%,100%,.55);transition:background 1.2s,box-shadow 1.2s}
+.dock .nb{position:relative;flex:0 0 auto;width:48px;height:48px;border:0;border-radius:999px;background:transparent;color:var(--dk-ink);
+  display:grid;place-items:center;cursor:pointer;padding:0;transition:background .25s,color .25s,transform .15s;font-size:0;-webkit-tap-highlight-color:transparent}
+.dock .nb:active{transform:scale(.92)}
+.dock .nb>svg{width:21px;height:21px;stroke:currentColor}
+.dock .nb.on{background:var(--dk-on);color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dock .nb.on>svg{stroke-width:2.2}
+/* center ring */
+.dock .nb.ring{width:62px;height:62px;margin:-10px 4px;background:var(--card);box-shadow:0 6px 18px hsla(var(--tint-h),40%,30%,.22),0 0 0 4px var(--glass-b);color:var(--ink)}
+.dock .nb.ring.on{background:var(--card);color:var(--ink)}
+.dock .nb.ring svg.rg{position:absolute;inset:3px;width:56px;height:56px;transform:rotate(-90deg)}
+.rg circle{fill:none;stroke-width:5;stroke-linecap:round}
+.rg .tr{stroke:var(--empty)}
+.rg .pr{stroke:var(--acc);stroke-dasharray:157.08;stroke-dashoffset:157.08;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1),stroke .4s}
+.dock .nb.ring b{font-size:17px;font-weight:800;line-height:1;margin-top:-6px;font-variant-numeric:tabular-nums}
+.dock .nb.ring .sl{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:3px;direction:ltr}
+.dock .sl i{width:4px;height:4px;border-radius:50%;background:var(--empty)}
+.dock .sl i.f{background:var(--good)}
+/* live hints */
+.dock .rd{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;gap:1.5px;direction:ltr}
+.dock .rd i{width:3px;height:3px;border-radius:1px;background:currentColor;opacity:.18}
+.dock .rd i.f{background:var(--good);opacity:1}
+.dock .ping{position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--glass-b);display:none}
+.dock .ping.show{display:block}
+/* floating label */
+.dkl{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-b);color:var(--ink);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.dkl.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){
+  body{padding-bottom:40px;padding-right:96px}
+  body::before{inset:0 0 0 auto;width:200px;height:auto;background:radial-gradient(100% 60% at 100% 50%,hsla(var(--tint-h),80%,60%,.14),transparent 70%)}
+  .dock{left:auto;right:20px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}
+  .dock .pill{flex-direction:column;padding:7px}
+  .dock .nb.ring{margin:6px -8px}
+  .dock .nb[data-l]:hover::after{content:attr(data-l);position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--ink);
+    padding:5px 11px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--glass-b);white-space:nowrap}
+  .dkl{display:none}
+}
 </style>
 </head>
 <body>
@@ -312,14 +366,17 @@ table.dt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:82
   <button class="icbtn" id="rb" onclick="load(true)" aria-label="بروزرسانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button>
 </div></header>
 
-<nav class="nav"><div class="wrap" id="nav">
-  <button class="nb on" data-t="ov"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>کلی</button>
-  <button class="nb" data-t="bk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M19 19v3H6.5"/></svg>مطالعه</button>
-  <button class="nb" data-t="md"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg>رسانه</button>
-  <button class="nb" data-t="sk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>خودشناسی</button>
-  <button class="nb" data-t="gr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 16.8 6.1 20l1.3-6.5L2.5 8.9l6.6-.8z"/></svg>رشد</button>
-  <button class="nb" data-t="an"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>تحلیل</button>
-</div></nav>
+<nav class="dock" id="nav" aria-label="منو">
+  <div class="pill main">
+    <button class="nb" data-t="bk" aria-label="مطالعه" data-l="مطالعه"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M19 19v3H6.5"/></svg><span class="rd" id="dkRead"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+    <button class="nb" data-t="md" aria-label="رسانه" data-l="رسانه"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg><span class="ping" id="dkMd"></span></button>
+    <button class="nb ring on" data-t="ov" aria-label="امروز" data-l="امروز"><svg class="rg" viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="25"/><circle class="pr" id="dkArc" cx="30" cy="30" r="25"/></svg><b id="dkScore">—</b><span class="sl" id="dkSlots"><i></i><i></i><i></i><i></i></span></button>
+    <button class="nb" data-t="gr" aria-label="رشد" data-l="رشد"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 16.8 6.1 20l1.3-6.5L2.5 8.9l6.6-.8z"/></svg><span class="ping" id="dkGr"></span></button>
+    <button class="nb" data-t="an" aria-label="تحلیل" data-l="تحلیل"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></button>
+  </div>
+  <div class="pill solo"><button class="nb" data-t="sk" aria-label="خودشناسی" data-l="خودشناسی"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button></div>
+  <div class="dkl" id="dkLbl"></div>
+</nav>
 
 <main class="wrap">
   <div class="notice" id="notice"></div>
@@ -1078,10 +1135,25 @@ function fetchData(){
     document.head.appendChild(s);
   });
 }
+
+/* ---------- glass dock: live hints ---------- */
+function renderDock(){
+  if(!D)return;const E=D.E,d=day(E),v=d.logged?d.score:null,C=157.08;
+  const arc=$('dkArc');arc.style.strokeDashoffset=C*(1-Math.min(100,v||0)/100);arc.style.stroke=v==null?'var(--empty)':sc(v);
+  $('dkScore').textContent=v==null?'—':fa(Math.round(v));
+  [...$('dkSlots').children].forEach((i,k)=>i.classList.toggle('f',d.slots&&d.slots[k]!=null));
+  const w=cal(E-6,E);[...$('dkRead').children].forEach((i,k)=>{const x=w[w.length-7+k];i.classList.toggle('f',!!(x&&x.read))});
+  $('dkMd').classList.toggle('show',d.media>0);
+  try{const G=growth();$('dkGr').classList.toggle('show',G.todayX!=null&&G.todayX>0)}catch(e){}
+  const ms=cal(E-6,E).filter(r=>r.mood!=null).map(r=>r.mood);
+  let h=150;if(ms.length){const m=avg(ms),t=Math.max(0,Math.min(1,(m-3)/5));h=Math.round(215-t*180)}
+  document.documentElement.style.setProperty('--tint-h',h);
+}
+let dkT;function flashLbl(t){const b=document.querySelector(`.dock .nb[data-t="${t}"]`),l=$('dkLbl');if(!b||!l)return;l.textContent=b.dataset.l;l.classList.add('show');clearTimeout(dkT);dkT=setTimeout(()=>l.classList.remove('show'),1100)}
 function renderAll(){
   applyProfile();
   if(!D)return;
-  const parts=[renderOverview,renderReading,renderMedia,renderSelf,renderGrowth,renderAnalysis];
+  const parts=[renderOverview,renderReading,renderMedia,renderSelf,renderGrowth,renderAnalysis,renderDock];
   for(const f of parts){try{f()}catch(e){console.error(f.name,e)}}
   const n=$('notice');if(n.dataset.extra){n.innerHTML=n.dataset.extra;n.classList.add('show')}else n.classList.remove('show');
   $('foot').textContent=`${fa(D.rows.length)} روز ثبت‌شده از ${fa(D.T-D.F+1)} روز · ${fa(jstr(D.F))} تا امروز ${fa(jstr(D.T))}`;
@@ -1118,7 +1190,7 @@ function tab(t){
   Object.values(CH).forEach(c=>c.resize&&c.resize());
   try{history.replaceState(null,'',location.search+'#'+t)}catch(e){}
 }
-document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{tab(b.dataset.t);flashLbl(b.dataset.t)});
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{curP=b.dataset.p;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));if(D)renderAnalysis()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 if(window.Chart){Chart.defaults.font.family='Vazir';}
