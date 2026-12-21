@@ -619,25 +619,443 @@ details.moreser summary::-webkit-details-marker{display:none}
 .fb em b{color:var(--ink);font-weight:700}
 .fb em{min-width:78px}
 .fmore{border:1px dashed hsla(var(--h),60%,50%,.45)!important;background:transparent!important;font-family:inherit;cursor:pointer}
+
+/* =================== v4: living sky, garden, shelf, money, illustrated dock =================== */
+/* ---------- living sky ---------- */
+.sky{position:relative;overflow:hidden;color:#fff;min-height:calc(232px + env(safe-area-inset-top));padding:calc(16px + env(safe-area-inset-top)) 0 0;isolation:isolate}
+.sky-g,.sky-g i{position:absolute;inset:0}
+.sky-g{z-index:-3}
+.sky-g i{opacity:0;transition:opacity 2.5s ease}
+.g-night{background:linear-gradient(180deg,#070b22 0%,#141c46 55%,#2a2f63 100%)}
+.g-dawn{background:linear-gradient(180deg,#24305f 0%,#7a5a9a 38%,#f08a72 72%,#ffd29a 100%)}
+.g-day{background:linear-gradient(180deg,#2f7fe0 0%,#58a8f5 50%,#a9dcff 100%)}
+.g-dusk{background:linear-gradient(180deg,#26285e 0%,#6b3f84 35%,#e0646a 68%,#ffb067 100%)}
+.g-over{background:linear-gradient(180deg,#5b6474,#8f97a6);mix-blend-mode:multiply}
+.sky[data-ph=night] .g-night,.sky[data-ph=dawn] .g-dawn,.sky[data-ph=day] .g-day,.sky[data-ph=dusk] .g-dusk{opacity:1}
+.sky[data-wx=cloudy] .g-over{opacity:.38}
+.sky[data-wx=rain] .g-over{opacity:.62}
+.sky[data-wx=fair] .g-over{opacity:.08}
+/* stars */
+.sky-stars{position:absolute;inset:0 0 30% 0;z-index:-2;opacity:0;transition:opacity 2s}
+.sky[data-ph=night] .sky-stars{opacity:1}.sky[data-ph=dawn] .sky-stars,.sky[data-ph=dusk] .sky-stars{opacity:.35}
+.sky[data-wx=rain] .sky-stars{opacity:.12}
+.cloud{}
+.sky-stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.8);opacity:var(--o)}
+.sky-stars i.twk{animation:twk var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes twk{from{opacity:.15;transform:scale(.6)}}
+.shoot{position:absolute;z-index:-2;top:22%;left:-10%;width:90px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(14deg)}
+.sky[data-ph=night]:not([data-wx=rain]) .shoot{animation:shoot 11s 3s ease-in infinite}
+@keyframes shoot{0%,90%{opacity:0;transform:translate(0,0) rotate(14deg)}92%{opacity:1}100%{opacity:0;transform:translate(260px,64px) rotate(14deg)}}
+/* sun / moon */
+.sky-orb{position:absolute;z-index:-2;left:calc(var(--ox,.5) * 100%);top:calc(var(--oy,.3) * 100%);width:0;height:0;transition:left 2s,top 2s}
+.sky-orb .sun,.sky-orb .moon{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;opacity:0;transition:opacity 2s}
+.sky-orb .sun{background:radial-gradient(circle at 40% 38%,#fffbe0,#ffd84d 55%,#ffa42a);box-shadow:0 0 30px 10px rgba(255,210,90,.55),0 0 90px 40px rgba(255,190,80,.25)}
+.sky-orb .sun i{position:absolute;inset:-22px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,160,.35) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(circle,transparent 42%,#000 45%,transparent 72%);mask:radial-gradient(circle,transparent 42%,#000 45%,transparent 72%);animation:spin 40s linear infinite}
+.sky[data-ph=dusk] .sky-orb .sun,.sky[data-ph=dawn] .sky-orb .sun{background:radial-gradient(circle at 40% 38%,#fff0c8,#ffb15a 55%,#ff7a45);box-shadow:0 0 40px 16px rgba(255,140,80,.5),0 0 120px 60px rgba(255,120,80,.25)}
+.sky-orb .moon{width:40px;height:40px;left:-20px;top:-20px;background:radial-gradient(circle at 38% 35%,#fffdf1,#f1e6c4 60%,#d9cba0);box-shadow:0 0 24px 6px rgba(255,246,210,.35);overflow:hidden}
+.sky-orb .moon i{position:absolute;inset:0;border-radius:50%;background:#141c46;transform:translateX(var(--mx,60%));opacity:.92}
+.sky-orb .moon::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:rgba(160,140,90,.25);top:12px;left:9px;box-shadow:12px 10px 0 -1px rgba(160,140,90,.22),4px 18px 0 -2px rgba(160,140,90,.2)}
+.sky[data-ph=day] .sun,.sky[data-ph=dawn] .sun,.sky[data-ph=dusk] .sun,.sky[data-ph=night] .moon{opacity:1}
+.sky[data-wx=rain] .sky-orb{opacity:.25}.sky[data-wx=cloudy] .sky-orb{opacity:.6}
+/* clouds */
+.sky-clouds{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cloud{position:absolute;left:0;top:var(--y);width:var(--w);opacity:var(--o);animation:drift var(--d) linear infinite;animation-delay:var(--dl);will-change:transform}
+.cloud svg{display:block;width:100%;fill:var(--cf,#fff);filter:drop-shadow(0 6px 10px rgba(20,30,60,.12))}
+@keyframes drift{from{transform:translateX(-140%)}to{transform:translateX(calc(100vw + 40%))}}
+.sky[data-ph=night] .cloud{--cf:#4a5288}.sky[data-ph=dusk] .cloud{--cf:#ffc2a6}.sky[data-ph=dawn] .cloud{--cf:#ffd6c6}
+.sky[data-wx=cloudy] .cloud,.sky[data-wx=rain] .cloud{--cf:#dfe3ea}
+.sky[data-wx=rain] .cloud{--cf:#aeb6c4}
+.sky[data-ph=night][data-wx=rain] .cloud,.sky[data-ph=night][data-wx=cloudy] .cloud{--cf:#3d4466}
+/* birds */
+.sky-birds{position:absolute;top:30%;left:0;z-index:-1;display:none}
+.sky[data-ph=day][data-wx=clear] .sky-birds,.sky[data-ph=day][data-wx=fair] .sky-birds{display:block}
+.sky-birds svg{position:absolute;width:22px;fill:none;stroke:rgba(30,40,70,.55);stroke-width:1.6;stroke-linecap:round;animation:fly 26s linear infinite}
+.sky-birds svg path{animation:flap .5s ease-in-out infinite alternate;transform-origin:center}
+.sky-birds svg+svg{width:16px;top:14px;animation-delay:-1.2s;animation-duration:27s}
+@keyframes fly{from{transform:translate(-40px,0)}50%{transform:translate(50vw,-18px)}to{transform:translate(calc(100vw + 40px),6px)}}
+@keyframes flap{to{transform:scaleY(.5)}}
+/* rain */
+.sky-rain{position:absolute;inset:0;z-index:-1;display:none;pointer-events:none}
+.sky[data-wx=rain] .sky-rain{display:block}
+.sky-rain i{position:absolute;top:-20px;left:var(--x);width:1.5px;height:16px;border-radius:2px;background:linear-gradient(transparent,rgba(220,232,255,.85));animation:rain var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes rain{to{transform:translate(-18px,270px)}}
+/* mountains */
+.sky-mtn{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:92px;z-index:0}
+.sky-mtn .m1{fill:hsla(230,30%,30%,.35)}
+.sky-mtn .m2{fill:hsla(228,28%,24%,.55)}
+.sky-mtn .snow{fill:rgba(255,255,255,.85)}
+.sky[data-ph=night] .sky-mtn .snow{fill:rgba(220,228,255,.55)}
+.sky-mtn .m3{fill:var(--bg)}
+/* header content */
+.sky-in{position:relative;z-index:1;display:flex;align-items:flex-start;gap:12px}
+.sky .who{flex:1;min-width:0;text-shadow:0 1px 10px rgba(10,20,50,.35)}
+.sky .greet{font-size:12.5px;font-weight:600;opacity:.92;color:#fff!important}
+.sky .who h1{font-size:23px;font-weight:800;line-height:1.35;letter-spacing:-.3px;color:#fff}
+.sky .who .motto{color:rgba(255,255,255,.92)!important}
+.sky .who .stl{color:rgba(255,255,255,.82)!important;font-size:11px}
+.sky .dot{box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.sky-side{display:flex;align-items:center;gap:10px}
+.sky .icbtn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px}
+.avw{position:relative;width:56px;height:56px;border:0;background:none;padding:0;cursor:pointer;flex-shrink:0}
+.avw .lr{position:absolute;inset:0;width:56px;height:56px;transform:rotate(-90deg)}
+.avw .lr circle{fill:none;stroke-width:3.5;stroke-linecap:round}
+.avw .lr .tr{stroke:rgba(255,255,255,.28)}
+.avw .lr .pr{stroke:#ffe27a;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 3px rgba(255,220,120,.7))}
+.avw .av{position:absolute;inset:6px;width:auto;height:auto;border-radius:50%;display:grid!important;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.avw .lvb{position:absolute;bottom:-3px;left:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffe27a;color:#4a3200;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sky-chip{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:6px 12px 6px 14px;border-radius:999px;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25);max-width:100%}
+.sky-chip:empty{display:none}
+.sky-chip .wi{font-size:15px}
+.sky+main{position:relative;margin-top:-4px}
+@media (min-width:900px){.sky{min-height:260px}.sky-mtn{height:110px}.sky .who h1{font-size:28px}}
+/* paused when off-screen or hidden */
+.sky.paused *,.sky.paused *::before,.sky.paused *::after{animation-play-state:paused!important}
+
+/* ---------- illustrated dock ---------- */
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;padding-right:0!important}
+body::before{display:none}
+.dock{position:fixed;z-index:20;left:50%;right:auto;top:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));display:block;flex-direction:row}
+.dk-bar{position:relative;display:flex;align-items:center;gap:2px;padding:7px;border-radius:32px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.72));backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 40px rgba(40,30,80,.18),0 3px 10px rgba(0,0,0,.06),inset 0 1px 0 #fff}
+@media (prefers-color-scheme:dark){.dk-bar{background:linear-gradient(180deg,rgba(38,42,54,.88),rgba(22,25,32,.84));border-color:rgba(255,255,255,.09);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}}
+.dk-blob{position:absolute;top:7px;bottom:7px;right:0;width:52px;border-radius:26px;pointer-events:none;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--b1,#ff9f1c) 26%,transparent),color-mix(in srgb,var(--b2,#ff5d8f) 22%,transparent));
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--b1,#ff9f1c) 40%,transparent),0 6px 16px color-mix(in srgb,var(--b1,#ff9f1c) 30%,transparent);
+  transform:translateX(var(--bx,0));transition:transform .55s cubic-bezier(.34,1.45,.5,1),width .45s cubic-bezier(.34,1.3,.5,1),background .5s,box-shadow .5s}
+.dk-blob.sq{animation:squish .55s ease}
+@keyframes squish{35%{border-radius:20px 34px 34px 20px;scale:1.06 .88}70%{scale:.98 1.04}}
+.dock .nb{position:relative;z-index:1;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:0;flex:0 0 auto;height:54px;min-width:54px;width:auto;padding:0 14px;border:0;border-radius:27px;background:none!important;box-shadow:none!important;
+  cursor:pointer;color:var(--ink2);font:inherit;font-size:13px;font-weight:800;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,1.5,.6,1)}
+.dock .nb:active{transform:scale(.9)}
+.dock .nb .ic{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;transition:transform .45s cubic-bezier(.34,1.6,.5,1),filter .4s}
+.dock .nb .ic svg{width:28px;height:28px;overflow:visible;stroke:none;stroke-width:1}
+.dock .nb:not(.on) .ic{filter:saturate(.35) brightness(1.02);opacity:.82;transform:scale(.9)}
+@media (prefers-color-scheme:dark){.dock .nb:not(.on) .ic{filter:saturate(.3) brightness(.85)}}
+.dock .nb.on .ic{transform:scale(1.12) translateY(-1px)}
+.dock .nb .lb{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .45s cubic-bezier(.3,1.2,.5,1),opacity .3s,margin .45s;color:color-mix(in srgb,var(--c1) 80%,var(--ink))}
+.dock .nb.on .lb{max-width:110px;opacity:1;margin-right:7px}
+/* badges */
+.dock .bdg{position:absolute;top:1px;left:1px;min-width:18px;height:15px;padding:0 3px;border-radius:8px;font-size:9.5px;font-weight:800;line-height:15px;text-align:center;color:#fff;background:var(--bc,var(--muted));box-shadow:0 0 0 2px var(--card);font-variant-numeric:tabular-nums}
+.dock .bdg:empty{display:none}
+.dock .nb.on .bdg{display:none}
+.dock .lb .sc2{display:inline-block;margin-right:5px;padding:0 6px;border-radius:8px;font-size:11px;line-height:18px;color:#fff;background:var(--bc,var(--muted))}
+.dock .lb .sc2:empty{display:none}
+.dock .ping,.dock .edot{position:absolute;top:9px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--card);display:none}
+.dock .ping.show,.dock .edot.show{display:block}
+.dock .nb.on .ping,.dock .nb.on .edot{display:none}
+.dock .rd{position:absolute;bottom:4px;right:50%;transform:translateX(50%);display:flex;gap:1.5px;direction:ltr}
+.dock .nb.on .rd{right:auto;left:14px;transform:none}
+.dock .rd i{width:3px;height:3px;border-radius:1px;background:currentColor;opacity:.16}
+.dock .rd i.f{background:#16a3a0;opacity:1}
+.dkl{display:none!important}
+/* icon motion (only when active) */
+.i-moon{display:none}
+.dock.night .i-sun{display:none}.dock.night .i-moon{display:inline}
+.nb.on .rays{animation:spin 9s linear infinite;transform-origin:16px 16px}
+.nb.on .i-sun{animation:pulse 2.6s ease-in-out infinite;transform-origin:16px 16px}
+.nb.on .i-moon .twk{animation:twk 1.4s ease-in-out infinite alternate;transform-origin:25px 8px}
+.nb.on .petals{animation:bloom 3.2s ease-in-out infinite;transform-origin:16px 13px}
+.nb.on[data-t=pt] svg{animation:sway 3.2s ease-in-out infinite;transform-origin:16px 30px}
+.nb.on .leaf{animation:sway 2.4s ease-in-out infinite reverse;transform-origin:16px 25px}
+.nb.on .bk2{animation:bob 2.2s cubic-bezier(.4,1.6,.5,1) infinite}
+.nb.on .bk3{animation:lean 2.2s ease-in-out infinite;transform-origin:25px 28px}
+.nb.on .reel{animation:spin 3.2s linear infinite;transform-origin:15px 15px}
+.nb[data-t=pl] .coin{opacity:0}
+.nb.on .coin{animation:coin 2.6s cubic-bezier(.5,0,.6,1) infinite}
+.nb.on .pig{animation:pigb 2.6s ease infinite;transform-origin:16px 28px}
+.nb.tapd .ic{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes bloom{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.08)}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+@keyframes lean{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}}
+@keyframes coin{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:translateY(-2px)}45%{opacity:1;transform:translateY(7px)}55%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes pigb{0%,42%,100%{transform:scale(1)}50%{transform:scale(1.07,.93)}60%{transform:scale(.97,1.04)}}
+@keyframes pop{40%{transform:scale(1.35) rotate(-8deg)}}
+@media (min-width:900px){.dock .nb{height:56px}.dock .nb .lb{max-width:0}.dock .nb.on .lb{max-width:120px}}
+
+/* ---------- garden ---------- */
+.garden-c{overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,#bfe6ff 38%,var(--card)) 0%,var(--card) 62%)}
+@media (prefers-color-scheme:dark){.garden-c{background:linear-gradient(180deg,#16213a 0%,var(--card) 70%)}}
+.garden{position:relative;margin:8px -8px 0}
+.garden svg{display:block;width:100%;height:auto;overflow:visible}
+.gd-ground{fill:#9fd27a}.gd-ground2{fill:#7cbf5a}.gd-path{fill:#c9a274;opacity:.55}
+@media (prefers-color-scheme:dark){.gd-ground{fill:#2c4a2a}.gd-ground2{fill:#23401f}.gd-path{fill:#5a4630;opacity:.6}}
+.pl{cursor:pointer}
+.pl .mound{fill:#8a5a36}
+@media (prefers-color-scheme:dark){.pl .mound{fill:#5a3b24}}
+.pl .grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--gd)}
+.pl .sway{transform-box:fill-box;transform-origin:50% 100%;animation:swayG var(--sd,4s) ease-in-out infinite;animation-delay:var(--sdl,0s)}
+.pl .head{transform-box:fill-box;transform-origin:50% 50%;animation:bloomIn .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--gd) + .5s)}
+.pl.sel .mound{fill:var(--acc)}
+.pl:active .sway{animation-duration:.3s}
+@keyframes grow{from{transform:scale(.2,0)}}
+@keyframes bloomIn{from{transform:scale(0) rotate(-40deg)}}
+@keyframes swayG{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.bfly{animation:bfly 14s ease-in-out infinite}
+.bfly .w{transform-box:fill-box;transform-origin:50% 50%;animation:flapB .25s ease-in-out infinite alternate}
+.bfly.b2{animation-duration:18s;animation-delay:-6s}
+@keyframes bfly{0%{transform:translate(20px,70px)}25%{transform:translate(120px,44px)}50%{transform:translate(230px,64px)}75%{transform:translate(300px,40px)}100%{transform:translate(20px,70px)}}
+@keyframes flapB{to{transform:scaleX(.25)}}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.gleg span{display:inline-flex;align-items:center;gap:5px}
+.gleg svg{width:16px;height:18px}
+.gdef{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.9}
+
+/* ---------- 12-week trend ---------- */
+.trend{position:relative;margin:6px -4px 0}
+.trend svg{display:block;width:100%;height:auto;overflow:visible}
+.trend .ax{stroke:var(--line);stroke-width:1}
+.trend .axt{font-size:9px;fill:var(--muted);font-family:Vazir}
+.trend .ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.6s cubic-bezier(.3,.7,.2,1) both}
+.trend .ln.l1{animation-delay:.15s}.trend .ln.l2{animation-delay:.3s}
+@keyframes draw{from{stroke-dashoffset:1}}
+.trend .ar{animation:fadeA 1.2s .6s both}
+@keyframes fadeA{from{opacity:0}}
+.trend .pt{animation:fadeA .4s both;animation-delay:calc(1s + var(--i) * .05s)}
+.trend .hit{fill:transparent;cursor:pointer}
+.trend .guide{stroke:var(--muted);stroke-dasharray:3 3;opacity:0;transition:opacity .2s}
+.trend .guide.on{opacity:.6}
+.trend .s-off{opacity:0;transition:opacity .3s}
+.trl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.trl button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;transition:opacity .2s}
+.trl button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.trl button.off{opacity:.4}
+.trcap{min-height:22px;margin-top:6px;font-size:12px;color:var(--ink2);text-align:center}
+
+/* ---------- bookshelf ---------- */
+.bshelf{--row:150px;display:flex;flex-wrap:wrap;align-items:flex-end;padding:10px 10px 0;margin:12px -6px 0;border-radius:14px;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--row) - 14px),#a8743f calc(var(--row) - 14px),#8a5a2c calc(var(--row) - 4px),rgba(0,0,0,.12) calc(var(--row) - 4px),rgba(0,0,0,0) var(--row)) top/100% var(--row) repeat-y,
+    linear-gradient(180deg,#f3e6d3,#ead7bd);box-shadow:inset 0 2px 10px rgba(80,50,20,.18)}
+@media (prefers-color-scheme:dark){.bshelf{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--row) - 14px),#6b4626 calc(var(--row) - 14px),#4e3219 calc(var(--row) - 4px),rgba(0,0,0,.3) calc(var(--row) - 4px),rgba(0,0,0,0) var(--row)) top/100% var(--row) repeat-y,
+    linear-gradient(180deg,#2a2119,#231b14)}}
+.bslot{height:var(--row);display:flex;align-items:flex-end;padding-bottom:14px}
+.spine{position:relative;width:var(--w);height:var(--h);margin:0 1px;border:0;padding:0;border-radius:3px 3px 1px 1px;cursor:pointer;
+  background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.12) 18%,rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),hsl(var(--hu) 52% 46%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),2px 0 3px rgba(0,0,0,.18);color:#fff;transform-origin:50% 100%;
+  transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;animation:slideIn .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--dl)}
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:3px;background:hsl(var(--hu) 70% 78% / .8)}
+.spine::before{top:10px}.spine::after{bottom:12px}
+.spine span{position:absolute;inset:18px 0 18px;writing-mode:vertical-rl;font-size:10.5px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.spine.cur .rib{position:absolute;top:-2px;left:22%;width:6px;height:calc(100% + 16px);background:linear-gradient(#e23b4e,#c0283a);clip-path:polygon(0 0,100% 0,100% 100%,50% 92%,0 100%);z-index:-1;animation:ribbon 3s ease-in-out infinite}
+.spine.lean{transform:rotate(-7deg);margin-left:8px}
+.spine.out{transform:translateY(-22px) rotate(-3deg) scale(1.04);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 14px 22px rgba(0,0,0,.28);z-index:2}
+@keyframes slideIn{from{transform:translateY(-30px);opacity:0}}
+@keyframes ribbon{50%{transform:rotate(2deg)}}
+.shelf-deco{height:var(--row);display:flex;align-items:flex-end;padding-bottom:14px;margin-right:auto}
+.shelf-deco svg{width:34px;height:52px}
+.bkd{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s cubic-bezier(.3,1,.4,1),opacity .3s,margin .3s}
+.bkd.on{max-height:320px;opacity:1;margin-top:12px}
+.bkd .in{display:flex;gap:14px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.bkd .cov{width:54px;height:76px;flex-shrink:0;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,rgba(0,0,0,.25) 0 6px,transparent 6px),hsl(var(--hu) 52% 46%);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.bkd h4{font-size:14.5px;font-weight:800;margin-bottom:2px}
+.bkd .st{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:4px}
+.bkd .st b{font-weight:800}
+.bkd .bdots{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px;direction:ltr;justify-content:flex-end}
+.bkd .bdots i{width:7px;height:7px;border-radius:2px;background:var(--empty)}
+.bkd .bdots i.y{background:hsl(var(--hu) 55% 50%)}
+.bklist{margin-top:12px}.bklist summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--acc)}
+
+/* ---------- page-flip reading goal ---------- */
+.flip-c{overflow:hidden}
+.flipw{display:flex;gap:16px;align-items:center}
+.fbook{position:relative;width:176px;height:122px;flex-shrink:0;perspective:700px;margin:4px 0}
+.fbook .pg{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#fffdf6,#f6efe0);border:1px solid #e7dcc6;box-shadow:0 8px 18px rgba(80,60,20,.14)}
+@media (prefers-color-scheme:dark){.fbook .pg{background:linear-gradient(90deg,#2b2a26,#24231f);border-color:#3a382f}}
+.fbook .pl_{left:0;border-radius:10px 2px 2px 10px}.fbook .pr_{right:0;border-radius:2px 10px 10px 2px}
+.fbook .pg::after{content:"";position:absolute;inset:16px 12px;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(120,100,60,.13) 9px 10px)}
+.fbook .stack{position:absolute;bottom:-4px;height:6px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(90deg,#efe5cf 0 2px,#d9cba9 2px 3px)}
+.fbook .stack.l{left:3px;width:calc(50% - 4px)}.fbook .stack.r{right:3px;width:calc(50% - 4px)}
+.fbook .leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0 50%;border-radius:2px 10px 10px 2px;background:linear-gradient(90deg,#f3ead6,#fffdf6);border:1px solid #e7dcc6;
+  backface-visibility:visible;animation:flipL .75s cubic-bezier(.45,.05,.35,1) both;animation-delay:calc(.35s + var(--i) * .32s)}
+@media (prefers-color-scheme:dark){.fbook .leaf{background:linear-gradient(90deg,#24231f,#2f2d28);border-color:#3a382f}}
+@keyframes flipL{0%{transform:rotateY(0)}70%{opacity:1}100%{transform:rotateY(-180deg);opacity:0}}
+.fbook .wk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.fbook .wk b{font-size:30px;font-weight:900;line-height:1;color:var(--ink)}
+.fbook .wk small{font-size:11px;color:var(--muted);margin-top:4px}
+.fbook .mark{position:absolute;top:-6px;right:22%;width:10px;height:44px;background:linear-gradient(#ff6b6b,#e23b4e);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);z-index:3;animation:ribbon 3s ease-in-out infinite}
+.fmeta{flex:1;min-width:0}
+.fmeta h3{margin-bottom:2px}
+.fdays{display:flex;gap:4px;margin:10px 0 6px}
+.fdays i{flex:1;height:26px;border-radius:7px;background:var(--empty);display:grid;place-items:center;font-style:normal;font-size:10px;color:var(--muted);font-weight:700;position:relative;overflow:hidden}
+.fdays i.y{background:var(--good);color:#fff;animation:inkIn .5s both;animation-delay:calc(.35s + var(--k) * .32s)}
+.fdays i.f{opacity:.45}
+@keyframes inkIn{from{background:var(--empty);color:var(--muted)}}
+.fmo{margin-top:8px}
+.fmo .bar{height:8px}
+.fmo .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:4px}
+.fgoal{font-size:12px;margin-top:6px;color:var(--muted)}
+@media (max-width:420px){.flipw{flex-direction:column;align-items:stretch}.fbook{align-self:center;width:200px;height:128px}}
+
+/* ---------- money ---------- */
+.pig-c{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,#ff8fb8 22%,transparent),transparent 60%),radial-gradient(80% 70% at 0% 100%,color-mix(in srgb,#ffc531 18%,transparent),transparent 60%),var(--card)}
+.pigw{display:flex;align-items:center;gap:14px}
+.pigsvg{width:150px;flex-shrink:0}
+.pigsvg svg{display:block;width:100%;height:auto;overflow:visible}
+.pig-body{animation:pigIn .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pigIn{from{transform:translateY(16px) scale(.9);opacity:0}}
+.pig-fill{transition:transform 1.6s cubic-bezier(.3,.9,.3,1) .6s}
+.pig-wave{animation:wave 3.2s linear infinite}
+@keyframes wave{to{transform:translateX(-60px)}}
+.pig-coin{animation:coinDrop 1.1s cubic-bezier(.55,0,.7,1) both;animation-delay:var(--cd)}
+@keyframes coinDrop{0%{transform:translateY(-70px);opacity:0}20%{opacity:1}80%{transform:translateY(0);opacity:1}100%{transform:translateY(8px);opacity:0}}
+.pig-wig{transform-box:fill-box;transform-origin:50% 100%;animation:pigWig 1.1s ease both;animation-delay:1.6s}
+@keyframes pigWig{30%{transform:scale(1.04,.95)}60%{transform:scale(.98,1.03)}}
+.pig-tail{transform-box:fill-box;transform-origin:100% 50%;animation:tail 2.4s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(18deg)}}
+.pig-eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.pigm{flex:1;min-width:0}
+.pigm .k{font-size:12px;color:var(--muted)}
+.pigm .big{font-size:24px;font-weight:900;line-height:1.3;letter-spacing:-.3px}
+.pigm .big small{font-size:12px;font-weight:700;color:var(--muted);margin-right:3px}
+.pigm .bar{height:10px;margin-top:8px}
+.pigm .bar i{background:linear-gradient(90deg,#f5b10a,#f0609a)}
+.pigm .gl{font-size:12px;color:var(--ink2);margin-top:6px}
+.pigm .btn{margin-top:10px}
+.pig-empty .pigsvg{opacity:.85}
+.pig-empty h2{font-size:20px;font-weight:900;margin:2px 0 4px}
+.pig-empty p{font-size:12.5px;color:var(--ink2);line-height:1.9}
+.sparkle{animation:spk 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.sparkle.s2{animation-delay:-.8s}.sparkle.s3{animation-delay:-1.5s}
+@keyframes spk{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
+.ghost{opacity:.45;filter:grayscale(.6)}
+.dnw{display:flex;align-items:center;gap:14px;margin-top:8px}
+.dnw svg{width:132px;height:132px;flex-shrink:0;transform:rotate(-90deg)}
+.dn-seg{fill:none;stroke-width:22;stroke-linecap:butt;animation:dnIn 1.1s cubic-bezier(.3,.8,.3,1) both;animation-delay:var(--dd);transition:stroke-width .25s;cursor:pointer}
+.dn-seg.hl{stroke-width:28}
+@keyframes dnIn{from{stroke-dasharray:0 100}}
+.dnc{position:relative}
+.dnc .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.dnc .ctr b{font-size:17px;font-weight:900;line-height:1.2}
+.dnc .ctr small{font-size:10.5px;color:var(--muted)}
+.dnl{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.dnl div{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}
+.dnl i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.dnl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dnl b{font-weight:800;font-size:12px}
+.dnl em{font-style:normal;color:var(--muted);font-size:11px;min-width:30px;text-align:left}
+.dbars svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.dbars .b{transform-box:fill-box;transform-origin:50% 100%;animation:barUp .7s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i) * .025s)}
+@keyframes barUp{from{transform:scaleY(0)}}
+.dbars .avl{stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1.2}
+.dbars text{font-size:9px;fill:var(--muted);font-family:Vazir}
+.mny-up{color:var(--bad)}.mny-dn{color:var(--good)}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sky *,.dock *,.garden *,.trend *,.bshelf *,.fbook *,.fdays *,.pig-c *,.dnw *,.dbars *{animation:none!important;transition:none!important}
+  .fbook .leaf,.shoot,.sky-rain i{display:none}
+  .nb[data-t=pl] .coin{opacity:1}
+  .cloud{left:var(--x)}
+}
+
+/* ---------- bank statement ---------- */
+.bank-c{background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,#7c5cf0 14%,transparent),transparent 60%),var(--card)}
+.bmonths{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.bmonths button{flex:0 0 auto;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
+.bmonths button.on{background:#7c5cf0;border-color:#7c5cf0;color:#fff}
+.bhd{display:flex;gap:14px;align-items:flex-start}
+.bcard{position:relative;width:78px;height:52px;flex-shrink:0;border-radius:9px;background:linear-gradient(135deg,#8f7bff,#4b34c9 60%,#16a3a0);box-shadow:0 8px 18px rgba(80,60,200,.3);overflow:hidden;animation:cardIn .8s cubic-bezier(.3,1.4,.5,1) both}
+.bcard i{position:absolute;top:12px;right:10px;width:14px;height:11px;border-radius:3px;background:linear-gradient(135deg,#ffe08a,#d9a521)}
+.bcard::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);animation:shine 4s 1s ease-in-out infinite}
+.bcard span{position:absolute;bottom:6px;left:8px;font-size:10px;font-weight:800;color:#fff}
+@keyframes cardIn{from{transform:rotateY(70deg) translateX(-20px);opacity:0}}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+.bhd .k{font-size:12px;color:var(--muted)}
+.bhd .big{font-size:24px;font-weight:900;line-height:1.3}
+.bhd .big small{font-size:12px;color:var(--muted);font-weight:700}
+.bmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink2)}
+.bsub{font-size:12.5px;font-weight:800;margin:16px 0 4px;color:var(--ink)}
+.tpl,.bmo{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.tpr,.bmr{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;gap:8px;align-items:center;font-size:12px}
+.tpr span,.bmr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpr b,.bmr b{font-size:11.5px;font-weight:800;min-width:4.2em;text-align:left}
+.bt{height:9px;border-radius:5px;background:var(--empty);overflow:hidden}
+.bt i{display:block;height:100%;border-radius:5px;background:linear-gradient(270deg,#7c5cf0,#16a3a0);transform-origin:100% 50%;animation:barX .9s cubic-bezier(.3,1,.4,1) both;animation-delay:calc(.2s + var(--i) * .07s)}
+.bmr.on b{color:#7c5cf0}
+@keyframes barX{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.bank-c *{animation:none!important}}
+
+.blk{display:flex;gap:14px;align-items:center}
+.blk svg{width:58px;height:58px;flex-shrink:0;animation:lockIn .8s cubic-bezier(.3,1.5,.5,1) both}
+.blk .sh{animation:shackle 3.5s 1s ease-in-out infinite}
+.blk b{font-size:14.5px;font-weight:800}
+.blk p{font-size:12px;color:var(--muted);line-height:1.9;margin-top:2px}
+@keyframes lockIn{from{transform:scale(.6) rotate(-12deg);opacity:0}}
+@keyframes shackle{0%,80%,100%{transform:none}88%{transform:translateY(-3px)}}
+.block-row{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:11.5px}
+@media (prefers-reduced-motion:reduce){.blk *,.blk svg{animation:none!important}}
+
+@media (min-width:900px){.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.dnl{max-width:360px}}
+@media (max-width:420px){.pigsvg{width:116px}.pig-empty h2{font-size:18px}.pigm .big{font-size:21px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="who" onclick="openProfile()"><h1 id="pName">سینا بافتی</h1><p class="motto" id="pMotto"></p><p class="stl"><span class="dot" id="dot"></span><span id="st">در حال بارگذاری…</span></p></div>
-  <div class="av" id="av" onclick="openProfile()" style="display:none">س</div>
-  <button class="icbtn tap" id="rb" onclick="load(true)" aria-label="بروزرسانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button>
-</div></header>
-
-<nav class="dock" id="nav" aria-label="منو">
-  <div class="pill main">
-    <button class="nb" data-t="md" aria-label="فیلم و سریال" data-l="فیلم و سریال"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg><span class="ping" id="dkMd"></span></button>
-    <button class="nb" data-t="pt" aria-label="الگوها" data-l="الگوها"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg><span class="edot" id="dkEmo"></span></button>
-    <button class="nb ring on" data-t="td" aria-label="امروز" data-l="امروز"><svg class="rg" viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="25"/><circle class="pr" id="dkArc" cx="30" cy="30" r="25"/></svg><b id="dkScore">—</b><span class="sl" id="dkSlots"><i></i><i></i><i></i><i></i></span></button>
-    <button class="nb" data-t="gr" aria-label="رشد" data-l="رشد"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg><span class="rd" id="dkRead"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ping" id="dkGr"></span></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="gSun" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffc62e"/><stop offset="1" stop-color="#ff8a1f"/></radialGradient>
+  <linearGradient id="gPetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ac6"/><stop offset="1" stop-color="#e8478f"/></linearGradient>
+  <linearGradient id="gPig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2d6"/><stop offset="1" stop-color="#f27aa3"/></linearGradient>
+  <radialGradient id="gCoin" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff1a8"/><stop offset=".6" stop-color="#f7c331"/><stop offset="1" stop-color="#d9930c"/></radialGradient>
+  <linearGradient id="gReel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#5a40d8"/></linearGradient>
+</defs></svg>
+<header class="sky" id="sky" data-ph="day" data-wx="fair">
+  <div class="sky-g" aria-hidden="true"><i class="g-night"></i><i class="g-dawn"></i><i class="g-day"></i><i class="g-dusk"></i><i class="g-over"></i></div>
+  <div class="sky-stars" id="skyStars" aria-hidden="true"></div>
+  <i class="shoot" aria-hidden="true"></i>
+  <div class="sky-orb" id="skyOrb" aria-hidden="true"><div class="sun"><i></i></div><div class="moon" id="moon"><i></i></div></div>
+  <div class="sky-clouds" id="skyClouds" aria-hidden="true"></div>
+  <div class="sky-birds" aria-hidden="true"><svg viewBox="0 0 40 14"><path d="M2 8q5-6 9 0q4-6 9 0"/></svg><svg viewBox="0 0 40 14"><path d="M2 8q5-6 9 0q4-6 9 0"/></svg></div>
+  <div class="sky-rain" id="skyRain" aria-hidden="true"></div>
+  <svg class="sky-mtn" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="m1" d="M0 70 L30 58 L62 64 L96 40 L118 52 L150 30 L170 42 L200 26 L232 46 L262 36 L300 54 L330 44 L362 58 L400 48 L400 100 L0 100Z"/>
+    <path class="m2" d="M0 78 L40 66 L70 72 L100 60 L128 70 L156 50 L176 38 L188 31 L200 38 L222 52 L250 62 L286 56 L320 68 L356 60 L400 70 L400 100 L0 100Z"/>
+    <path class="snow" d="M176 38 L188 31 L200 38 L194 40 L188 36 L182 41Z"/>
+    <path class="m3" d="M0 88 Q60 76 120 84 T240 82 T400 86 L400 100 L0 100Z"/>
+  </svg>
+  <div class="wrap sky-in">
+    <div class="who" onclick="openProfile()"><p class="greet" id="greet"></p><h1 id="pName">سینا بافتی</h1><p class="motto" id="pMotto"></p><p class="stl"><span class="dot" id="dot"></span><span id="st">در حال بارگذاری…</span></p></div>
+    <div class="sky-side">
+      <button class="icbtn tap" id="rb" onclick="load(true)" aria-label="بروزرسانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button>
+      <button class="avw tap" id="dkMe" onclick="openProfile()" aria-label="پروفایل"><svg class="lr" viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="27"/><circle class="pr" id="dkLvArc" cx="30" cy="30" r="27"/></svg><span class="av" id="av">س</span><span class="lvb" id="dkLv">۱</span></button>
+    </div>
   </div>
-  <div class="pill solo"><button class="nb me" id="dkMe" onclick="openProfile()" aria-label="پروفایل" data-l="پروفایل"><svg class="lr" viewBox="0 0 52 52"><circle class="tr" cx="26" cy="26" r="23"/><circle class="pr" id="dkLvArc" cx="26" cy="26" r="23"/></svg><span class="mav" id="dkAv">س</span><span class="lvb" id="dkLv">۱</span></button></div>
-  <div class="dkl" id="dkLbl"></div>
-</nav>
+  <div class="wrap"><div class="sky-chip" id="skyChip"></div></div>
+</header>
+
+<nav class="dock" id="nav" aria-label="منو"><div class="dk-bar" id="dkBar"><span class="dk-blob" id="dkBlob" aria-hidden="true"></span>
+  <button class="nb on" data-t="td" data-l="امروز" aria-label="امروز" style="--c1:#ff9f1c;--c2:#ff5d8f"><span class="ic"><svg viewBox="0 0 32 32">
+    <g class="i-sun"><g class="rays" stroke="#ffae1f" stroke-width="2.4" stroke-linecap="round"><path d="M16 2.5v3.2M16 26.3v3.2M2.5 16h3.2M26.3 16h3.2M6.4 6.4l2.3 2.3M23.3 23.3l2.3 2.3M6.4 25.6l2.3-2.3M23.3 8.7l2.3-2.3"/></g><circle cx="16" cy="16" r="7.2" fill="url(#gSun)"/><circle cx="13.6" cy="13.8" r="1.6" fill="#fff" opacity=".55"/></g>
+    <g class="i-moon"><path d="M20.5 5.5a11 11 0 1 0 6 16.2A9 9 0 0 1 20.5 5.5z" fill="#ffd77a"/><circle cx="12.5" cy="15" r="1.4" fill="#e9b94a"/><circle cx="16" cy="21.5" r="1" fill="#e9b94a"/><path class="twk" d="M25 6l.7 1.6 1.6.7-1.6.7L25 10.6l-.7-1.6-1.6-.7 1.6-.7z" fill="#fff3c4"/></g>
+  </svg></span><span class="lb">امروز<span class="sc2" id="dkScore2"></span></span><b class="bdg" id="dkScore"></b></button>
+  <button class="nb" data-t="pt" data-l="باغ و الگوها" aria-label="الگوها" style="--c1:#f0509a;--c2:#22b573"><span class="ic"><svg viewBox="0 0 32 32">
+    <path d="M16 30V17" stroke="#2fa45f" stroke-width="2.2" stroke-linecap="round"/><path class="leaf" d="M16 25c-4.5 .3-7-2-7.5-5 3.8-.4 6.6 1.3 7.5 5z" fill="#47c26f"/>
+    <g class="petals"><circle cx="16" cy="6.6" r="4.3" fill="url(#gPetal)"/><circle cx="22.3" cy="11.2" r="4.3" fill="url(#gPetal)"/><circle cx="19.9" cy="18.6" r="4.3" fill="url(#gPetal)"/><circle cx="12.1" cy="18.6" r="4.3" fill="url(#gPetal)"/><circle cx="9.7" cy="11.2" r="4.3" fill="url(#gPetal)"/></g>
+    <circle cx="16" cy="13" r="3.6" fill="#ffcf3a"/><circle cx="15" cy="12" r="1" fill="#fff" opacity=".7"/>
+  </svg></span><span class="lb">الگوها</span><span class="edot" id="dkEmo"></span></button>
+  <button class="nb" data-t="gr" data-l="رشد و مطالعه" aria-label="رشد و مطالعه" style="--c1:#0fa3a3;--c2:#f5a524"><span class="ic"><svg viewBox="0 0 32 32">
+    <rect x="3.5" y="9" width="6" height="19" rx="1.4" fill="#16a3a0"/><rect x="3.5" y="12" width="6" height="1.6" fill="#bff0ea"/><rect x="3.5" y="23" width="6" height="1.6" fill="#bff0ea"/>
+    <g class="bk2"><rect x="10.5" y="5" width="7" height="23" rx="1.4" fill="#f5a524"/><rect x="10.5" y="8.5" width="7" height="1.6" fill="#fff2cf"/><circle cx="14" cy="17" r="1.6" fill="#fff2cf"/></g>
+    <g class="bk3"><rect x="19" y="10" width="6.2" height="18" rx="1.4" fill="#8b6cf2" transform="rotate(14 22 28)"/></g>
+    <path d="M2 28.5h28" stroke="#b07a46" stroke-width="2" stroke-linecap="round"/>
+  </svg></span><span class="lb">رشد</span><span class="ping" id="dkGr"></span><span class="rd" id="dkRead"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+  <button class="nb" data-t="md" data-l="فیلم و سریال" aria-label="فیلم و سریال" style="--c1:#7c5cf0;--c2:#ef4a5a"><span class="ic"><svg viewBox="0 0 32 32">
+    <path d="M17 26c4 3 9 2.5 13 0" stroke="#3b2f63" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 1.4"/>
+    <g class="reel"><circle cx="15" cy="15" r="12" fill="url(#gReel)"/><circle cx="15" cy="15" r="2.2" fill="#2a1f5e"/>
+    <circle cx="15" cy="8" r="3" fill="#e6e0ff"/><circle cx="21.7" cy="12.8" r="3" fill="#e6e0ff"/><circle cx="19.1" cy="20.7" r="3" fill="#e6e0ff"/><circle cx="10.9" cy="20.7" r="3" fill="#e6e0ff"/><circle cx="8.3" cy="12.8" r="3" fill="#e6e0ff"/></g>
+  </svg></span><span class="lb">فیلم و سریال</span><span class="ping" id="dkMd"></span></button>
+  <button class="nb" data-t="pl" data-l="پول" aria-label="پول" style="--c1:#f0609a;--c2:#f5b10a"><span class="ic"><svg viewBox="0 0 32 32">
+    <g class="coin"><circle cx="16" cy="4.5" r="3.6" fill="url(#gCoin)"/><path d="M16 2.6v3.8" stroke="#c07d08" stroke-width="1" stroke-linecap="round"/></g>
+    <g class="pig"><path d="M5.5 20.5l-2.3-1.2M28 16.5c1.6-.4 2.4 .6 1.8 1.6" stroke="#e8628f" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="16" cy="18.5" rx="11" ry="8.2" fill="url(#gPig)"/><path d="M21 11.3l2.2-3.2 1.2 4.4z" fill="#f27aa3"/>
+    <rect x="9" y="24" width="3.3" height="4.6" rx="1.2" fill="#e8628f"/><rect x="19.4" y="24" width="3.3" height="4.6" rx="1.2" fill="#e8628f"/>
+    <ellipse cx="26.2" cy="19.5" rx="2.6" ry="2.2" fill="#ff9fbf"/><circle cx="25.6" cy="19.4" r=".5" fill="#b84a72"/><circle cx="26.9" cy="19.4" r=".5" fill="#b84a72"/>
+    <circle cx="22" cy="16.2" r="1.1" fill="#4a2335"/><rect x="13.2" y="10.6" width="5.6" height="1.4" rx=".7" fill="#b84a72"/></g>
+  </svg></span><span class="lb">پول</span><span class="ping" id="dkPl"></span></button>
+</div><div class="dkl" id="dkLbl"></div></nav>
 
 <main class="wrap">
   <div class="notice" id="notice"></div>
@@ -673,6 +1091,7 @@ details.moreser summary::-webkit-details-marker{display:none}
   <section class="tab" id="t-pt">
     <div class="segw"><div class="seg snap s3" id="ptSeg"><button class="on" data-v="feel">حال و احساس</button><button data-v="beh">رفتار</button><button data-v="cmp">مقایسه</button></div></div>
     <div class="sub-p on" id="p-feel">
+      <div class="card garden-c" id="gardenCard"><div class="hdrow"><h3>باغ ۳۰ روز</h3><span class="sub0" id="gdSub"></span></div><div class="sub" id="gdLine">هر روز یک گیاه</div><div class="garden" id="garden"></div><div class="gleg" id="gdLeg"></div></div>
       <button class="card tap wkbtn" onclick="openStory()"><span class="wkic">✦</span><span><b>روایت هفته</b><small id="wkSub">داستان این هفته در ۵ صفحه</small></span><span class="chev" dir="ltr">‹</span></button>
       <div class="card gap1"><div class="hdrow"><h3>نقشه‌ی احساس</h3><span class="seg snap s2 mini" id="emSeg"><button class="on" data-v="30">۳۰ روز</button><button data-v="90">۹۰ روز</button></span></div><div class="sub" id="emSub">هر نقطه یک نوبت چک‌این</div><div id="emMap"></div></div>
       <div class="sec-t">چی حالم رو خوب می‌کنه؟</div>
@@ -701,6 +1120,7 @@ details.moreser summary::-webkit-details-marker{display:none}
       <div class="card gap1"><h3>انرژی اجتماعی (محاسبه‌شده)</h3><div class="sub">حال روزهای با جمع در برابر تنها</div><div id="social"></div></div>
     </div>
     <div class="sub-p" id="p-cmp">
+      <div class="card gap1 trend-c" style="margin-top:0;margin-bottom:14px"><div class="hdrow"><h3>روند ۱۲ هفته</h3><span class="sub0" id="trSub"></span></div><div class="sub">میانگین هفتگی؛ همه روی مقیاس ۰ تا ۱۰۰</div><div class="trl" id="trLeg"></div><div class="trend" id="trend"></div><div class="trcap" id="trCap"></div></div>
       <div class="grid g2">
         <div class="card"><h3>پوشش ثبت</h3><div class="sub">روزهایی که در شیت ثبت شده‌اند</div><div id="cov"></div></div>
         <div class="card"><h3>۶۰ روز اخیر</h3><div class="sub">روزهای ثبت‌نشده = ۰ • خط پررنگ: میانگین ۷ روزه</div><div class="ch sm"><canvas id="c60"></canvas></div></div>
@@ -760,12 +1180,13 @@ details.moreser summary::-webkit-details-marker{display:none}
     <div class="kpis" id="kGr"></div>
     <div class="card gap1"><h3>امتیاز تجربه (XP) در ۱۴ روز اخیر</h3><div class="sub" id="xpSub">—</div><div class="ch sm"><canvas id="cXp"></canvas></div></div>
     <div class="sec-t">مطالعه</div>
-    <div class="card" id="rdStreak"></div>
+    <div class="card flip-c" id="flipCard"></div>
+    <div class="card gap1" id="rdStreak"></div>
     <div class="kpis k4 gap1" id="kBk"></div>
-    <div class="grid g2 gap">
-      <div class="card"><h3>کتاب‌ها</h3><div class="sub" id="bkSub">—</div><div class="scroll" id="books"></div></div>
-      <div class="card"><h3>دقیقه مطالعه روزانه</h3><div class="sub">۶۰ روز اخیر</div><div class="ch"><canvas id="cRd"></canvas></div></div>
-    </div>
+    <div class="card gap1 shelf-c"><div class="hdrow"><h3>قفسه‌ی کتاب‌ها</h3><span class="sub0" id="bkSub">—</span></div><div class="sub">ضخامت = صفحه‌ها • ارتفاع = زمان مطالعه • روی هر کتاب بزن</div>
+      <div class="bshelf" id="bshelf"></div><div class="bkd" id="bkDetail"></div>
+      <details class="bklist"><summary>فهرست کامل کتاب‌ها</summary><div class="scroll" id="books"></div></details></div>
+    <div class="card gap"><h3>دقیقه مطالعه روزانه</h3><div class="sub">۶۰ روز اخیر</div><div class="ch"><canvas id="cRd"></canvas></div></div>
     <div class="grid g2 gap">
       <div class="card"><h3>صفحات در هر ماه</h3><div class="sub">مقایسه‌ی ماه‌ها</div><div class="ch"><canvas id="cRm"></canvas></div></div>
       <div class="card"><h3>مطالعه بر اساس روز هفته</h3><div class="sub">درصد روزهای ثبت‌شده‌ای که مطالعه کردی</div><div class="ch"><canvas id="cRw"></canvas></div></div>
@@ -794,6 +1215,24 @@ details.moreser summary::-webkit-details-marker{display:none}
     <div class="sec-t">پلی‌استیشن</div>
     <div class="card" id="ps"></div>
   </section>
+  <!-- پول -->
+  <section class="tab" id="t-pl">
+    <div class="sec-t"><span>صورتحساب ماهانه‌ی کارت</span><span class="muted" id="bkSrc" style="font-weight:400;font-size:11.5px"></span></div>
+    <div class="card bank-c" id="bank"></div>
+    <div class="sec-t"><span>از چک‌این شبانه</span><span class="muted" style="font-weight:400;font-size:11.5px">ستون‌های خرج، درآمد و پس‌انداز روز</span></div>
+    <div class="card pig-c" id="pig"></div>
+    <div class="kpis k4 gap1" id="kPl"></div>
+    <div class="grid g2 gap">
+      <div class="card"><div class="hdrow"><h3>پول کجا می‌ره؟</h3><span class="sub0" id="dnSub"></span></div><div id="donut"></div></div>
+      <div class="card"><div class="hdrow"><h3>خرج روزانه‌ی این ماه</h3><span class="sub0" id="dbSub"></span></div><div class="sub">خط‌چین: میانگین روزانه‌ی ماه قبل</div><div id="dayBars"></div></div>
+    </div>
+    <details class="info"><summary>ⓘ این بخش از کجا می‌آید؟</summary>
+      <p>از ستون‌های «خرج روز (تومان)»، «درآمد روز (تومان)»، «پس‌انداز روز (تومان)» و «خرج به دسته» (مثلاً <b>خوراک:۱۲۰٬۰۰۰، حمل‌ونقل:۴۵٬۰۰۰</b>) در ردیاب روزانه.<br>
+      <b>قلک:</b> جمع همه‌ی پس‌اندازهای روزانه از اولین روز ثبت، در برابر هدف پس‌اندازی که در پروفایل می‌گذاری.<br>
+      <b>مقایسه با ماه قبل:</b> خرج این ماه تا امروز در برابر همان تعداد روزِ اول ماه قبل.<br>
+      <b>صورتحساب ماهانه‌ی کارت</b> جداست: از فایل صورتحساب بانکی که ماهانه فرستاده می‌شود (کل برداشت، دسته‌ها و برداشت روزانه‌ی همان ماه) و با ساخت دوباره‌ی صفحه بروز می‌شود؛ با اعداد چک‌این جمع نمی‌شود.</p>
+    </details>
+  </section>
   <div class="foot" id="foot"></div>
 </main>
 
@@ -807,6 +1246,10 @@ details.moreser summary::-webkit-details-marker{display:none}
 if(!window.Chart)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"><\/script>');
 </script>
 <script>
+const BANK_ENC={"iv": "xXrhfiGGtXT7Swdy", "ct": "i45A+PCgL4dPEC4Ka+UrD9yatCK8onDpyUoTMTnVxp+HlTJ5fX44PSnPNLSMuILDuBF+TGqRJ1aPColglR1+AXRMD/omLfSrrN+GJP4mbBaYJOc+6mUg6XXKLkjG7tV2GhMnCeuR+hDvhC4ItoG+y78FBHcWnBcoOytOpRX6effIAC3lEDKelxTUGmLKqEMPovZYO8L8XQlaW3X0B9WtGXASJjV2t480Fgb/mmj4yYkS87+HPCLmGQ58l8J66hQD4/TAUrhOzPmK74BaVaVfaq6WfT3Cy86aNcs9sz3Nl/tN1AMOzy/iRkccE6AHcO3RfALhtBElCmOw/5QSoNmY/RCl54tRJqYjofy1BwrOI13m3LUr+WzClx6l2W1Mn0fqDOCqaH6fMn44Udrw8Z4bD2Nv9XD74SC2gW0uD7CtJDT5f2xzj+iaVx1sE8AxbzTYM5amPQEWwdi7/9Hpp9Oca4pf4gxco0c5rTMYDmTfHu0kDJRKM3Mvd0RPASY/eGVuAy9aJpPNE/FRIgQxZs5BT3OxcjW1wN8EvdxzmR495oeM91ZM05dS35hIwqxDeV9uxRyh1f2JEUYUTvR3XA5W7o6EYy5g/n9LxPfjbNPti0gVC0MZMo1E2VltyKEhzvVmRY3EbDCcDqxmd6o6dyhG6+OJgvhFNkRV9MJ5Il2vzYrhDZnk2S6/gkK3K3es8CjDhnhXjaQhCTRDCQ/MhBGyWCiVZ+vfLabTm7dlwwAJ+w6Z370fRgMJv7AyxtcV2HbmHNzudES9pcmvyBzO6f8WSgxt06KO7ahoXouK4Jl+zqT9+UUQmOY7CMyErApV427WZOjg/zC1/kpB2cpUOHl7V9Gfn5Y4k45EW5y+azeeIEWL9jfvrA3sdj745V2yHlLhrACehCZPybLEMq7ta1AGOxERTIimRKdsDSvND2GxBqd4+yIOWGwWuz5wtnf/H+J/telczN8SUaKV7Hcv+KEQuwEtoVJutP0vQH52jheDxrgQdbBjZwlslAK8pUjlKQ1ExxwFYpqZkGAS5PUlmCyv4FQxhAMvzlxrEJ7XVX8j9Zin4kUIvk7/k2Aq/YHEP2p/rAf6Ml9lDSh1Lq82jl8MmW2+UNilLqAzTMLLBQSFwMOn/Z4iSNn/WuHBVh+w2oQ9/ZX59JGXpbkHdtjC8asyWIUyUGZ2YRj5edHyph/9nEnCtoHE9Ac7AQnigHZXaDXbDXbJT6xPTLfEfh7V6yTgozTd+5U0EFD2PsGyB62I2MeGxGOgs4q+J4sMXBeWLmfWZsnaJCVLzvcrtlevJDwrMPSW9y+hZaKAOKugDah7EO5jkTf3wDK4JyTAsVktrH7rAFnaIMZOskPKdF+fo/AzrwePAuq9XG8W00NpswFNCJr+DlkkR6Q0Y9UncUHRDy5crYXiWdh6Ztf0oRdQrzQaGCxOqZi0Hh7gCsbTwndeR7m9UUGISB5lNogkVCrurvxT6mvnY5jTA13IlohhZmJ3gLRIQm3zbngnpQFK3w=="};let BANK=[],bankState=BANK_ENC?'locked':'none';const BK_LS='bank_key_v1';
+(function(){try{const h=location.hash.replace(/^#/,''),m=h.match(/(?:^|&)k=([A-Za-z0-9_-]{40,})/);if(!m)return;
+  try{localStorage.setItem(BK_LS,m[1])}catch(e){}
+  const rest=h.split('&').filter(p=>!/^k=/.test(p)).join('&');history.replaceState(null,'',location.pathname+location.search+(rest?'#'+rest:''))}catch(e){}})();
 'use strict';
 const AS='https://script.google.com/macros/s/AKfycbzowgnoArqF6VjgJySyZ6QQLrBOsCrfWJ56RfuBetWMvJqqhBqQ-QoYjvrFVoO1Q3NHZg/exec';
 const CACHE_KEY='dash_rows_v2';
@@ -857,10 +1300,14 @@ const num=v=>{const s=cl(v).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace('٫','.
 const yn=v=>{const s=cl(v);return s==='بله'?true:(s==='خیر'||s==='نه')?false:null};
 const NO_TRIG=/^(نداشتم|ندارم|نداشت|خیر|نه|هیچ|هیچی|ندارم\.?)$/;
 const NO_SELF=/نکردم|^خیر$|^نه$|^هیچ/;
-const COLN={uni:'دانشگاه',mafia:'مافیا',fam:'خانواده',moodDay:'حال روز (۱-۵)',s0:'حال صبح',s1:'حال ظهر',s2:'حال عصر',s3:'حال شب',energy:'انرژی (۱-۵)',company:'وقت باکیفیت با',tension:'تنش (تعداد نوبت)',ps:'پلی‌استیشن؟',game:'بازی',gameMin:'دقیقه بازی',ci:'تعداد چک‌این',e0:'احساس صبح',e1:'احساس ظهر',e2:'احساس عصر',e3:'احساس شب',place:'کجا بودم',dtype:'نوع روز',why:'چرای حال',care:'مراقبت: چه کاری'};
+const COLN={uni:'دانشگاه',mafia:'مافیا',fam:'خانواده',moodDay:'حال روز (۱-۵)',s0:'حال صبح',s1:'حال ظهر',s2:'حال عصر',s3:'حال شب',energy:'انرژی (۱-۵)',company:'وقت باکیفیت با',tension:'تنش (تعداد نوبت)',ps:'پلی‌استیشن؟',game:'بازی',gameMin:'دقیقه بازی',ci:'تعداد چک‌این',e0:'احساس صبح',e1:'احساس ظهر',e2:'احساس عصر',e3:'احساس شب',place:'کجا بودم',dtype:'نوع روز',why:'چرای حال',care:'مراقبت: چه کاری',spend:'خرج روز (تومان)',income:'درآمد روز (تومان)',save:'پس‌انداز روز (تومان)',spendCat:'خرج به دسته'};
 const SLOTS=['صبح','ظهر','عصر','شب'];
 const FAMP=['پدر و مادرم','پدر و مادر سارا','مادربزرگم','مادربزرگ سارا'];
 const splitList=s=>cl(s).split(/\s*[،,]\s*/).map(x=>x.trim()).filter(Boolean);
+const amt=v=>{let s=cl(v).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(s==='')return null;
+  const neg=/^[\s\u200e]*[-−]/.test(s);s=s.replace(/تومان|تومن|ت$/g,'').replace(/[,٬،\s\u200e\u200f]/g,'').replace('٫','.');const mul=/میلیون/.test(s)?1e6:/هزار/.test(s)?1e3:1;const n=parseFloat(s.replace(/[^\d.]/g,''))*mul;return isNaN(n)?null:(neg?-n:n)};
+function catSplit(v){const s=cl(v);if(!s)return[];const o=[];
+  for(const p of s.split(/\s*[،؛;|\n]\s*|,\s*(?=[^\d۰-۹\s])/)){const m=p.match(/^\s*(.+?)\s*[:：]\s*(.+)$/);if(!m)continue;const a=amt(m[2]);if(a!=null&&a>0)o.push([m[1].trim(),a])}return o}
 function parse(rows){
   const H=(rows.find(r=>Array.isArray(r)&&cl(r[0])==='تاریخ')||[]).map(h=>String(h||''));
   const ix={};for(const k in COLN){ix[k]=H.findIndex(h=>nh(h)===nh(COLN[k]))}
@@ -888,7 +1335,8 @@ function parse(rows){
       uni:yn(g(r,'uni')),mafia:yn(g(r,'mafia')),fam:splitList(g(r,'fam')).filter(x=>FAMP.includes(x)),
       slots:[num(g(r,'s0')),num(g(r,'s1')),num(g(r,'s2')),num(g(r,'s3'))],energy:num(g(r,'energy')),company:comp,
       tension:num(g(r,'tension')),ps:yn(g(r,'ps')),game:cl(g(r,'game')),gameMin:num(g(r,'gameMin')),ci:num(g(r,'ci')),
-      emo:[0,1,2,3].map(k=>splitList(g(r,'e'+k))),places:splitList(g(r,'place')),dtype:cl(g(r,'dtype')),why:slotMap(cl(g(r,'why'))),care:cl(g(r,'care')),trigS:slotMap(trigT)};
+      emo:[0,1,2,3].map(k=>splitList(g(r,'e'+k))),places:splitList(g(r,'place')),dtype:cl(g(r,'dtype')),why:slotMap(cl(g(r,'why'))),care:cl(g(r,'care')),trigS:slotMap(trigT),spend:amt(g(r,'spend')),income:amt(g(r,'income')),save:amt(g(r,'save')),cats:catSplit(g(r,'spendCat'))};
+    o.money=o.spend!=null||o.income!=null||o.save!=null||o.cats.length>0;
     o.fam=[...new Set([...o.fam,...o.places.filter(x=>FAMP.includes(x))])];
     const items=[['مطالعه',o.read],['خواب ≥ ۳',o.sleep==null?null:o.sleep>=3],['کار برای خودم',o.selfCare],['بدون قلیون',o.hookah==null?null:!o.hookah],['تلف ≤ ۶۰ دقیقه',o.waste==null?null:o.waste<=60]];
     o.items=items;const known=items.filter(i=>i[1]!=null);
@@ -981,6 +1429,7 @@ function openProfile(){
   <div class="fld"><label>نام</label><input type="text" id="fName" maxlength="40" value="${esc(draft.name)}"></div>
   <div class="fld"><label>شعار یک‌خطی</label><input type="text" id="fMotto" maxlength="80" placeholder="مثلاً: قدم اول انجام هست" value="${esc(draft.motto||'')}"></div>
   <div class="fld"><label>هدف فعلی</label><input type="text" id="fGoal" maxlength="80" placeholder="مثلاً: ۵ شب خواب خوب در هفته" value="${esc(draft.goal||'')}"></div>
+  <div class="fld"><label>هدف پس‌انداز (تومان)</label><input type="text" inputmode="numeric" id="fSave" maxlength="20" placeholder="مثلاً ۵۰۰۰۰۰۰۰" value="${draft.saveGoal?fa(draft.saveGoal):''}"></div>
   <div class="fld"><label>رنگ اصلی</label><div class="sw" id="sw">${ACC.map((a,i)=>`<button aria-label="${a.n}" data-i="${i}" class="${i===draft.accent?'on':''}" style="background:${dark()?a.d:a.l}"></button>`).join('')}</div></div>
   <div class="btns"><button class="btn" onclick="closeSheet()">انصراف</button><button class="btn p" onclick="saveProfile()">ذخیره</button></div>
   <div class="muted" style="margin-top:10px">همه‌چیز فقط در همین مرورگر ذخیره می‌شود.</div>`);
@@ -993,7 +1442,7 @@ function pickPhoto(inp){const f=inp.files[0];inp.value='';if(!f||!draft)return;
     c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     draft.photo=c.toDataURL('image/jpeg',.85);pvAv()};img.onerror=()=>{draft.photo=e.target.result;pvAv()};img.src=e.target.result};r.readAsDataURL(f)}
 function saveProfile(){
-  draft.name=$('fName').value.trim()||'سینا بافتی';draft.motto=$('fMotto').value.trim();draft.goal=$('fGoal').value.trim();
+  draft.name=$('fName').value.trim()||'سینا بافتی';draft.motto=$('fMotto').value.trim();draft.goal=$('fGoal').value.trim();const sg=amt($('fSave').value);draft.saveGoal=sg&&sg>0?Math.round(sg):0;
   if(lsSet(PK,draft)){try{localStorage.removeItem('av_img')}catch(e){}applyProfile();closeSheet();if(D)renderAll()}
 }
 function openGoals(){
@@ -1760,7 +2209,7 @@ function segInit(seg,cb){if(!seg)return;segSync(seg);
   seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!seg.contains(b))return;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));segSync(seg);cb(b)})}
 
 /* ---------- UI wiring ---------- */
-const TABS=['td','pt','gr','md'],ALIAS={ov:'td',sk:'pt',an:'pt',bk:'gr'};
+const TABS=['td','pt','gr','md','pl'],ALIAS={ov:'td',sk:'pt',an:'pt',bk:'gr',money:'pl'};
 function tab(t){t=ALIAS[t]||t;if(!TABS.includes(t))t='td';
   document.querySelectorAll('.dock .nb[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
@@ -1789,6 +2238,385 @@ applyProfile();
 if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',()=>renderAll())}
 load();
 setInterval(()=>{if(!document.hidden)load()},5*60*1000);
+
+/* =================== v4: living sky, garden, shelf, trend, money, illustrated dock =================== */
+const SVGNS='http://www.w3.org/2000/svg';
+function rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const hueOf=t=>[...String(t)].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7)%360;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- living sky ---------- */
+function tehHour(){
+  const q=new URLSearchParams(location.search).get('hour');if(q!=null&&q!==''&&!isNaN(+q))return((+q)%24+24)%24;
+  try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    return +p.find(x=>x.type==='hour').value+(+p.find(x=>x.type==='minute').value)/60}catch(e){const n=new Date(Date.now()+3.5*36e5);return n.getUTCHours()+n.getUTCMinutes()/60}}
+function sunTimes(){ // NOAA approximation for Tehran (35.69N, 51.39E, UTC+3:30, no DST)
+  const now=new Date(),N=Math.floor((Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-Date.UTC(now.getUTCFullYear(),0,0))/864e5);
+  const g=2*Math.PI/365*(N-1),R=Math.PI/180,lat=35.69*R;
+  const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+  const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+  const ha=Math.acos(Math.cos(90.833*R)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))/R;
+  const rise=(720-4*(51.39+ha)-eq)/60+3.5,set=(720-4*(51.39-ha)-eq)/60+3.5;return{rise,set}}
+function skyPhase(h){const {rise,set}=sunTimes();
+  const ph=h>=rise-.8&&h<rise+.6?'dawn':h>=rise+.6&&h<set-.6?'day':h>=set-.6&&h<set+.8?'dusk':'night';return{ph,rise,set}}
+let skyWx=null;
+function skyTick(){
+  const sky=$('sky');if(!sky)return;const h=tehHour(),{ph,rise,set}=skyPhase(h);
+  sky.dataset.ph=ph;
+  let t,ox,oy;
+  if(ph==='night'){const len=(rise-set+24)%24;t=((h-set+24)%24)/len}else t=(h-rise)/(set-rise);
+  t=clamp(t,-.04,1.04);ox=.1+.8*t;oy=.66-.5*Math.sin(Math.PI*clamp(t,0,1));
+  const o=$('skyOrb');o.style.setProperty('--ox',ox.toFixed(3));o.style.setProperty('--oy',oy.toFixed(3));
+  const age=((Date.now()/864e5-10962.76)%29.53059+29.53059)%29.53059,p=age/29.53059;
+  $('moon').style.setProperty('--mx',(p<.5?-p*200:(1-p)*200).toFixed(1)+'%');
+  const dk=$('nav');if(dk)dk.classList.toggle('night',ph==='night');
+  const gr=h>=4.5&&h<11.5?'صبح بخیر':h<15.5?'ظهر بخیر':h<19?'عصر بخیر':'شب بخیر';
+  const g=$('greet');if(g)g.textContent=gr+(D?' • '+WD[wcol(D.T)]+' '+jshort(D.T):'');
+  return ph}
+function skyBuild(){
+  const r=rng(1405),st=$('skyStars');let h='';
+  for(let i=0;i<60;i++){const tw=i%3===0;h+=`<i class="${tw?'twk':''}" style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;--s:${(1+r()*1.8).toFixed(1)}px;--o:${(.45+r()*.55).toFixed(2)};--d:${(1.4+r()*2.6).toFixed(1)}s;--dl:-${(r()*4).toFixed(1)}s"></i>`}
+  st.innerHTML=h;
+  let rn='';for(let i=0;i<46;i++)rn+=`<i style="--x:${(r()*104).toFixed(1)}%;--d:${(.55+r()*.4).toFixed(2)}s;--dl:-${(r()*1).toFixed(2)}s"></i>`;
+  $('skyRain').innerHTML=rn;
+  const sky=$('sky');
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>sky.classList.toggle('paused',!e.isIntersecting)),{threshold:0}).observe(sky);
+  document.addEventListener('visibilitychange',()=>sky.classList.toggle('paused',document.hidden));
+}
+const CLOUD='<svg viewBox="0 0 120 50"><path d="M18 46c-9 0-15-6-15-13s6-12 13-12c2-9 10-16 20-16 8 0 15 4 18 11 3-2 6-3 10-3 9 0 16 6 17 14 1 0 2 0 3 0 9 0 16 6 16 13 0 3-1 6-3 6z"/></svg>';
+function skyClouds(wx){
+  if(wx===skyWx)return;skyWx=wx;
+  const n={clear:2,fair:3,cloudy:6,rain:7}[wx]||3,r=rng(77),out=[];
+  for(let i=0;i<n;i++){const w=wx==='clear'?70+r()*40:90+r()*90,d=70+r()*80;
+    out.push(`<div class="cloud" style="--y:${(4+r()*(wx==='rain'||wx==='cloudy'?40:46)).toFixed(0)}%;--w:${w.toFixed(0)}px;--o:${(wx==='clear'?.7:.82+r()*.18).toFixed(2)};--d:${d.toFixed(0)}s;--dl:-${(r()*d).toFixed(0)}s;--x:${(i/n*90).toFixed(0)}%">${CLOUD}</div>`)}
+  $('skyClouds').innerHTML=out.join('')}
+function renderSky(){
+  const ph=skyTick();const f=focusDay(),d=day(f.j);
+  const ms=cal(D.E-6,D.E).filter(r=>r.mood!=null).map(r=>r.mood),m7=ms.length?avg(ms):null;
+  const recent=d.logged&&d.mood!=null&&D.T-f.j<=1;const m=recent?d.mood:m7;
+  const wx=m==null?'fair':m>=7?'clear':m>=5.5?'fair':m>=4?'cloudy':'rain';
+  $('sky').dataset.wx=wx;skyClouds(wx);
+  const night=ph==='night';
+  const W={clear:[night?'🌙':'☀️',night?'صاف و پرستاره':'صاف و آفتابی'],fair:[night?'☁️':'🌤️','کمی ابری'],cloudy:['☁️','ابری'],rain:['🌧️','بارانی']}[wx];
+  $('skyChip').innerHTML=m==null?`<span class="wi">${W[0]}</span>آسمانِ حال: هنوز حالی ثبت نشده`:
+    `<span class="wi">${W[0]}</span>آسمانِ حال: ${W[1]} • ${recent?`حال ${f.lbl==='امروز'?'امروز':f.lbl}`:'حال ۷ روز'} ${fmt(m,1)} از ۱۰`;
+}
+
+/* ---------- illustrated dock ---------- */
+function placeBlob(sq){
+  const bar=$('dkBar'),b=bar&&bar.querySelector('.nb.on'),bl=$('dkBlob');if(!b||!bl)return;
+  bl.style.left='0px';bl.style.right='auto';bl.style.setProperty('--bx',b.offsetLeft+'px');bl.style.width=b.offsetWidth+'px';
+  const cs=getComputedStyle(b);bl.style.setProperty('--b1',cs.getPropertyValue('--c1').trim());bl.style.setProperty('--b2',cs.getPropertyValue('--c2').trim());
+  if(sq&&!reduced()){bl.classList.remove('sq');void bl.offsetWidth;bl.classList.add('sq')}}
+function dockInit(){
+  const bar=$('dkBar');if(!bar)return;
+  if('ResizeObserver' in window){const ro=new ResizeObserver(()=>placeBlob());bar.querySelectorAll('.nb').forEach(b=>ro.observe(b));ro.observe(bar)}
+  bar.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{b.classList.remove('tapd');void b.offsetWidth;b.classList.add('tapd')}));
+  const _tab=tab;tab=function(t){_tab(t);placeBlob(true);if(D)v4Show()};
+  placeBlob();setTimeout(placeBlob,500);
+}
+function renderDock(){
+  if(!D)return;const f=focusDay(),d=day(f.j),v=d.logged?d.score:null;
+  const s=$('dkScore');s.textContent=v==null?'':fa(Math.round(v));s.style.setProperty('--bc',v==null?'var(--muted)':sc(v));const s2=$('dkScore2');s2.textContent=s.textContent;s2.style.setProperty('--bc',v==null?'var(--muted)':sc(v));
+  const w=cal(D.E-6,D.E);[...$('dkRead').children].forEach((i,k)=>{const x=w[w.length-7+k];i.classList.toggle('f',!!(x&&x.read))});
+  $('dkMd').classList.toggle('show',d.media>0);
+  let lastE=null;if(d.emo)for(let k=3;k>=0;k--){const x=emoInfo(d.emo[k]);if(x){lastE=x;break}}
+  const ed=$('dkEmo');ed.classList.toggle('show',!!lastE);if(lastE)ed.style.background=EG[lastE.g].c;
+  $('dkPl').classList.toggle('show',!!d.money);
+  try{const G=growth(),L=lvlOf(G.cum),a=lvlStart(L),b=lvlStart(L+1),C2=2*Math.PI*27;
+    $('dkGr').classList.toggle('show',G.todayX!=null&&G.todayX>0);
+    $('dkLv').textContent=fa(L);const la=$('dkLvArc');la.style.strokeDasharray=C2;la.style.strokeDashoffset=C2*(1-(G.cum-a)/(b-a));
+    $('dkMe').setAttribute('aria-label',`پروفایل • سطح ${fa(L)}`)}catch(e){}
+  const ms=cal(D.E-6,D.E).filter(r=>r.mood!=null).map(r=>r.mood);
+  let h=150;if(ms.length){const m=avg(ms),t=Math.max(0,Math.min(1,(m-3)/5));h=Math.round(215-t*180)}
+  document.documentElement.style.setProperty('--tint-h',h);
+  placeBlob();
+}
+
+/* ---------- garden ---------- */
+const GOOD_MOOD=7,MID_MOOD=5,GOOD_SC=70,MID_SC=50;
+function plantKind(d){
+  if(!d.logged)return'none';
+  if(d.mood!=null)return d.mood>=GOOD_MOOD?'flower':d.mood>=MID_MOOD?'bud':'sprout';
+  return d.score>=GOOD_SC?'flower':d.score>=MID_SC?'bud':'sprout'}
+function domGroup(d){const c=[0,0,0,0];let n=0;(d.emo||[]).forEach(ws=>ws.forEach(w=>{const x=EMOK.get(nh(w));if(x){c[x.g]++;n++}}));
+  if(!n)return null;let b=0;for(let i=1;i<4;i++)if(c[i]>c[b])b=i;return b}
+const FLW=[{n:'آفتابگردان',c:'#ffc21f'},{n:'اسطوخودوس',c:'#9b7bea'},{n:'رز',c:'#e8364f'},{n:'گل آبی',c:'#4f7df0'},{n:'مینا',c:'#ffffff'}];
+function flowerHead(g){
+  if(g===0){let p='';for(let i=0;i<12;i++)p+=`<ellipse cx="0" cy="-6.4" rx="2.5" ry="5.6" fill="#ffc21f" transform="rotate(${i*30})"/>`;
+    return p+`<circle r="4.6" fill="#7a4a1c"/><circle r="2.4" fill="#5a3412"/><circle cx="-1.4" cy="-1.4" r=".7" fill="#c08a4a"/>`}
+  if(g===1){let p='';for(let k=0;k<6;k++)p+=`<ellipse cx="${k%2?2:-2}" cy="${-k*3.4}" rx="2.6" ry="3.3" fill="${k%2?'#9b7bea':'#b49cff'}"/>`;return `<g transform="translate(0,5)">${p}</g>`}
+  if(g===2)return `<path d="M-5 2 Q-8 -2 -4 -4 M5 2 Q8 -2 4 -4" stroke="#2fa45f" stroke-width="1.6" fill="none"/><circle r="6.4" fill="#e8364f"/><path d="M-3.5 -1 Q0 -5 3.5 -1 Q0 3 -2 0 Q0 -2 1.5 -0.5" stroke="#a81c33" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="-2.4" cy="-3" r="1.2" fill="#ff8a9a" opacity=".7"/>`;
+  if(g===3)return `<path d="M-6 3 Q-7.5 -7 -3.2 -9 L0 -5 L3.2 -9 Q7.5 -7 6 3 Q0 6.5 -6 3Z" fill="#4f7df0"/><path d="M-3.2 -9 L0 -5 L3.2 -9" stroke="#86a6ff" stroke-width="1" fill="none"/><path d="M-2 1 Q0 -4 2 1" stroke="#86a6ff" stroke-width="1" fill="none"/>`;
+  let p='';for(let i=0;i<9;i++)p+=`<ellipse cx="0" cy="-5.6" rx="2.2" ry="4.8" fill="#fff" stroke="#f1c6d8" stroke-width=".6" transform="rotate(${i*40})"/>`;return p+`<circle r="3.2" fill="#ffcf3a"/>`}
+function plantSVG(d,k,i,r){
+  const g=domGroup(d),sd=(3.4+r()*2).toFixed(1),sdl=(-r()*4).toFixed(1),gd=(i*.04).toFixed(2);
+  let inner='';
+  if(k==='flower'){const h=34+clamp((d.mood!=null?(d.mood-7)/3:(d.score-70)/30),0,1)*16;
+    inner=`<path d="M0 0 Q2 ${-h/2} 0 ${-h}" stroke="#2fa45f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M0.6 ${-h*.38} q7 -6 10 -1 q-5 4 -10 1z" fill="#47c26f"/><path d="M0.4 ${-h*.6} q-7 -5 -9 0 q5 3 9 0z" fill="#3fb565"/>
+      <g transform="translate(0,${-h})"><g class="head">${flowerHead(g==null?4:g)}</g></g>`}
+  else if(k==='bud'){const c=g==null?'#f39bc0':FLW[g].c;
+    inner=`<path d="M0 0 Q1.5 -13 0 -26" stroke="#2fa45f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M0.5 -11 q6 -5 8 -1 q-4 3 -8 1z" fill="#47c26f"/>
+      <g transform="translate(0,-26)"><g class="head"><path d="M0 -9 Q5 -4 3.4 0 Q0 2.4 -3.4 0 Q-5 -4 0 -9Z" fill="${c}" ${g==null?'':'opacity=".9"'}/><path d="M-3.6 0 Q-2 -3 0 -1 Q2 -3 3.6 0 Q0 2.6 -3.6 0Z" fill="#3fb565"/></g></g>`}
+  else if(k==='sprout')inner=`<path d="M0 0 L0 -9" stroke="#3fb565" stroke-width="1.8" stroke-linecap="round"/><g transform="translate(0,-8)"><g class="head"><path d="M0 0 Q-6 -5 -8 -1 Q-4 1.5 0 0Z" fill="#6fd38a"/><path d="M0 0 Q6 -6 8.5 -2 Q4 1.5 0 0Z" fill="#58c776"/></g></g>`;
+  else inner=`<circle cx="-2" cy="-1" r="1" fill="#b48a62" opacity=".7"/><circle cx="2.4" cy="-.6" r=".8" fill="#b48a62" opacity=".6"/>`;
+  const today=d.jdn===D.T||d.jdn===focusDay().j;
+  return `<g class="pl${today?' sel':''}" data-j="${d.jdn}" role="button" aria-label="${jlong(d.jdn)}"><rect x="-14" y="-62" width="28" height="68" fill="transparent"/><ellipse class="mound" cx="0" cy="1" rx="9" ry="3.2"${today?' stroke="var(--acc)" stroke-width="1.2"':''}/>
+    <g class="sway" style="--sd:${sd}s;--sdl:${sdl}s"><g class="grow" style="--gd:${gd}s">${inner}</g></g></g>`}
+function renderGarden(){
+  const E=D.E,days=[];for(let j=E-29;j<=E;j++)days.push(j>=D.F?day(j):blank(j));
+  const r=rng(E),W=340,rows=[{y:94,s:.9},{y:140,s:1.04},{y:190,s:1.18}];
+  const cnt={flower:0,bud:0,sprout:0,none:0};
+  let plants='';
+  days.forEach((d,i)=>{const k=plantKind(d);cnt[k]++;const row=Math.floor(i/10),c=i%10,R=rows[row];
+    const x=W-(20+c*31+(row%2?13:0)),y=R.y+(r()-.5)*4;
+    plants+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${R.s})">${plantSVG(d,k,i,r)}</g>`});
+  const bf=cnt.flower>=8?`<g class="bfly"><g transform="scale(1.8)"><g class="w"><path d="M0 0 C-7 -8 -9 2 0 1 C9 2 7 -8 0 0Z" fill="#ff8ab8"/></g><circle r="1" fill="#5a3a4a"/></g></g><g class="bfly b2"><g transform="scale(1.6)"><g class="w"><path d="M0 0 C-6 -7 -8 2 0 1 C8 2 6 -7 0 0Z" fill="#ffd24a"/></g><circle r=".9" fill="#5a3a4a"/></g></g>`:'';
+  $('garden').innerHTML=`<svg viewBox="0 30 ${W} 174" role="img" aria-label="باغ ۳۰ روز">
+    <path class="gd-ground" d="M0 70 Q90 56 170 64 T340 60 L340 204 L0 204Z"/><path class="gd-ground2" d="M0 112 Q100 100 190 110 T340 106 L340 204 L0 204Z" opacity=".55"/><path class="gd-ground2" d="M0 160 Q120 150 220 158 T340 154 L340 204 L0 204Z" opacity=".6"/>
+    <path class="gd-path" d="M150 204 Q160 160 176 130 T196 70 L204 70 Q190 110 186 132 T172 204Z"/>
+    ${plants}${bf}</svg>`;
+  $('gdSub').textContent=`${fa(cnt.flower)} گل • ${fa(cnt.bud)} غنچه • ${fa(cnt.sprout)} جوانه`;
+  $('gdLine').textContent=`${jshort(E-29)} تا ${jshort(E)} • ردیف جلو = روزهای تازه‌تر • روی هر گیاه بزن`;
+  const ic=g=>`<svg viewBox="-10 -14 20 22"><g transform="scale(.85)">${flowerHead(g)}</g></svg>`;
+  $('gdLeg').innerHTML=FLW.map((f,g)=>`<span>${ic(g)}${f.n}: ${g<4?EG[g].n:'بدون احساس ثبت‌شده'}</span>`).join('')+
+    `<div class="gdef" style="flex-basis:100%">🌼 <b>گل</b> = روز خوب: حال ≥ ${fa(GOOD_MOOD)} از ۱۰ (اگر حال ثبت نشده: امتیاز ≥ ${fa(GOOD_SC)}) • <b>غنچه</b> = حال ${fa(MID_MOOD)} تا ${fa(GOOD_MOOD)} (امتیاز ${fa(MID_SC)} تا ${fa(GOOD_SC)}) • <b>جوانه</b> = پایین‌تر • <b>خاک خالی</b> = ثبت‌نشده. نوع و رنگ گل = گروه احساسی که آن روز بیشتر از همه ثبت شده.</div>`;
+}
+
+/* ---------- 12-week trend ---------- */
+const TRS=[{k:'mood',n:'حال',c:'var(--vio)'},{k:'score',n:'امتیاز روز',c:'var(--acc)'},{k:'read',n:'مطالعه',c:'var(--teal)'}];
+let trOff={},trW=null;
+function weeks12(){const ws0=D.E-wcol(D.E),o=[];
+  for(let k=11;k>=0;k--){const ws=ws0-7*k,days=cal(ws,Math.min(ws+6,D.E)),L=days.filter(d=>d.logged),M=L.filter(d=>d.mood!=null);
+    o.push({ws,n:L.length,mood:M.length?avg(M.map(d=>d.mood))*10:null,score:L.length?avg(L.map(d=>d.score)):null,read:L.length&&days.length?days.filter(d=>d.read).length/days.length*100:null,rd:days.filter(d=>d.read).length,dn:days.length})}
+  return o}
+function smooth(pts){if(pts.length<2)return'';let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=` C${c1[0].toFixed(1)},${clamp(c1[1],6,160).toFixed(1)} ${c2[0].toFixed(1)},${clamp(c2[1],6,160).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+function renderTrend(){
+  const w=trW=weeks12(),W=340,H=170,l=26,r=10,t=10,b=26,X=i=>l+i*(W-l-r)/11,Y=v=>t+(1-v/100)*(H-t-b);
+  let g=`<line class="ax" x1="${l}" x2="${W-r}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${l}" x2="${W-r}" y1="${Y(50)}" y2="${Y(50)}" stroke-dasharray="3 4"/><line class="ax" x1="${l}" x2="${W-r}" y1="${Y(100)}" y2="${Y(100)}" stroke-dasharray="3 4"/>`;
+  g+=[0,50,100].map(v=>`<text class="axt" x="${l-6}" y="${Y(v)+3}" text-anchor="end">${fa(v)}</text>`).join('');
+  [0,3,6,9,11].forEach(i=>g+=`<text class="axt" x="${X(i)}" y="${H-8}" text-anchor="middle">${i===11?'این هفته':jshort(w[i].ws)}</text>`);
+  g+=`<defs><linearGradient id="trA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".28"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>`;
+  g+=`<line class="guide" id="trG" x1="0" x2="0" y1="${t}" y2="${Y(0)}"/>`;
+  TRS.forEach((s,si)=>{const segs=[];let cur=[];w.forEach((x,i)=>{if(x[s.k]==null){if(cur.length)segs.push(cur);cur=[]}else cur.push([X(i),Y(x[s.k]),i])});if(cur.length)segs.push(cur);
+    let h='';segs.forEach(sg=>{const p=sg.map(q=>[q[0],q[1]]);
+      if(s.k==='score'&&p.length>1)h+=`<path class="ar" d="${smooth(p)} L${p[p.length-1][0]},${Y(0)} L${p[0][0]},${Y(0)}Z" fill="url(#trA)"/>`;
+      if(p.length>1)h+=`<path class="ln l${si}" pathLength="1" d="${smooth(p)}" style="stroke:${s.c}"/>`;
+      sg.forEach(q=>h+=`<circle class="pt" data-i="${q[2]}" style="--i:${q[2]};fill:var(--card);stroke:${s.c}" stroke-width="2.2" cx="${q[0]}" cy="${q[1]}" r="${q[2]===11?4.2:2.8}"/>`)});
+    g+=`<g class="sr${trOff[s.k]?' s-off':''}" data-k="${s.k}">${h}</g>`});
+  w.forEach((x,i)=>g+=`<rect class="hit" data-i="${i}" x="${X(i)-(W-l-r)/22}" y="0" width="${(W-l-r)/11}" height="${H-b}"/>`);
+  $('trend').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="روند ۱۲ هفته">${g}</svg>`;
+  $('trLeg').innerHTML=TRS.map(s=>`<button class="${trOff[s.k]?'off':''}" data-k="${s.k}" style="--c:${s.c}"><i></i>${s.n}</button>`).join('');
+  const A=k=>{const v=w.map(x=>x[k]).filter(x=>x!=null);return v.length?avg(v):null};
+  const nE=w.filter(x=>!x.n).length;
+  $('trSub').textContent=`${jshort(w[0].ws)} تا امروز${nE?` • ${fa(nE)} هفته بی‌ثبت`:''}`;
+  trCap(11);
+}
+function trCap(i){const x=trW&&trW[i];if(!x)return;const g=$('trG');const p=document.querySelector(`#trend .hit[data-i="${i}"]`);
+  if(g&&p){const cx=+p.getAttribute('x')+(+p.getAttribute('width'))/2;g.setAttribute('x1',cx);g.setAttribute('x2',cx);g.classList.add('on')}
+  $('trCap').innerHTML=!x.n?`${jshort(x.ws)}: ثبتی ندارد`:`<b>${i===11?'این هفته':'هفته‌ی '+jshort(x.ws)}</b> • حال ${x.mood==null?'—':fmt(x.mood/10,1)+' از ۱۰'} • امتیاز ${fmt(x.score)} • مطالعه ${fa(x.rd)} از ${fa(x.dn)} روز`}
+
+/* ---------- reading: bookshelf + page-flip ---------- */
+function bookList(){const books={};
+  D.rows.forEach(r=>{if(!r.book||!(r.read||r.pages||r.mins))return;const b=books[r.book]||(books[r.book]={n:r.book,pages:0,mins:0,days:0,first:r.jdn,last:r.jdn,js:[]});
+    b.pages+=r.pages;b.mins+=r.mins;b.days++;b.js.push(r.jdn);b.last=Math.max(b.last,r.jdn);b.first=Math.min(b.first,r.jdn)});
+  return Object.values(books).sort((a,b)=>a.first-b.first)}
+let BKS=[],bkSel=null;
+function renderShelf(){
+  BKS=bookList();const el=$('bshelf');
+  if(!BKS.length){el.innerHTML='<div class="empty" style="padding:30px 0;width:100%">هنوز کتابی ثبت نشده</div>';return}
+  const newest=BKS.reduce((a,b)=>b.last>a.last?b:a);const cur=D.T-newest.last<=7?newest:null;
+  el.innerHTML=BKS.map((b,i)=>{const w=clamp(12+b.pages/14,15,44),h=clamp(74+b.mins/22,80,128);
+    return `<div class="bslot"><button class="spine${b===cur?' cur':''}${i===BKS.length-1&&b!==cur?' lean':''}" data-i="${i}" style="--w:${w.toFixed(0)}px;--h:${h.toFixed(0)}px;--hu:${hueOf(b.n)};--dl:${(i*.05).toFixed(2)}s" aria-label="${esc(b.n)}">${b===cur?'<i class="rib"></i>':''}<span>${esc(b.n)}</span></button></div>`}).join('')+
+    `<div class="shelf-deco"><svg viewBox="0 0 34 52"><path d="M17 30 Q8 18 4 22 Q10 26 17 30Z M17 30 Q26 14 31 19 Q24 25 17 30Z M17 30 Q15 12 19 6 Q21 18 17 30Z" fill="#47c26f"/><path d="M7 30 h20 l-3 20 h-14z" fill="#d9784a"/><rect x="6" y="29" width="22" height="4" rx="1.5" fill="#c4653a"/></svg></div>`;
+  const tp=BKS.reduce((s,b)=>s+b.pages,0);$('bkSub').textContent=`${fa(BKS.length)} کتاب • ${fmt(tp)} صفحه`;
+  if(bkSel!=null&&BKS[bkSel])showBook(bkSel,true);else{bkSel=null;$('bkDetail').classList.remove('on')}
+}
+function showBook(i,keep){
+  const b=BKS[i],det=$('bkDetail');document.querySelectorAll('#bshelf .spine').forEach(s=>s.classList.toggle('out',+s.dataset.i===i&&(keep||bkSel!==i)));
+  if(!keep&&bkSel===i){bkSel=null;det.classList.remove('on');return}
+  bkSel=i;const span=b.last-b.first+1,set=new Set(b.js),dots=[];
+  for(let j=Math.max(b.first,b.last-59);j<=b.last;j++)dots.push(`<i class="${set.has(j)?'y':''}"></i>`);
+  det.innerHTML=`<div class="in" style="--hu:${hueOf(b.n)}"><div class="cov">📖</div><div style="flex:1;min-width:0"><h4>${esc(b.n)}</h4><div class="muted" style="font-size:12px">${jshort(b.first)} تا ${jshort(b.last)} • ${fa(span)} روز</div>
+    <div class="st"><span><b>${fa(b.days)}</b> روز مطالعه</span><span><b>${fmt(b.pages)}</b> صفحه</span><span><b>${fmt(b.mins)}</b> دقیقه</span><span>میانگین <b>${fmt(b.days?b.pages/b.days:0)}</b> صفحه در روز</span></div>
+    <div class="bdots">${dots.join('')}</div></div></div>`;
+  det.classList.add('on')}
+function renderFlip(){
+  const ws=D.T-wcol(D.T),g=goals(),days=[0,1,2,3,4,5,6].map(k=>({j:ws+k,d:day(ws+k)}));
+  const rd=days.filter(x=>x.j<=D.T&&x.d.read).length;
+  const x=d2j(D.T),m1=j2d(x.jy,x.jm,1),el=Math.max(0,D.E-m1+1),mr=cal(m1,D.E),mrd=mr.filter(d=>d.read).length,mp=mr.reduce((s,d)=>s+d.pages,0),ml=mLen(x.jy,x.jm);
+  const AB=['ش','ی','د','س','چ','پ','ج'];let k2=0;
+  $('flipCard').innerHTML=`<div class="flipw"><div class="fbook" aria-hidden="true"><div class="pg pl_"></div><div class="pg pr_"></div>
+      ${Array.from({length:Math.min(7,rd)},(_,i)=>`<div class="leaf" style="--i:${i}"></div>`).join('')}<div class="stack l" style="height:${3+Math.min(7,rd)}px"></div><div class="stack r"></div><div class="mark"></div>
+      <div class="wk" style="left:50%;right:0"><b>${fa(rd)}<small style="font-size:13px;color:var(--muted)">/۷</small></b><small>روز این هفته</small></div>
+      <div class="wk" style="left:0;right:50%"><b style="font-size:22px">${fa(mrd)}</b><small>روز در ${MN[x.jm-1]}</small></div></div>
+    <div class="fmeta"><h3>دفتر مطالعه</h3><div class="sub">هفته‌ی ${jshort(ws)} تا ${jshort(ws+6)} • هر روز مطالعه یک ورق</div>
+      <div class="fdays">${days.map((y,i)=>{const fut=y.j>D.T,rdd=!fut&&y.d.read;return `<i class="${rdd?'y':''}${fut?' f':''}" style="--k:${rdd?k2++:0}">${AB[i]}</i>`}).join('')}</div>
+      <div class="fgoal">هدف هفته: ${fa(g.read)} روز — ${rd>=g.read?'<b style="color:var(--good)">رسیدی 🎉</b>':`${fa(g.read-rd)} روز مانده`}</div>
+      <div class="fmo"><div class="row"><span>${MN[x.jm-1]}: ${fa(mrd)} روز از ${fa(el)} روزِ گذشته</span><b>${fmt(mp)} صفحه</b></div><div class="bar"><i style="width:${el?mrd/el*100:0}%"></i></div>
+      <div class="muted" style="font-size:11px;margin-top:4px">${fa(ml-el)} روز از ماه مانده</div></div></div></div>`;
+}
+
+/* ---------- money ---------- */
+const MPAL=['#f0609a','#f5a524','#16a3a0','#7c5cf0','#3b82f6','#9aa0a6'];
+const tmn=n=>n==null?'—':`${fmt(Math.round(n))}<small> تومان</small>`;
+const cmpT=n=>{if(n==null)return'—';const a=Math.abs(n);return a>=1e9?fmt(n/1e9,1)+' میلیارد':a>=1e6?fmt(n/1e6,a<1e7?1:0)+' میلیون':a>=1e3?fmt(n/1e3)+' هزار':fmt(n)};
+function pigSVG(pct,coins,empty){
+  const fy=104*(1-clamp(pct,0,1));
+  let wave='M0 0';for(let x=0;x<=260;x+=30)wave+=` Q${x+7.5} -5 ${x+15} 0 T${x+30} 0`;wave+=' L260 120 L0 120Z';
+  return `<svg viewBox="0 0 200 160" role="img" aria-label="قلک">
+    <defs><clipPath id="pigC"><ellipse cx="100" cy="92" rx="70" ry="50"/></clipPath><linearGradient id="pigF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd95a"/><stop offset="1" stop-color="#f5a524"/></linearGradient></defs>
+    <g class="pig-body"><g class="pig-wig">
+      <rect x="52" y="124" width="18" height="26" rx="7" fill="#e8628f"/><rect x="128" y="124" width="18" height="26" rx="7" fill="#e8628f"/>
+      <path class="pig-tail" d="M31 86 q-14 -4 -10 -14 q5 -7 9 1 q2 7 -8 8" stroke="#e8628f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="92" rx="70" ry="50" fill="url(#gPig)"/>
+      <g clip-path="url(#pigC)"><g class="pig-fill" style="transform:translateY(${empty?104:104}px)" data-fy="${fy.toFixed(1)}"><g transform="translate(0,40)" opacity=".9"><path class="pig-wave" d="${wave}" fill="url(#pigF)"/>
+        ${empty?'':`<circle cx="70" cy="40" r="7" fill="url(#gCoin)"/><circle cx="96" cy="48" r="7" fill="url(#gCoin)"/><circle cx="122" cy="38" r="7" fill="url(#gCoin)"/><circle cx="84" cy="60" r="7" fill="url(#gCoin)"/><circle cx="110" cy="64" r="7" fill="url(#gCoin)"/>`}</g></g></g>
+      <ellipse cx="80" cy="66" rx="30" ry="12" fill="#fff" opacity=".28"/>
+      <path d="M128 50 l14 -22 l8 28z" fill="#f27aa3"/><path d="M133 48 l8 -12 l4 15z" fill="#ffb3cb"/>
+      <ellipse cx="168" cy="96" rx="15" ry="13" fill="#ff9fbf"/><ellipse cx="163" cy="96" rx="2.6" ry="3.4" fill="#b84a72"/><ellipse cx="173" cy="96" rx="2.6" ry="3.4" fill="#b84a72"/>
+      <ellipse class="pig-eye" cx="145" cy="76" rx="4" ry="5" fill="#3a1d2a"/><circle cx="146.5" cy="74" r="1.4" fill="#fff"/>
+      <ellipse cx="146" cy="92" rx="6" ry="3.2" fill="#ff8fb3" opacity=".6"/>
+      <rect x="84" y="44" width="34" height="6" rx="3" fill="#b84a72"/></g></g>
+    ${empty?`<g transform="translate(101,18)"><circle r="11" fill="none" stroke="#f5a524" stroke-width="2.4" stroke-dasharray="4 3"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#f5a524" font-family="Vazir">؟</text></g>
+      <path class="sparkle" d="M30 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#f5b10a"/><path class="sparkle s2" d="M176 30 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#f0609a"/><path class="sparkle s3" d="M186 140 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#7c5cf0"/>`
+      :Array.from({length:coins},(_,i)=>`<g class="pig-coin" style="--cd:${(.25+i*.42).toFixed(2)}s"><circle cx="101" cy="40" r="10" fill="url(#gCoin)"/><path d="M101 34v12" stroke="#c07d08" stroke-width="2" stroke-linecap="round"/></g>`).join('')}
+  </svg>`}
+function fillPig(){const f=document.querySelector('#pig .pig-fill');if(!f)return;const fy=f.dataset.fy;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translateY(${fy}px)`}))}
+function renderMoney(){
+  const p=profile(),goal=+p.saveGoal||0,M=D.rows.filter(r=>r.money);
+  const x=d2j(D.T),m1=j2d(x.jy,x.jm,1),ml=mLen(x.jy,x.jm),pm=x.jm===1?{jy:x.jy-1,jm:12}:{jy:x.jy,jm:x.jm-1},p1=j2d(pm.jy,pm.jm,1),pl=mLen(pm.jy,pm.jm);
+  const mn=MN[x.jm-1],pmn=MN[pm.jm-1];
+  if(!M.length){
+    $('pig').innerHTML=`<div class="pigw pig-empty"><div class="pigsvg">${pigSVG(0,0,true)}</div><div class="pigm"><div class="k">قلک پس‌انداز</div><h2>از امشب جمع می‌شه</h2>
+      <p>با چک‌این شبانه، خرج، درآمد و پس‌انداز هر روز اینجا می‌نشیند: خرج امروز و این ماه، اینکه پول کجا می‌رود، و قلکی که کم‌کم پر می‌شود.</p>
+      ${goal?`<div class="gl">🎯 هدف: <b>${tmn(goal)}</b></div>`:`<button class="btn s tap" onclick="openProfile()">🎯 هدف پس‌انداز را بگذار</button>`}</div></div>`;
+    $('kPl').innerHTML=['خرج امروز','خرج '+mn,'درآمد '+mn,'پس‌انداز '+mn].map(l=>kpi(l,'<span class="muted">—</span>','<span class="nt">از امشب</span>')).join('');
+    $('kPl').classList.add('ghost');
+    $('dnSub').textContent='';$('donut').innerHTML=`<div class="dnw ghost"><div class="dnc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--empty)" stroke-width="18"/></svg><div class="ctr"><b>—</b><small>این ماه</small></div></div><div class="dnl muted" style="font-size:12px;line-height:1.9">دسته‌ها از ستون «خرج به دسته» می‌آیند، مثل:<br><b>خوراک:۱۲۰٬۰۰۰، حمل‌ونقل:۴۵٬۰۰۰</b></div></div>`;
+    $('dbSub').textContent='';$('dayBars').innerHTML=`<div class="dbars ghost">${dayBarsSVG([],ml,null,D.T-m1)}</div>`;
+    return}
+  $('kPl').classList.remove('ghost');
+  const S=(a,b,k)=>win(a,b).reduce((s,r)=>s+(r[k]||0),0),has=(a,b,k)=>win(a,b).some(r=>r[k]!=null);
+  const f=focusDay(),fd=day(f.j);
+  const sM=S(m1,D.T,'spend'),iM=S(m1,D.T,'income'),vM=S(m1,D.T,'save'),dn=D.T-m1+1;
+  const pSame=S(p1,p1+Math.min(dn,pl)-1,'spend'),pAll=S(p1,p1+pl-1,'spend'),pHas=has(p1,p1+pl-1,'spend');
+  const cum=D.rows.reduce((s,r)=>s+(r.save||0),0),pct=goal?cum/goal:0;
+  const coins=Math.max(1,Math.min(3,Math.round(pct*3)||1));
+  $('pig').innerHTML=`<div class="pigw"><div class="pigsvg">${pigSVG(goal?pct:Math.min(.18,cum>0?.18:0),coins,false)}</div><div class="pigm"><div class="k">قلک پس‌انداز • جمع همه‌ی روزها</div>
+    <div class="big">${cu(Math.round(cum))}<small>تومان</small></div>
+    ${goal?`<div class="bar"><i style="width:${clamp(pct*100,0,100)}%"></i></div><div class="gl">${fmt(clamp(pct*100,0,999))}٪ از هدف <b>${cmpT(goal)}</b>${pct<1?` • ${cmpT(goal-cum)} مانده`:' • رسیدی 🎉'}</div>`
+      :`<button class="btn s tap" onclick="openProfile()">🎯 هدف پس‌انداز را بگذار</button>`}
+    <div class="gl">${mn}: ${vM?`${cmpT(vM)} تومان پس‌انداز`:'هنوز پس‌اندازی ثبت نشده'}</div></div></div>`;
+  fillPig();
+  let dl='';if(pHas&&pSame>0){const d=(sM-pSame)/pSame*100;dl=`<span class="${d>0?'mny-up':'mny-dn'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}٪</span> <span class="nt">در برابر ${fa(Math.min(dn,pl))} روز اول ${pmn} (${cmpT(pSame)})</span>`}
+  else dl=`<span class="nt">${pHas?`کل ${pmn}: ${cmpT(pAll)}`:`${pmn} ثبتی ندارد`}</span>`;
+  $('kPl').innerHTML=[kpi(`خرج ${f.lbl==='امروز'?'امروز':f.lbl}`,fd.spend==null?'—':`${cu(Math.round(fd.spend))}<small> تومان</small>`,fd.cats&&fd.cats.length?`<span class="nt">${fd.cats.slice(0,2).map(c=>esc(c[0])).join('، ')}${fd.cats.length>2?'…':''}</span>`:''),
+    kpi(`خرج ${mn}`,`${cu(Math.round(sM))}<small> تومان</small>`,dl),
+    kpi(`درآمد ${mn}`,`${cu(Math.round(iM))}<small> تومان</small>`,`<span class="nt">${iM&&sM?`خرج = ${fmt(sM/iM*100)}٪ درآمد`:''}</span>`),
+    kpi(`پس‌انداز ${mn}`,`${cu(Math.round(vM))}<small> تومان</small>`,`<span class="nt">کل: ${cmpT(cum)}</span>`)].join('');
+  // donut
+  const cat={};win(m1,D.T).forEach(r=>(r.cats||[]).forEach(([k,v])=>cat[k]=(cat[k]||0)+v));
+  $('dnSub').textContent=mn;
+  if(!Object.keys(cat).length)$('donut').innerHTML=`<div class="empty">این ماه خرجی با دسته ثبت نشده</div>`;
+  else donutBlock($('donut'),cat,sM,'خرج '+mn);
+  // daily bars
+  const vals=[];for(let k=0;k<ml;k++){const j=m1+k;vals.push(j>D.T?undefined:(day(j).spend))}
+  const pAvg=pHas?pAll/pl:null;
+  $('dbSub').textContent=`میانگین ${cmpT(dn?sM/dn:0)} در روز`;
+  $('dayBars').innerHTML=`<div class="dbars">${dayBarsSVG(vals,ml,pAvg,D.T-m1)}</div>`;
+}
+function dayBarsSVG(vals,ml,pAvg,ti,col){col=col||'#f0609a';
+  const W=320,H=120,b=16,t=8,mx=Math.max(1,...vals.filter(v=>v!=null),pAvg||0)*1.08,bw=(W-4)/ml;
+  let g='';for(let k=0;k<ml;k++){const v=vals[k],x=W-2-(k+1)*bw+1.2;
+    if(v==null){g+=`<rect x="${x.toFixed(1)}" y="${H-b-2}" width="${(bw-2.4).toFixed(1)}" height="2" rx="1" fill="var(--empty)"/>`;continue}
+    const h=Math.max(2,v/mx*(H-b-t));g+=`<rect class="b" style="--i:${k}" x="${x.toFixed(1)}" y="${(H-b-h).toFixed(1)}" width="${(bw-2.4).toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" fill="${k===ti?'#f5a524':col}" opacity="${k===ti?1:.82}"/>`}
+  if(pAvg){const y=H-b-pAvg/mx*(H-b-t);g+=`<line class="avl" x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`}
+  [1,10,20,ml].forEach(dd=>g+=`<text x="${(W-2-(dd-.5)*bw).toFixed(1)}" y="${H-3}" text-anchor="middle">${fa(dd)}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+
+function donutBlock(el,obj,cVal,cLbl,pal){
+  pal=pal||MPAL;let ents=Object.entries(obj).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+  if(ents.length>6){const rest=ents.slice(5).reduce((s,e)=>s+e[1],0);ents=ents.slice(0,5).concat([['سایر',rest]])}
+  const tot=ents.reduce((s,e)=>s+e[1],0),C=2*Math.PI*40;cVal=cVal||tot;let acc=0;
+  const segs=ents.map(([k,v],i)=>{const len=v/tot*C,g=Math.min(.6,len/3),s=`<circle class="dn-seg" data-i="${i}" cx="50" cy="50" r="40" stroke="${pal[i%pal.length]}" stroke-dasharray="${(len-g).toFixed(2)} ${(C-len+g).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" style="--dd:${(i*.12).toFixed(2)}s"/>`;acc+=len;return s}).join('');
+  el.innerHTML=`<div class="dnw"><div class="dnc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--empty)" stroke-width="18"/>${segs}</svg><div class="ctr"><b class="dnV">${cmpT(cVal)}</b><small class="dnL">${esc(cLbl)}</small></div></div>
+    <div class="dnl">${ents.map(([k,v],i)=>`<div data-i="${i}"><i style="background:${pal[i%pal.length]}"></i><span>${esc(k)}</span><b>${cmpT(v)}</b><em>${fmt(v/tot*100)}٪</em></div>`).join('')}</div></div>`;
+  const V=el.querySelector('.dnV'),L=el.querySelector('.dnL');
+  el.onclick=e=>{const t=e.target.closest('[data-i]'),i=t?+t.dataset.i:null;el.querySelectorAll('.dn-seg').forEach(s=>s.classList.toggle('hl',+s.dataset.i===i));
+    if(i==null){V.textContent=cmpT(cVal);L.textContent=cLbl}else{V.textContent=cmpT(ents[i][1]);L.textContent=ents[i][0]}}}
+
+/* ---------- bank card statement (embedded at build time) ---------- */
+const BPAL=['#7c5cf0','#16a3a0','#f5a524','#3b82f6','#f0609a','#9aa0a6'];
+let bankSel=null;
+function renderBank(){
+  const el=$('bank');if(!el)return;const B=bankState==='ok'&&Array.isArray(BANK)?BANK:[];
+  if(bankState==='locked'||bankState==='fail'){$('bkSrc').textContent='';
+    el.innerHTML=`<div class="blk"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#8f7bff" stroke-width="5" stroke-linecap="round"/><rect x="12" y="27" width="40" height="30" rx="8" fill="url(#gReel)"/><circle cx="32" cy="40" r="4.5" fill="#e6e0ff"/><rect x="30.2" y="42" width="3.6" height="8" rx="1.8" fill="#e6e0ff"/></svg>
+      <div><b>قفل؛ فقط روی دستگاه خودت باز می‌شه</b><p>صورتحساب کارت رمزگذاری شده و بدون کلید چیزی از آن نمایش داده نمی‌شود. با لینک مخصوصِ خودت یک بار باز کن تا روی همین دستگاه بماند.${bankState==='fail'?'<br><span style="color:var(--bad)">کلید ذخیره‌شده با این صورتحساب جور نیست.</span>':''}</p></div></div>`;return}
+  if(!B.length){el.innerHTML=`<div class="empty" style="padding:18px 0">هنوز صورتحسابی اضافه نشده؛ هر ماه که صورتحساب کارت برسد، اینجا نشان داده می‌شود.</div>`;$('bkSrc').textContent='';return}
+  if(bankSel==null||!B[bankSel])bankSel=B.length-1;
+  const m=B[bankSel],pv=bankSel>0?B[bankSel-1]:null,[jy,jm]=m.month_key.split('/').map(Number),ml=mLen(jy,jm),m1=j2d(jy,jm,1);
+  $('bkSrc').textContent=m.source?m.source:'';
+  const vals=[];let n=0;for(let k=1;k<=ml;k++){const key=`${m.month_key}/${String(k).padStart(2,'0')}`,v=m.daily_out&&m.daily_out[key];vals.push(v!=null?v:(m1+k-1<=D.T?0:undefined));if(v)n++}
+  const top=Object.entries(m.daily_out||{}).sort((a,b)=>b[1]-a[1])[0];
+  let mom='';
+  if(pv&&pv.total_out){const d=(m.total_out-pv.total_out)/pv.total_out*100;mom=`<span class="${d>0?'mny-up':'mny-dn'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}٪</span> در برابر ${esc(pv.month)} (${cmpT(pv.total_out)})`}
+  const tp=m.transfers_by_person||{},tpE=Object.entries(tp).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]),tpMax=tpE.length?tpE[0][1]:1,tpT=tpE.reduce((s,e)=>s+e[1],0);
+  const months=B.map((x,i)=>`<button class="${i===bankSel?'on':''}" data-i="${i}">${esc(x.month)}</button>`).join('');
+  const momBars=B.length>1?`<div class="bmo"><div class="bsub">ماه به ماه</div>${B.map((x,i)=>{const mx=Math.max(...B.map(y=>y.total_out||0))||1;return `<div class="bmr${i===bankSel?' on':''}"><span>${esc(x.month)}</span><div class="bt"><i style="width:${(x.total_out||0)/mx*100}%;--i:${i}"></i></div><b>${cmpT(x.total_out)}</b></div>`}).join('')}</div>`:'';
+  el.innerHTML=`${B.length>1?`<div class="bmonths">${months}</div>`:''}
+    <div class="bhd"><div class="bcard" aria-hidden="true"><i></i><span>${esc((m.month||'').split(' ')[0])}</span></div><div style="flex:1;min-width:0"><div class="k">کل برداشت ${esc(m.month)}</div>
+      <div class="big">${cu(Math.round(m.total_out||0))}<small> تومان</small></div>
+      <div class="bmeta">${m.purchases!=null?`<span>🧾 ${fa(m.purchases)} تراکنش</span>`:''}${m.interest?`<span>➕ سود ${fmt(m.interest)} تومان</span>`:''}${top?`<span>بیشترین روز: ${jshort(j2d(...top[0].split('/').map(Number)))} (${cmpT(top[1])})</span>`:''}</div>
+      ${mom?`<div class="bmeta" style="margin-top:4px">${mom}</div>`:''}<div class="muted" style="font-size:11px;margin-top:4px">بازه: ${fa(String(m.period||m.month_key).replace('–',' تا '))}</div></div></div>
+    <div class="bgrid"><div><div class="bsub">دسته‌ها</div><div id="bankDn"></div></div>
+    ${tpE.length?`<div><div class="bsub">انتقال به افراد <span class="muted" style="font-weight:400">• ${cmpT(tpT)} تومان</span></div><div class="tpl">${tpE.map(([k,v],i)=>`<div class="tpr"><span>${esc(k)}</span><div class="bt"><i style="width:${v/tpMax*100}%;--i:${i}"></i></div><b>${cmpT(v)}</b></div>`).join('')}</div></div>`:'<div></div>'}</div>
+    <div class="bgrid"><div><div class="bsub">برداشت روزانه <span class="muted" style="font-weight:400">• ${fa(n)} روز با برداشت${pv&&pv.total_out?` • خط‌چین: میانگین روزانه‌ی ${esc(pv.month)}`:''}</span></div>
+    <div class="dbars">${dayBarsSVG(vals,ml,pv&&pv.total_out?pv.total_out/mLen(...pv.month_key.split('/').map(Number)):null,-1,'#7c5cf0')}</div></div>
+    ${momBars||'<div></div>'}</div><div class="block-row"><button class="lnk tap" onclick="bankLock()">🔒 قفل کن</button><span class="muted">کلید را از این دستگاه پاک می‌کند</span></div>`;
+  donutBlock($('bankDn'),m.by_category||{},m.total_out,'کل '+(m.month||'').split(' ')[0],BPAL);
+  const bm=el.querySelector('.bmonths');if(bm)bm.onclick=e=>{const b=e.target.closest('button');if(b){bankSel=+b.dataset.i;renderBank();countUp(el)}};
+}
+
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+async function bankUnlock(){
+  if(!BANK_ENC){bankState='none';return}
+  let k=null;try{k=localStorage.getItem(BK_LS)}catch(e){}
+  if(!k||!(window.crypto&&crypto.subtle)){bankState='locked';return}
+  try{const key=await crypto.subtle.importKey('raw',b64(k),{name:'AES-GCM'},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(BANK_ENC.iv)},key,b64(BANK_ENC.ct));
+    BANK=JSON.parse(new TextDecoder().decode(pt));bankState='ok'}catch(e){BANK=[];bankState='fail'}}
+function bankLock(){try{localStorage.removeItem(BK_LS)}catch(e){}BANK=[];bankSel=null;bankState=BANK_ENC?'locked':'none';if(D)renderBank()}
+
+/* ---------- orchestration ---------- */
+let v4Sig=null;
+function v4Show(){const s=document.querySelector('.tab.on');if(s&&s.id==='t-pl')fillPig()}
+function renderAll(){
+  applyProfile();
+  if(!D)return;
+  const sig=JSON.stringify([D.T,D.rows.length,D.rows.slice(-45),profile().saveGoal,goals()]),same=sig===v4Sig;v4Sig=sig;
+  const parts=[renderOverview,renderToday,renderEmoMap,renderFeel,renderPixels,renderSelf,renderAnalysis,renderGrowth,renderReading,renderReadStreak,renderMedia,renderDock,renderSky];
+  if(!same)parts.push(renderGarden,renderTrend,renderShelf,renderFlip,renderMoney,renderBank);else parts.push(renderShelf);
+  for(const f of parts){try{f()}catch(e){console.error(f.name,e)}}
+  const n=$('notice');if(n.dataset.extra){n.innerHTML=n.dataset.extra;n.classList.add('show')}else n.classList.remove('show');
+  $('foot').textContent=`${fa(D.rows.length)} روز ثبت‌شده از ${fa(D.T-D.F+1)} روز • ${fa(jstr(D.F))} تا امروز ${fa(jstr(D.T))}`;
+  const on=document.querySelector('.tab.on');if(on)countUp(on);
+}
+(function v4init(){
+  bankUnlock().then(()=>{if(D)try{renderBank();countUp($('bank'))}catch(e){console.error('bank',e)}});
+  try{skyBuild();skyClouds('fair');skyTick()}catch(e){console.error('sky',e)}
+  try{dockInit()}catch(e){console.error('dock',e)}
+  setInterval(()=>{if(!document.hidden)try{skyTick()}catch(e){}},60000);
+  $('garden').addEventListener('click',e=>{const p=e.target.closest('.pl[data-j]');if(p)openDay(+p.dataset.j)});
+  $('bshelf').addEventListener('click',e=>{const s=e.target.closest('.spine');if(s)showBook(+s.dataset.i)});
+  const tr=$('trend');const hv=e=>{const h=e.target.closest&&e.target.closest('.hit');if(h)trCap(+h.dataset.i)};tr.addEventListener('click',hv);tr.addEventListener('mouseover',hv);
+  $('trLeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;trOff[k]=!trOff[k];b.classList.toggle('off',!!trOff[k]);
+    const g=document.querySelector(`#trend .sr[data-k="${k}"]`);if(g)g.classList.toggle('s-off',!!trOff[k])});
+})();
 </script>
 </body>
 </html>
