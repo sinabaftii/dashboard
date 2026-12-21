@@ -992,6 +992,63 @@ body::before{display:none}
 
 @media (min-width:900px){.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.dnl{max-width:360px}}
 @media (max-width:420px){.pigsvg{width:116px}.pig-empty h2{font-size:18px}.pigm .big{font-size:21px}}
+
+/* ---------- combined month (blu + refah + bon) ---------- */
+.cmh .k{font-size:12px;color:var(--muted)}
+.cmnet{margin-top:6px}
+.cmnet .lb{font-size:12px;font-weight:700;color:var(--good)}
+.cmnet .big{font-size:34px;font-weight:900;line-height:1.2;letter-spacing:-.5px;color:var(--good)}
+.cmnet .big.neg{color:var(--bad)}
+.cmnet .big small{font-size:13px;color:var(--muted);font-weight:700;margin-right:4px}
+.cmst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.cmst>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.cmst span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmst b{font-size:14px;font-weight:900;white-space:nowrap}
+.cmst b.pos{color:var(--good)}.cmst b.neg{color:var(--bad)}
+.flow{margin-top:14px}
+.flin{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:11.5px;color:var(--ink2)}
+.flin b{font-weight:800;color:var(--ink)}
+.flbar{height:10px;border-radius:6px;background:var(--empty);overflow:hidden}
+.flbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(270deg,#12936b,#34c99a);transform-origin:100% 50%;animation:barX .9s cubic-bezier(.3,1,.4,1) both}
+.flarr{display:block;width:100%;height:16px;margin:2px 0}
+.flarr path{fill:none;stroke:var(--line);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:3 3;animation:flowDash 1.2s linear infinite}
+@keyframes flowDash{to{stroke-dashoffset:-12}}
+.flst{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--empty);gap:2px}
+.fseg{display:block;height:100%;flex-shrink:0;animation:segIn .55s cubic-bezier(.3,1,.4,1) both;animation-delay:calc(.5s + var(--i) * .11s);transform-origin:100% 50%}
+.fsave{background:repeating-linear-gradient(135deg,#34c99a 0 6px,#12936b 6px 12px);background-size:17px 17px;animation:segIn .55s cubic-bezier(.3,1,.4,1) both,saveMove 1.4s linear infinite;animation-delay:calc(.5s + var(--i) * .11s),0s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+@keyframes segIn{from{transform:scaleX(0);opacity:.2}}
+@keyframes saveMove{to{background-position:17px 0}}
+.flft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--ink2);margin-top:6px}
+.flft i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-left:5px;vertical-align:middle}
+.flft .sv{color:var(--good);font-weight:800}.flft .sv i{background:#34c99a}
+.accs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.acc{all:unset;box-sizing:border-box;cursor:pointer;display:block;min-width:0;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 11px;position:relative;overflow:hidden;transition:transform .18s}
+.acc:active{transform:scale(.97)}
+.acc:focus-visible{outline:2px solid #7c5cf0;outline-offset:2px}
+.acc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px}
+.acc.blu::before{background:linear-gradient(270deg,#8f7bff,#4b34c9)}.acc.refah::before{background:linear-gradient(270deg,#16a3a0,#f5a524)}
+.acn{display:flex;align-items:center;gap:7px}.acn b{font-size:13.5px;font-weight:900}
+.acmini{display:inline-block;width:22px;height:15px;border-radius:4px;flex-shrink:0;position:relative}
+.acmini::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:4px;border-radius:1px;background:#ffe08a}
+.acmini.blu{background:linear-gradient(135deg,#8f7bff,#4b34c9)}.acmini.refah{background:linear-gradient(135deg,#16a3a0,#0e6f6c 60%,#f5a524)}
+.acs{font-size:11px;color:var(--muted);margin-top:2px}
+.acb{font-size:16px;font-weight:900;margin-top:6px;white-space:nowrap}.acb small{font-size:11px;color:var(--muted);font-weight:700;margin-right:3px}
+.acr{display:flex;flex-direction:column;gap:1px;font-size:11px;color:var(--ink2);margin-top:3px}
+.intl{display:flex;gap:8px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#7c5cf0 9%,var(--card2));font-size:12px;font-weight:700;color:var(--ink2);line-height:1.7}
+.intl .xsw{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#7c5cf0;color:#fff;font-size:13px;flex-shrink:0;animation:swap 2.8s ease-in-out infinite}
+@keyframes swap{0%,70%,100%{transform:none}80%{transform:scaleX(-1)}}
+.cnote{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
+.accd{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);scroll-margin-top:80px;border-radius:4px}
+.acdh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.acdh b{font-size:13.5px;font-weight:900}.acdh .muted{font-size:11.5px}
+.accd .bhd{margin-top:6px}
+.tpr.in b{color:var(--good)}.tpr.unk span,.tpr.unk b{color:var(--muted)}
+.tpr.in .bt i{background:linear-gradient(270deg,#12936b,#34c99a)}.tpr.unk .bt i{background:var(--muted);opacity:.5}
+.accd.flash{animation:accFlash 1.2s ease}
+@keyframes accFlash{0%{background:color-mix(in srgb,#7c5cf0 14%,transparent)}100%{background:transparent}}
+@media (max-width:420px){.cmnet .big{font-size:30px}.cmst b{font-size:13px}.cmst>div{padding:7px 8px}}
+@media (prefers-reduced-motion:reduce){.flow *,.intl *,.accd{animation:none!important}}
+@media (max-width:520px){.cmbDn .dnw{flex-direction:column;align-items:stretch}.cmbDn .dnc{align-self:center}.cmbDn .dnw svg{width:150px;height:150px}}
+.tpl.wide .tpr{grid-template-columns:minmax(0,11.5em) 1fr auto}
 </style>
 </head>
 <body>
@@ -1217,20 +1274,14 @@ body::before{display:none}
   </section>
   <!-- پول -->
   <section class="tab" id="t-pl">
-    <div class="sec-t"><span>صورتحساب ماهانه‌ی کارت</span><span class="muted" id="bkSrc" style="font-weight:400;font-size:11.5px"></span></div>
+    <div class="sec-t"><span>صورتحساب ماهانه‌ی کارت‌ها</span><span class="muted" id="bkSrc" style="font-weight:400;font-size:11.5px"></span></div>
     <div class="card bank-c" id="bank"></div>
-    <div class="sec-t"><span>از چک‌این شبانه</span><span class="muted" style="font-weight:400;font-size:11.5px">ستون‌های خرج، درآمد و پس‌انداز روز</span></div>
-    <div class="card pig-c" id="pig"></div>
-    <div class="kpis k4 gap1" id="kPl"></div>
-    <div class="grid g2 gap">
-      <div class="card"><div class="hdrow"><h3>پول کجا می‌ره؟</h3><span class="sub0" id="dnSub"></span></div><div id="donut"></div></div>
-      <div class="card"><div class="hdrow"><h3>خرج روزانه‌ی این ماه</h3><span class="sub0" id="dbSub"></span></div><div class="sub">خط‌چین: میانگین روزانه‌ی ماه قبل</div><div id="dayBars"></div></div>
-    </div>
+    <div class="card pig-c gap1" id="pig"></div>
     <details class="info"><summary>ⓘ این بخش از کجا می‌آید؟</summary>
-      <p>از ستون‌های «خرج روز (تومان)»، «درآمد روز (تومان)»، «پس‌انداز روز (تومان)» و «خرج به دسته» (مثلاً <b>خوراک:۱۲۰٬۰۰۰، حمل‌ونقل:۴۵٬۰۰۰</b>) در ردیاب روزانه.<br>
-      <b>قلک:</b> جمع همه‌ی پس‌اندازهای روزانه از اولین روز ثبت، در برابر هدف پس‌اندازی که در پروفایل می‌گذاری.<br>
-      <b>مقایسه با ماه قبل:</b> خرج این ماه تا امروز در برابر همان تعداد روزِ اول ماه قبل.<br>
-      <b>صورتحساب ماهانه‌ی کارت</b> جداست: از فایل صورتحساب بانکی که ماهانه فرستاده می‌شود (کل برداشت، دسته‌ها و برداشت روزانه‌ی همان ماه) و با ساخت دوباره‌ی صفحه بروز می‌شود؛ با اعداد چک‌این جمع نمی‌شود.</p>
+      <p>از صورتحساب‌های بانکی که ماهانه فرستاده می‌شود و با ساخت دوباره‌ی صفحه بروز می‌شود؛ رمزگذاری شده و فقط با کلید خودت روی همین دستگاه باز می‌شود.<br>
+      <b>کل ماه:</b> هر سه کارت با هم — کارت بلو (خرج روزمره)، حساب حقوق رفاه و کارت بن (خریدهایش در صورتحساب رفاه است). <b>درآمد</b> = واریزهای حقوق و مشابه؛ <b>خرج واقعی</b> = همه‌ی برداشت‌ها منهای انتقال‌های رفاه→بلو، چون آن‌ها فقط جابه‌جایی پول خودت است؛ <b>خالص پس‌انداز</b> = درآمد منهای خرج واقعی.<br>
+      <b>قلک:</b> خالص پس‌انداز همان ماه در برابر هدف پس‌انداز ماهانه‌ای که در پروفایل می‌گذاری.<br>
+      ماه‌های قدیمی‌تر که فقط صورتحساب بلو دارند، مثل قبل فقط همان کارت را نشان می‌دهند.</p>
     </details>
   </section>
   <div class="foot" id="foot"></div>
@@ -1246,7 +1297,7 @@ body::before{display:none}
 if(!window.Chart)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"><\/script>');
 </script>
 <script>
-const BANK_ENC={"iv": "xXrhfiGGtXT7Swdy", "ct": "i45A+PCgL4dPEC4Ka+UrD9yatCK8onDpyUoTMTnVxp+HlTJ5fX44PSnPNLSMuILDuBF+TGqRJ1aPColglR1+AXRMD/omLfSrrN+GJP4mbBaYJOc+6mUg6XXKLkjG7tV2GhMnCeuR+hDvhC4ItoG+y78FBHcWnBcoOytOpRX6effIAC3lEDKelxTUGmLKqEMPovZYO8L8XQlaW3X0B9WtGXASJjV2t480Fgb/mmj4yYkS87+HPCLmGQ58l8J66hQD4/TAUrhOzPmK74BaVaVfaq6WfT3Cy86aNcs9sz3Nl/tN1AMOzy/iRkccE6AHcO3RfALhtBElCmOw/5QSoNmY/RCl54tRJqYjofy1BwrOI13m3LUr+WzClx6l2W1Mn0fqDOCqaH6fMn44Udrw8Z4bD2Nv9XD74SC2gW0uD7CtJDT5f2xzj+iaVx1sE8AxbzTYM5amPQEWwdi7/9Hpp9Oca4pf4gxco0c5rTMYDmTfHu0kDJRKM3Mvd0RPASY/eGVuAy9aJpPNE/FRIgQxZs5BT3OxcjW1wN8EvdxzmR495oeM91ZM05dS35hIwqxDeV9uxRyh1f2JEUYUTvR3XA5W7o6EYy5g/n9LxPfjbNPti0gVC0MZMo1E2VltyKEhzvVmRY3EbDCcDqxmd6o6dyhG6+OJgvhFNkRV9MJ5Il2vzYrhDZnk2S6/gkK3K3es8CjDhnhXjaQhCTRDCQ/MhBGyWCiVZ+vfLabTm7dlwwAJ+w6Z370fRgMJv7AyxtcV2HbmHNzudES9pcmvyBzO6f8WSgxt06KO7ahoXouK4Jl+zqT9+UUQmOY7CMyErApV427WZOjg/zC1/kpB2cpUOHl7V9Gfn5Y4k45EW5y+azeeIEWL9jfvrA3sdj745V2yHlLhrACehCZPybLEMq7ta1AGOxERTIimRKdsDSvND2GxBqd4+yIOWGwWuz5wtnf/H+J/telczN8SUaKV7Hcv+KEQuwEtoVJutP0vQH52jheDxrgQdbBjZwlslAK8pUjlKQ1ExxwFYpqZkGAS5PUlmCyv4FQxhAMvzlxrEJ7XVX8j9Zin4kUIvk7/k2Aq/YHEP2p/rAf6Ml9lDSh1Lq82jl8MmW2+UNilLqAzTMLLBQSFwMOn/Z4iSNn/WuHBVh+w2oQ9/ZX59JGXpbkHdtjC8asyWIUyUGZ2YRj5edHyph/9nEnCtoHE9Ac7AQnigHZXaDXbDXbJT6xPTLfEfh7V6yTgozTd+5U0EFD2PsGyB62I2MeGxGOgs4q+J4sMXBeWLmfWZsnaJCVLzvcrtlevJDwrMPSW9y+hZaKAOKugDah7EO5jkTf3wDK4JyTAsVktrH7rAFnaIMZOskPKdF+fo/AzrwePAuq9XG8W00NpswFNCJr+DlkkR6Q0Y9UncUHRDy5crYXiWdh6Ztf0oRdQrzQaGCxOqZi0Hh7gCsbTwndeR7m9UUGISB5lNogkVCrurvxT6mvnY5jTA13IlohhZmJ3gLRIQm3zbngnpQFK3w=="};let BANK=[],bankState=BANK_ENC?'locked':'none';const BK_LS='bank_key_v1';
+const BANK_ENC={"iv": "P1+DssrHrQG91lpJ", "ct": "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"};let BANK=[],bankState=BANK_ENC?'locked':'none';const BK_LS='bank_key_v1';
 (function(){try{const h=location.hash.replace(/^#/,''),m=h.match(/(?:^|&)k=([A-Za-z0-9_-]{40,})/);if(!m)return;
   try{localStorage.setItem(BK_LS,m[1])}catch(e){}
   const rest=h.split('&').filter(p=>!/^k=/.test(p)).join('&');history.replaceState(null,'',location.pathname+location.search+(rest?'#'+rest:''))}catch(e){}})();
@@ -1429,7 +1480,7 @@ function openProfile(){
   <div class="fld"><label>نام</label><input type="text" id="fName" maxlength="40" value="${esc(draft.name)}"></div>
   <div class="fld"><label>شعار یک‌خطی</label><input type="text" id="fMotto" maxlength="80" placeholder="مثلاً: قدم اول انجام هست" value="${esc(draft.motto||'')}"></div>
   <div class="fld"><label>هدف فعلی</label><input type="text" id="fGoal" maxlength="80" placeholder="مثلاً: ۵ شب خواب خوب در هفته" value="${esc(draft.goal||'')}"></div>
-  <div class="fld"><label>هدف پس‌انداز (تومان)</label><input type="text" inputmode="numeric" id="fSave" maxlength="20" placeholder="مثلاً ۵۰۰۰۰۰۰۰" value="${draft.saveGoal?fa(draft.saveGoal):''}"></div>
+  <div class="fld"><label>هدف پس‌انداز ماهانه (تومان)</label><input type="text" inputmode="numeric" id="fSave" maxlength="20" placeholder="مثلاً ۵۰۰۰۰۰۰۰" value="${draft.saveGoal?fa(draft.saveGoal):''}"></div>
   <div class="fld"><label>رنگ اصلی</label><div class="sw" id="sw">${ACC.map((a,i)=>`<button aria-label="${a.n}" data-i="${i}" class="${i===draft.accent?'on':''}" style="background:${dark()?a.d:a.l}"></button>`).join('')}</div></div>
   <div class="btns"><button class="btn" onclick="closeSheet()">انصراف</button><button class="btn p" onclick="saveProfile()">ذخیره</button></div>
   <div class="muted" style="margin-top:10px">همه‌چیز فقط در همین مرورگر ذخیره می‌شود.</div>`);
@@ -2486,49 +2537,6 @@ function pigSVG(pct,coins,empty){
       :Array.from({length:coins},(_,i)=>`<g class="pig-coin" style="--cd:${(.25+i*.42).toFixed(2)}s"><circle cx="101" cy="40" r="10" fill="url(#gCoin)"/><path d="M101 34v12" stroke="#c07d08" stroke-width="2" stroke-linecap="round"/></g>`).join('')}
   </svg>`}
 function fillPig(){const f=document.querySelector('#pig .pig-fill');if(!f)return;const fy=f.dataset.fy;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translateY(${fy}px)`}))}
-function renderMoney(){
-  const p=profile(),goal=+p.saveGoal||0,M=D.rows.filter(r=>r.money);
-  const x=d2j(D.T),m1=j2d(x.jy,x.jm,1),ml=mLen(x.jy,x.jm),pm=x.jm===1?{jy:x.jy-1,jm:12}:{jy:x.jy,jm:x.jm-1},p1=j2d(pm.jy,pm.jm,1),pl=mLen(pm.jy,pm.jm);
-  const mn=MN[x.jm-1],pmn=MN[pm.jm-1];
-  if(!M.length){
-    $('pig').innerHTML=`<div class="pigw pig-empty"><div class="pigsvg">${pigSVG(0,0,true)}</div><div class="pigm"><div class="k">قلک پس‌انداز</div><h2>از امشب جمع می‌شه</h2>
-      <p>با چک‌این شبانه، خرج، درآمد و پس‌انداز هر روز اینجا می‌نشیند: خرج امروز و این ماه، اینکه پول کجا می‌رود، و قلکی که کم‌کم پر می‌شود.</p>
-      ${goal?`<div class="gl">🎯 هدف: <b>${tmn(goal)}</b></div>`:`<button class="btn s tap" onclick="openProfile()">🎯 هدف پس‌انداز را بگذار</button>`}</div></div>`;
-    $('kPl').innerHTML=['خرج امروز','خرج '+mn,'درآمد '+mn,'پس‌انداز '+mn].map(l=>kpi(l,'<span class="muted">—</span>','<span class="nt">از امشب</span>')).join('');
-    $('kPl').classList.add('ghost');
-    $('dnSub').textContent='';$('donut').innerHTML=`<div class="dnw ghost"><div class="dnc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--empty)" stroke-width="18"/></svg><div class="ctr"><b>—</b><small>این ماه</small></div></div><div class="dnl muted" style="font-size:12px;line-height:1.9">دسته‌ها از ستون «خرج به دسته» می‌آیند، مثل:<br><b>خوراک:۱۲۰٬۰۰۰، حمل‌ونقل:۴۵٬۰۰۰</b></div></div>`;
-    $('dbSub').textContent='';$('dayBars').innerHTML=`<div class="dbars ghost">${dayBarsSVG([],ml,null,D.T-m1)}</div>`;
-    return}
-  $('kPl').classList.remove('ghost');
-  const S=(a,b,k)=>win(a,b).reduce((s,r)=>s+(r[k]||0),0),has=(a,b,k)=>win(a,b).some(r=>r[k]!=null);
-  const f=focusDay(),fd=day(f.j);
-  const sM=S(m1,D.T,'spend'),iM=S(m1,D.T,'income'),vM=S(m1,D.T,'save'),dn=D.T-m1+1;
-  const pSame=S(p1,p1+Math.min(dn,pl)-1,'spend'),pAll=S(p1,p1+pl-1,'spend'),pHas=has(p1,p1+pl-1,'spend');
-  const cum=D.rows.reduce((s,r)=>s+(r.save||0),0),pct=goal?cum/goal:0;
-  const coins=Math.max(1,Math.min(3,Math.round(pct*3)||1));
-  $('pig').innerHTML=`<div class="pigw"><div class="pigsvg">${pigSVG(goal?pct:Math.min(.18,cum>0?.18:0),coins,false)}</div><div class="pigm"><div class="k">قلک پس‌انداز • جمع همه‌ی روزها</div>
-    <div class="big">${cu(Math.round(cum))}<small>تومان</small></div>
-    ${goal?`<div class="bar"><i style="width:${clamp(pct*100,0,100)}%"></i></div><div class="gl">${fmt(clamp(pct*100,0,999))}٪ از هدف <b>${cmpT(goal)}</b>${pct<1?` • ${cmpT(goal-cum)} مانده`:' • رسیدی 🎉'}</div>`
-      :`<button class="btn s tap" onclick="openProfile()">🎯 هدف پس‌انداز را بگذار</button>`}
-    <div class="gl">${mn}: ${vM?`${cmpT(vM)} تومان پس‌انداز`:'هنوز پس‌اندازی ثبت نشده'}</div></div></div>`;
-  fillPig();
-  let dl='';if(pHas&&pSame>0){const d=(sM-pSame)/pSame*100;dl=`<span class="${d>0?'mny-up':'mny-dn'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}٪</span> <span class="nt">در برابر ${fa(Math.min(dn,pl))} روز اول ${pmn} (${cmpT(pSame)})</span>`}
-  else dl=`<span class="nt">${pHas?`کل ${pmn}: ${cmpT(pAll)}`:`${pmn} ثبتی ندارد`}</span>`;
-  $('kPl').innerHTML=[kpi(`خرج ${f.lbl==='امروز'?'امروز':f.lbl}`,fd.spend==null?'—':`${cu(Math.round(fd.spend))}<small> تومان</small>`,fd.cats&&fd.cats.length?`<span class="nt">${fd.cats.slice(0,2).map(c=>esc(c[0])).join('، ')}${fd.cats.length>2?'…':''}</span>`:''),
-    kpi(`خرج ${mn}`,`${cu(Math.round(sM))}<small> تومان</small>`,dl),
-    kpi(`درآمد ${mn}`,`${cu(Math.round(iM))}<small> تومان</small>`,`<span class="nt">${iM&&sM?`خرج = ${fmt(sM/iM*100)}٪ درآمد`:''}</span>`),
-    kpi(`پس‌انداز ${mn}`,`${cu(Math.round(vM))}<small> تومان</small>`,`<span class="nt">کل: ${cmpT(cum)}</span>`)].join('');
-  // donut
-  const cat={};win(m1,D.T).forEach(r=>(r.cats||[]).forEach(([k,v])=>cat[k]=(cat[k]||0)+v));
-  $('dnSub').textContent=mn;
-  if(!Object.keys(cat).length)$('donut').innerHTML=`<div class="empty">این ماه خرجی با دسته ثبت نشده</div>`;
-  else donutBlock($('donut'),cat,sM,'خرج '+mn);
-  // daily bars
-  const vals=[];for(let k=0;k<ml;k++){const j=m1+k;vals.push(j>D.T?undefined:(day(j).spend))}
-  const pAvg=pHas?pAll/pl:null;
-  $('dbSub').textContent=`میانگین ${cmpT(dn?sM/dn:0)} در روز`;
-  $('dayBars').innerHTML=`<div class="dbars">${dayBarsSVG(vals,ml,pAvg,D.T-m1)}</div>`;
-}
 function dayBarsSVG(vals,ml,pAvg,ti,col){col=col||'#f0609a';
   const W=320,H=120,b=16,t=8,mx=Math.max(1,...vals.filter(v=>v!=null),pAvg||0)*1.08,bw=(W-4)/ml;
   let g='';for(let k=0;k<ml;k++){const v=vals[k],x=W-2-(k+1)*bw+1.2;
@@ -2538,9 +2546,9 @@ function dayBarsSVG(vals,ml,pAvg,ti,col){col=col||'#f0609a';
   [1,10,20,ml].forEach(dd=>g+=`<text x="${(W-2-(dd-.5)*bw).toFixed(1)}" y="${H-3}" text-anchor="middle">${fa(dd)}</text>`);
   return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
 
-function donutBlock(el,obj,cVal,cLbl,pal){
-  pal=pal||MPAL;let ents=Object.entries(obj).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
-  if(ents.length>6){const rest=ents.slice(5).reduce((s,e)=>s+e[1],0);ents=ents.slice(0,5).concat([['سایر',rest]])}
+function donutBlock(el,obj,cVal,cLbl,pal,mx){
+  pal=pal||MPAL;mx=mx||6;let ents=Object.entries(obj).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+  if(ents.length>mx){const rest=ents.slice(mx-1).reduce((s,e)=>s+e[1],0);ents=ents.slice(0,mx-1).concat([['سایر',rest]])}
   const tot=ents.reduce((s,e)=>s+e[1],0),C=2*Math.PI*40;cVal=cVal||tot;let acc=0;
   const segs=ents.map(([k,v],i)=>{const len=v/tot*C,g=Math.min(.6,len/3),s=`<circle class="dn-seg" data-i="${i}" cx="50" cy="50" r="40" stroke="${pal[i%pal.length]}" stroke-dasharray="${(len-g).toFixed(2)} ${(C-len+g).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" style="--dd:${(i*.12).toFixed(2)}s"/>`;acc+=len;return s}).join('');
   el.innerHTML=`<div class="dnw"><div class="dnc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--empty)" stroke-width="18"/>${segs}</svg><div class="ctr"><b class="dnV">${cmpT(cVal)}</b><small class="dnL">${esc(cLbl)}</small></div></div>
@@ -2551,36 +2559,104 @@ function donutBlock(el,obj,cVal,cLbl,pal){
 
 /* ---------- bank card statement (embedded at build time) ---------- */
 const BPAL=['#7c5cf0','#16a3a0','#f5a524','#3b82f6','#f0609a','#9aa0a6'];
+const CPAL=['#7c5cf0','#f0609a','#16a3a0','#f5a524','#3b82f6','#e0473d','#9aa0a6'];
 let bankSel=null;
-function renderBank(){
-  const el=$('bank');if(!el)return;const B=bankState==='ok'&&Array.isArray(BANK)?BANK:[];
-  if(bankState==='locked'||bankState==='fail'){$('bkSrc').textContent='';
-    el.innerHTML=`<div class="blk"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#8f7bff" stroke-width="5" stroke-linecap="round"/><rect x="12" y="27" width="40" height="30" rx="8" fill="url(#gReel)"/><circle cx="32" cy="40" r="4.5" fill="#e6e0ff"/><rect x="30.2" y="42" width="3.6" height="8" rx="1.8" fill="#e6e0ff"/></svg>
-      <div><b>قفل؛ فقط روی دستگاه خودت باز می‌شه</b><p>صورتحساب کارت رمزگذاری شده و بدون کلید چیزی از آن نمایش داده نمی‌شود. با لینک مخصوصِ خودت یک بار باز کن تا روی همین دستگاه بماند.${bankState==='fail'?'<br><span style="color:var(--bad)">کلید ذخیره‌شده با این صورتحساب جور نیست.</span>':''}</p></div></div>`;return}
-  if(!B.length){el.innerHTML=`<div class="empty" style="padding:18px 0">هنوز صورتحسابی اضافه نشده؛ هر ماه که صورتحساب کارت برسد، اینجا نشان داده می‌شود.</div>`;$('bkSrc').textContent='';return}
-  if(bankSel==null||!B[bankSel])bankSel=B.length-1;
-  const m=B[bankSel],pv=bankSel>0?B[bankSel-1]:null,[jy,jm]=m.month_key.split('/').map(Number),ml=mLen(jy,jm),m1=j2d(jy,jm,1);
-  $('bkSrc').textContent=m.source?m.source:'';
+const sumV=o=>Object.values(o||{}).reduce((s,x)=>s+(+x||0),0),sumA=a=>(a||[]).reduce((s,r)=>s+(+r.amount||0),0);
+/* Blu card detail: unchanged from v3 (header, categories, transfers by person, daily bars, month-on-month) */
+function bluDetail(m,pv,B,title){
+  const [jy,jm]=m.month_key.split('/').map(Number),ml=mLen(jy,jm),m1=j2d(jy,jm,1);
   const vals=[];let n=0;for(let k=1;k<=ml;k++){const key=`${m.month_key}/${String(k).padStart(2,'0')}`,v=m.daily_out&&m.daily_out[key];vals.push(v!=null?v:(m1+k-1<=D.T?0:undefined));if(v)n++}
   const top=Object.entries(m.daily_out||{}).sort((a,b)=>b[1]-a[1])[0];
   let mom='';
   if(pv&&pv.total_out){const d=(m.total_out-pv.total_out)/pv.total_out*100;mom=`<span class="${d>0?'mny-up':'mny-dn'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}٪</span> در برابر ${esc(pv.month)} (${cmpT(pv.total_out)})`}
   const tp=m.transfers_by_person||{},tpE=Object.entries(tp).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]),tpMax=tpE.length?tpE[0][1]:1,tpT=tpE.reduce((s,e)=>s+e[1],0);
-  const months=B.map((x,i)=>`<button class="${i===bankSel?'on':''}" data-i="${i}">${esc(x.month)}</button>`).join('');
   const momBars=B.length>1?`<div class="bmo"><div class="bsub">ماه به ماه</div>${B.map((x,i)=>{const mx=Math.max(...B.map(y=>y.total_out||0))||1;return `<div class="bmr${i===bankSel?' on':''}"><span>${esc(x.month)}</span><div class="bt"><i style="width:${(x.total_out||0)/mx*100}%;--i:${i}"></i></div><b>${cmpT(x.total_out)}</b></div>`}).join('')}</div>`:'';
-  el.innerHTML=`${B.length>1?`<div class="bmonths">${months}</div>`:''}
-    <div class="bhd"><div class="bcard" aria-hidden="true"><i></i><span>${esc((m.month||'').split(' ')[0])}</span></div><div style="flex:1;min-width:0"><div class="k">کل برداشت ${esc(m.month)}</div>
+  return `<div class="bhd"><div class="bcard" aria-hidden="true"><i></i><span>${esc(title||(m.month||'').split(' ')[0])}</span></div><div style="flex:1;min-width:0"><div class="k">${title?'برداشت کارت بلو':'کل برداشت'} ${esc(m.month)}</div>
       <div class="big">${cu(Math.round(m.total_out||0))}<small> تومان</small></div>
       <div class="bmeta">${m.purchases!=null?`<span>🧾 ${fa(m.purchases)} تراکنش</span>`:''}${m.interest?`<span>➕ سود ${fmt(m.interest)} تومان</span>`:''}${top?`<span>بیشترین روز: ${jshort(j2d(...top[0].split('/').map(Number)))} (${cmpT(top[1])})</span>`:''}</div>
       ${mom?`<div class="bmeta" style="margin-top:4px">${mom}</div>`:''}<div class="muted" style="font-size:11px;margin-top:4px">بازه: ${fa(String(m.period||m.month_key).replace('–',' تا '))}</div></div></div>
-    <div class="bgrid"><div><div class="bsub">دسته‌ها</div><div id="bankDn"></div></div>
+    <div class="bgrid"><div><div class="bsub">دسته‌ها</div><div class="bankDn"></div></div>
     ${tpE.length?`<div><div class="bsub">انتقال به افراد <span class="muted" style="font-weight:400">• ${cmpT(tpT)} تومان</span></div><div class="tpl">${tpE.map(([k,v],i)=>`<div class="tpr"><span>${esc(k)}</span><div class="bt"><i style="width:${v/tpMax*100}%;--i:${i}"></i></div><b>${cmpT(v)}</b></div>`).join('')}</div></div>`:'<div></div>'}</div>
     <div class="bgrid"><div><div class="bsub">برداشت روزانه <span class="muted" style="font-weight:400">• ${fa(n)} روز با برداشت${pv&&pv.total_out?` • خط‌چین: میانگین روزانه‌ی ${esc(pv.month)}`:''}</span></div>
     <div class="dbars">${dayBarsSVG(vals,ml,pv&&pv.total_out?pv.total_out/mLen(...pv.month_key.split('/').map(Number)):null,-1,'#7c5cf0')}</div></div>
-    ${momBars||'<div></div>'}</div><div class="block-row"><button class="lnk tap" onclick="bankLock()">🔒 قفل کن</button><span class="muted">کلید را از این دستگاه پاک می‌کند</span></div>`;
-  donutBlock($('bankDn'),m.by_category||{},m.total_out,'کل '+(m.month||'').split(' ')[0],BPAL);
+    ${momBars||'<div></div>'}</div>`}
+/* income -> spend categories -> saved, as one animated stacked bar */
+function flowBar(c,ents){
+  const inc=+c.income||0,sp=+c.spend||0,net=inc-sp,base=Math.max(inc,sp)||1;
+  const segs=ents.map(([k,v],i)=>`<i class="fseg" style="width:${(v/base*100).toFixed(3)}%;background:${CPAL[i%CPAL.length]};--i:${i}" title="${esc(k)}"></i>`).join('');
+  const sv=net>0?`<i class="fseg fsave" style="width:${(net/base*100).toFixed(3)}%;--i:${ents.length}"></i>`:'';
+  return `<div class="flow" aria-hidden="true">
+      <div class="flin"><span>درآمد</span><div class="flbar"><i style="width:${(inc/base*100).toFixed(2)}%"></i></div><b>${cmpT(inc)}</b></div>
+      <svg class="flarr" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 1 Q50 1 50 5 T100 9" /><path d="M100 1 Q50 1 50 5 T0 9"/></svg>
+      <div class="flst">${segs}${sv}</div>
+      <div class="flft"><span><i style="background:#7c5cf0"></i>خرج واقعی ${fmt(inc?sp/inc*100:0)}٪</span>${net>0?`<span class="sv"><i></i>پس‌انداز ${fmt(net/inc*100)}٪</span>`:`<span style="color:var(--bad)">کسری ${cmpT(-net)}</span>`}</div></div>`}
+function combinedCard(m,B){
+  const c=m.combined,A=m.accounts||{},bl=A.blu||{},rf=A.refah||{};
+  const ents=Object.entries(c.by_category_combined||{}).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+  const net=c.net!=null?c.net:(c.income||0)-(c.spend||0);
+  const rfIn=sumV(rf.income),rfLoan=sumA(rf.loan_installments),rfBuy=rf.purchases_total!=null?rf.purchases_total:sumA(rf.purchases),rfOut=rfLoan+rfBuy;
+  const intl=c.internal_transfers_excluded||0;
+  const acct=(cls,name,sub,big,rows)=>`<button class="acc ${cls} tap" data-go="${cls}"><div class="acn"><span class="acmini ${cls}" aria-hidden="true"></span><b>${name}</b></div><div class="acs">${sub}</div><div class="acb">${big}</div><div class="acr">${rows}</div></button>`;
+  return `<div class="cmb">
+    <div class="cmh"><div class="k">کل ماه • ${esc(m.month)} <span class="muted">• ${fa(Object.keys(A).length||2)} حساب، ۳ کارت</span></div>
+      <div class="cmnet"><span class="lb">خالص پس‌انداز</span><div class="big ${net<0?'neg':''}">${cu(Math.round(net))}<small> تومان</small></div></div>
+      <div class="cmst"><div><span>درآمد</span><b>${cmpT(c.income)}</b></div><div><span>خرج واقعی</span><b>${cmpT(c.spend)}</b></div><div><span>نرخ پس‌انداز</span><b class="${net<0?'neg':'pos'}">${c.income?fmt(net/c.income*100)+'٪':'—'}</b></div></div></div>
+    ${flowBar(c,ents)}
+    <div class="bgrid"><div><div class="bsub">خرج به دسته • هر سه کارت</div><div class="cmbDn"></div></div>
+      <div><div class="bsub">کارت‌ها</div><div class="accs">
+        ${acct('blu','بلو','خرج روزمره',`${cmpT(bl.total_out)}<small> خرج</small>`,bl.inflow_internal?`<span>⇠ شارژ از رفاه ${cmpT(bl.inflow_internal)}</span>`:'')}
+        ${acct('refah','رفاه','حقوق + کارت بن',`${cmpT(rfIn)}<small> درآمد</small>`,`<span>خرج ${cmpT(rfOut)}</span>${rf.to_blu_internal?`<span>⇢ به بلو ${cmpT(rf.to_blu_internal)}</span>`:''}`)}
+      </div>
+      ${intl?`<div class="intl"><span class="xsw" aria-hidden="true">⇄</span><span>${cmpT(intl)} جابه‌جایی بین کارت‌های خودت خرج حساب نشد</span></div>`:''}</div></div>
+    ${c.note?`<div class="cnote">ⓘ ${esc(c.note)}</div>`:''}
+  </div>
+  <div class="accd" id="acc-refah"><div class="acdh"><span class="acmini refah" aria-hidden="true"></span><b>رفاه • حقوق و بن</b>${rf.start_balance!=null&&rf.end_balance!=null?`<span class="muted">مانده ${cmpT(rf.start_balance)} ← ${cmpT(rf.end_balance)}</span>`:''}</div>
+    <div class="tpl wide">${[
+      ...Object.entries(rf.income||{}).map(([k,v])=>['in',k,v]),
+      rfLoan?['out',`قسط وام${rf.loan_installments.length>1?` (${fa(rf.loan_installments.length)})`:''}`,rfLoan]:null,
+      rfBuy?['out',`خرید رفاه/بن${rf.purchases&&rf.purchases.length?` (${fa(rf.purchases.length)})`:''}`,rfBuy]:null,
+      rf.transfer_in_unknown?['unk','واریز نامشخص',rf.transfer_in_unknown]:null
+    ].filter(Boolean).map(([t,k,v],i,arr)=>{const mx=Math.max(...arr.map(r=>r[2]));return `<div class="tpr ${t}"><span>${t==='in'?'＋ ':t==='out'?'− ':'？ '}${esc(k)}</span><div class="bt"><i style="width:${v/mx*100}%;--i:${i}"></i></div><b>${cmpT(v)}</b></div>`}).join('')}</div></div>
+  <div class="accd" id="acc-blu"><div class="acdh"><span class="acmini blu" aria-hidden="true"></span><b>بلو • خرج روزمره</b><span class="muted">جزئیات کارت</span></div>
+    ${bluDetail(m,B[bankSel-1]||null,B,'بلو')}</div>`}
+function renderBank(){
+  const el=$('bank');if(!el)return;const B=bankState==='ok'&&Array.isArray(BANK)?BANK:[];
+  if(bankState==='locked'||bankState==='fail'){$('bkSrc').textContent='';
+    el.innerHTML=`<div class="blk"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#8f7bff" stroke-width="5" stroke-linecap="round"/><rect x="12" y="27" width="40" height="30" rx="8" fill="url(#gReel)"/><circle cx="32" cy="40" r="4.5" fill="#e6e0ff"/><rect x="30.2" y="42" width="3.6" height="8" rx="1.8" fill="#e6e0ff"/></svg>
+      <div><b>قفل؛ فقط روی دستگاه خودت باز می‌شه</b><p>صورتحساب کارت‌ها رمزگذاری شده و بدون کلید چیزی از آن نمایش داده نمی‌شود. با لینک مخصوصِ خودت یک بار باز کن تا روی همین دستگاه بماند.${bankState==='fail'?'<br><span style="color:var(--bad)">کلید ذخیره‌شده با این صورتحساب جور نیست.</span>':''}</p></div></div>`;renderPig();return}
+  if(!B.length){el.innerHTML=`<div class="empty" style="padding:18px 0">هنوز صورتحسابی اضافه نشده؛ هر ماه که صورتحساب کارت برسد، اینجا نشان داده می‌شود.</div>`;$('bkSrc').textContent='';renderPig();return}
+  if(bankSel==null||!B[bankSel])bankSel=B.length-1;
+  const m=B[bankSel],pv=bankSel>0?B[bankSel-1]:null;
+  const months=B.map((x,i)=>`<button class="${i===bankSel?'on':''}" data-i="${i}">${esc(x.month)}</button>`).join('');
+  const multi=!!(m.combined&&typeof m.combined==='object');
+  $('bkSrc').textContent=multi?'بلو + رفاه + بن':(m.source?m.source:'');
+  el.innerHTML=`${B.length>1?`<div class="bmonths">${months}</div>`:''}
+    ${multi?combinedCard(m,B):bluDetail(m,pv,B)}
+    <div class="block-row"><button class="lnk tap" onclick="bankLock()">🔒 قفل کن</button><span class="muted">کلید را از این دستگاه پاک می‌کند</span></div>`;
+  if(multi){const ents=Object.fromEntries(Object.entries(m.combined.by_category_combined||{}));
+    donutBlock(el.querySelector('.cmbDn'),ents,m.combined.spend,'خرج واقعی '+(m.month||'').split(' ')[0],CPAL,7)}
+  const bd=el.querySelector('.bankDn');if(bd)donutBlock(bd,m.by_category||{},m.total_out,(multi?'بلو ':'کل ')+(m.month||'').split(' ')[0],BPAL);
   const bm=el.querySelector('.bmonths');if(bm)bm.onclick=e=>{const b=e.target.closest('button');if(b){bankSel=+b.dataset.i;renderBank();countUp(el)}};
+  el.querySelectorAll('.acc[data-go]').forEach(b=>b.onclick=()=>{const t=$('acc-'+b.dataset.go);if(t){t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
+  renderPig();
 }
+/* savings piggy: monthly net saved (from the combined statement) vs the monthly goal in the profile */
+function renderPig(){
+  const el=$('pig');if(!el)return;const goal=+profile().saveGoal||0;
+  const B=bankState==='ok'&&Array.isArray(BANK)?BANK:[],m=B.length?B[bankSel!=null&&B[bankSel]?bankSel:B.length-1]:null;
+  const gBtn=`<button class="btn s tap" onclick="openProfile()">🎯 هدف پس‌انداز ماهانه را بگذار</button>`;
+  if(bankState==='locked'||bankState==='fail'){
+    el.innerHTML=`<div class="pigw pig-empty"><div class="pigsvg">${pigSVG(0,0,true)}</div><div class="pigm"><div class="k">قلک پس‌انداز ماه</div><h2>🔒 قفل</h2><p>پس‌انداز ماه از صورتحساب کارت‌ها حساب می‌شود؛ با باز شدن قفل، قلک پر می‌شود.</p>${goal?'':gBtn}</div></div>`;return}
+  if(!m||!m.combined){
+    el.innerHTML=`<div class="pigw pig-empty"><div class="pigsvg">${pigSVG(0,0,true)}</div><div class="pigm"><div class="k">قلک پس‌انداز ماه</div><h2>${m?'این ماه درآمد ثبت نشده':'منتظر صورتحساب'}</h2><p>قلک از «خالص پس‌انداز» صورتحساب ترکیبی کارت‌ها (درآمد منهای خرج واقعی) پر می‌شود.</p>${goal?`<div class="gl">🎯 هدف ماهانه: <b>${tmn(goal)}</b></div>`:gBtn}</div></div>`;return}
+  const c=m.combined,net=c.net!=null?c.net:(c.income||0)-(c.spend||0),pct=goal?Math.max(0,net)/goal:0;
+  const coins=Math.max(1,Math.min(3,Math.round(pct*3)||1));
+  el.innerHTML=`<div class="pigw"><div class="pigsvg">${pigSVG(goal?pct:(net>0?.3:0),net>0?coins:0,false)}</div><div class="pigm"><div class="k">قلک پس‌انداز • ${esc(m.month)}</div>
+    <div class="big">${cu(Math.round(net))}<small>تومان</small></div>
+    ${goal?`<div class="bar"><i style="width:${clamp(pct*100,0,100)}%"></i></div><div class="gl">${fmt(clamp(pct*100,0,999))}٪ از هدف ماهانه <b>${cmpT(goal)}</b>${pct<1?` • ${cmpT(goal-Math.max(0,net))} مانده`:' • رسیدی 🎉'}</div>`:gBtn}
+    <div class="gl muted">درآمد منهای خرج واقعی هر سه کارت</div></div></div>`;
+  fillPig()}
+function renderMoney(){renderPig()}
 
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
 async function bankUnlock(){
