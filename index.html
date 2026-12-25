@@ -1051,6 +1051,169 @@ body::before{display:none}
 .tpl.wide .tpr{grid-template-columns:minmax(0,11.5em) 1fr auto}
 
 .unlk{margin-top:12px;padding:10px 18px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c5cff,#5b3fe0);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px #5b3fe055}.unlk:active{transform:scale(.96)}
+
+/* =================== v5: photo sky, glass cards, posters =================== */
+.gdefs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+/* ---------- photographic sky ---------- */
+.sky{min-height:calc(262px + env(safe-area-inset-top));background:#1b2340}
+.sky-ph{position:absolute;inset:0;z-index:-4;overflow:hidden}
+.sky-ph i{position:absolute;inset:-7%;background-size:cover;background-position:50% 80%;opacity:0;transition:opacity 1.8s ease;
+  animation:kb 46s ease-in-out infinite alternate;will-change:transform;backface-visibility:hidden}
+.sky-ph i.on{opacity:1}
+.sky[data-pk=night] .sky-ph i{background-position:50% 40%}
+.sky[data-pk=evening] .sky-ph i{background-position:50% 66%}
+@keyframes kb{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.13) translate3d(-3%,2%,0)}}
+.sky-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,10,26,.50) 0%,rgba(6,10,26,.18) 38%,rgba(6,10,26,.08) 62%,rgba(6,10,26,0) 74%),
+             linear-gradient(180deg,transparent 70%,color-mix(in srgb,var(--bg) 55%,transparent) 88%,var(--bg) 100%)}
+.sky[data-pk=night] .sky-shade{background:linear-gradient(180deg,rgba(4,6,18,.35) 0%,rgba(4,6,18,.05) 50%,transparent 70%),linear-gradient(180deg,transparent 68%,color-mix(in srgb,var(--bg) 55%,transparent) 88%,var(--bg) 100%)}
+.sky-g{z-index:-2}
+.sky-g .g-night,.sky-g .g-dawn,.sky-g .g-day,.sky-g .g-dusk{display:none}
+.sky[data-wx=fair] .g-over{opacity:0}
+.sky[data-wx=cloudy] .g-over{opacity:.2}
+.sky[data-wx=rain] .g-over{opacity:.34}
+.sky-stars,.shoot,.sky-orb,.sky-clouds,.sky-birds,.sky-mtn{display:none!important}
+.sky-rain{opacity:.55}
+.sky .who{text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 16px rgba(0,0,0,.35)}
+.sky-chip{background:rgba(20,24,40,.28);border-color:rgba(255,255,255,.28);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+@media (min-width:900px){.sky{min-height:300px}.sky-ph i{background-position:50% 78%}}
+
+/* ---------- page + frosted glass cards ---------- */
+:root{--glass:color-mix(in srgb,var(--card) 70%,transparent);--glass-b:rgba(255,255,255,.7);
+  --depth:0 1px 1px rgba(30,30,50,.04),0 2px 4px rgba(30,30,50,.04),0 8px 18px -6px rgba(30,30,60,.10),0 22px 44px -20px rgba(30,30,70,.16),inset 0 1px 0 rgba(255,255,255,.85)}
+@media (prefers-color-scheme:dark){:root{--glass:color-mix(in srgb,var(--card) 66%,transparent);--glass-b:rgba(255,255,255,.08);
+  --depth:0 1px 1px rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.22),0 18px 40px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}}
+body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),80%,70%,.16),transparent 70%),
+  radial-gradient(50% 360px at 0% 900px,rgba(124,92,240,.11),transparent 70%),
+  radial-gradient(55% 380px at 100% 1450px,rgba(22,163,160,.10),transparent 70%),var(--bg);
+  background-size:100% 1700px,100% 1700px,100% 1700px,auto;background-repeat:repeat-y;background-attachment:scroll}
+.card,.kpi{background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--depth);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.card .card,.card .kpi{-webkit-backdrop-filter:none;backdrop-filter:none}
+.card:active,.kpi:active{box-shadow:var(--depth)}
+.kpi{border-radius:18px}
+.garden-c,.pig-c,.bank-c{border-color:var(--glass-b)}
+
+/* ---------- lifelike garden ---------- */
+.garden-c{background:radial-gradient(90% 60% at 92% 0%,rgba(255,240,190,.75),transparent 60%),linear-gradient(180deg,color-mix(in srgb,#bfe6ff 48%,var(--card)) 0%,var(--card) 64%)}
+@media (prefers-color-scheme:dark){.garden-c{background:radial-gradient(80% 50% at 90% 0%,rgba(150,170,255,.18),transparent 60%),linear-gradient(180deg,#16213a 0%,var(--card) 70%)}}
+@media (prefers-color-scheme:light){.gd-ground{fill:url(#ggr1)}.gd-ground2{fill:url(#ggr2)}.pl .mound{fill:url(#gmd)}}
+.garden svg .head{filter:none}
+
+/* ---------- lifelike bookshelf ---------- */
+.bshelf{background:
+  linear-gradient(180deg,transparent 0,transparent calc(var(--row) - 16px),#d39b5f calc(var(--row) - 16px),#b07a42 calc(var(--row) - 11px),#7f522a calc(var(--row) - 5px),rgba(50,25,8,.38) calc(var(--row) - 5px),transparent var(--row)) top/100% var(--row) repeat-y,
+  linear-gradient(180deg,rgba(70,40,15,.26) 0,transparent 26px) top/100% var(--row) repeat-y,
+  repeating-linear-gradient(90deg,rgba(120,80,40,.05) 0 2px,transparent 2px 11px),
+  radial-gradient(80% 60% at 70% 0%,rgba(255,240,210,.6),transparent 70%),
+  linear-gradient(180deg,#efdcc0,#dcc19a);
+  box-shadow:inset 0 3px 14px rgba(80,50,20,.25),inset 8px 0 14px -8px rgba(80,50,20,.25),inset -8px 0 14px -8px rgba(80,50,20,.25)}
+@media (prefers-color-scheme:dark){.bshelf{background:
+  linear-gradient(180deg,transparent 0,transparent calc(var(--row) - 16px),#7a5130 calc(var(--row) - 16px),#5e3d21 calc(var(--row) - 11px),#3f2812 calc(var(--row) - 5px),rgba(0,0,0,.45) calc(var(--row) - 5px),transparent var(--row)) top/100% var(--row) repeat-y,
+  linear-gradient(180deg,rgba(0,0,0,.4) 0,transparent 26px) top/100% var(--row) repeat-y,
+  repeating-linear-gradient(90deg,rgba(255,220,180,.025) 0 2px,transparent 2px 11px),
+  linear-gradient(180deg,#2c2219,#211912)}}
+.spine{background:
+  linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.06) 12%,rgba(255,255,255,.26) 27%,rgba(255,255,255,.05) 44%,rgba(0,0,0,.08) 72%,rgba(0,0,0,.34) 100%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,hsl(var(--hu) 48% 52%),hsl(var(--hu) 54% 34%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.2),3px 0 5px -1px rgba(0,0,0,.35),0 2px 2px rgba(0,0,0,.25)}
+.spine::before,.spine::after{height:3px;background:linear-gradient(180deg,#f7e2a3,#c99a3e 60%,#8f6a22);opacity:.85;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.spine span{text-shadow:0 1px 1px rgba(0,0,0,.45)}
+.spine.out{box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.2),0 18px 26px rgba(0,0,0,.32),0 4px 8px rgba(0,0,0,.2)}
+.bkd .cov{background:linear-gradient(90deg,rgba(0,0,0,.3) 0 6px,rgba(255,255,255,.18) 6px 9px,transparent 18px),linear-gradient(160deg,hsl(var(--hu) 50% 54%),hsl(var(--hu) 55% 32%));box-shadow:0 2px 3px rgba(0,0,0,.2),0 10px 20px -6px rgba(0,0,0,.35)}
+
+/* ---------- posters ---------- */
+.pwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+@media (min-width:640px){.pwall{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}}
+.pst{all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:2/3;border-radius:12px;overflow:hidden;cursor:pointer;color:#fff;isolation:isolate;
+  background:linear-gradient(162deg,hsl(var(--h) 64% 44%) 0%,hsl(var(--h2) 58% 24%) 62%,hsl(var(--h2) 50% 11%) 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 14px -4px hsla(var(--h),60%,30%,.45),0 16px 30px -16px rgba(0,0,0,.5);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;-webkit-tap-highlight-color:transparent}
+@supports not (aspect-ratio:2/3){.pst{height:0;padding-bottom:150%}}
+.pst:active{transform:scale(.95)}
+.pst:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pst-art,.pst-sh{position:absolute;inset:0;pointer-events:none}
+.pst-art{z-index:-2}
+.pst-art.v0{background:radial-gradient(circle at 68% 30%,hsla(var(--h),95%,82%,.95) 0 11%,hsla(var(--h),95%,72%,.28) 12% 27%,transparent 28%),
+  linear-gradient(180deg,transparent 58%,hsla(var(--h2),60%,6%,.55) 58.5%)}
+.pst-art.v1{background:repeating-linear-gradient(var(--rot),hsla(var(--h),90%,82%,.10) 0 7px,transparent 7px 20px),radial-gradient(120% 80% at 18% 0%,hsla(var(--h),95%,72%,.6),transparent 62%)}
+.pst-art.v2{background:repeating-radial-gradient(circle at 32% 34%,hsla(var(--h),90%,78%,.22) 0 2px,transparent 2px 13px),radial-gradient(circle at 32% 34%,hsla(var(--h),95%,78%,.65),transparent 44%)}
+.pst-art.v3{background:linear-gradient(to top left,hsla(var(--h2),55%,9%,.9) 50%,transparent 50.6%) left bottom/56% 44% no-repeat,
+  linear-gradient(to top right,hsla(var(--h2),55%,9%,.9) 50%,transparent 50.6%) right bottom/46% 52% no-repeat,
+  linear-gradient(to top left,hsla(var(--h2),45%,22%,.7) 50%,transparent 50.6%) left bottom/90% 58% no-repeat,
+  radial-gradient(circle at 46% 26%,hsla(var(--h),95%,80%,.8),transparent 34%)}
+.pst-sh{z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,transparent 24%,transparent 42%,rgba(0,0,0,.82) 100%),linear-gradient(105deg,rgba(255,255,255,.2) 0,rgba(255,255,255,0) 32%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);border-radius:inherit}
+.pst-ty,.pst-y{position:absolute;top:6px;font-size:9.5px;font-weight:800;line-height:1;padding:4px 6px;border-radius:999px;background:rgba(0,0,0,.32);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.pst-ty{right:6px}.pst-y{left:6px}
+.pst-b{position:absolute;left:0;right:0;bottom:0;padding:0 7px 9px;text-align:center}
+.pst-b b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;font-weight:800;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.6);word-break:break-word;overflow-wrap:anywhere}
+.pst-b small{display:block;margin-top:3px;font-size:10px;font-weight:700;color:hsl(var(--h) 90% 82%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pst-pr{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
+.pst-pr i{position:absolute;top:0;bottom:0;right:0;background:hsl(var(--h) 90% 65%);box-shadow:0 0 6px hsl(var(--h) 90% 65%)}
+.mdmore{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:14px;padding:10px;border-radius:12px;text-align:center;font-size:13px;font-weight:800;color:var(--acc);
+  background:color-mix(in srgb,var(--acc) 9%,transparent);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);cursor:pointer}
+/* currently watching */
+.mdnow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px;scrollbar-width:none}
+.mdnow::-webkit-scrollbar{display:none}
+.mdnow>.card{flex:1}
+.nw{all:unset;box-sizing:border-box;flex:0 0 min(88%,360px);scroll-snap-align:start;position:relative;display:flex;gap:12px;align-items:center;padding:12px;border-radius:20px;cursor:pointer;
+  background:radial-gradient(120% 120% at 100% 0%,hsla(var(--h),70%,60%,.18),transparent 60%),var(--glass);border:1px solid var(--glass-b);box-shadow:var(--depth);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);transition:transform .2s}
+.nw:only-child{flex-basis:100%}
+.nw:active{transform:scale(.97)}
+.nw-p{position:relative;flex:0 0 auto;width:62px;height:92px;border-radius:9px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(162deg,hsl(var(--h) 64% 44%),hsl(var(--h2) 58% 24%) 62%,hsl(var(--h2) 50% 11%));box-shadow:0 8px 16px -6px hsla(var(--h),60%,25%,.55)}
+.nw-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.nw-m b{font-size:15px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.nw-m small{font-size:11.5px;color:var(--muted)}
+.nw-bar{display:block;height:7px;border-radius:5px;background:var(--empty);position:relative;overflow:hidden;margin:3px 0}
+.nw-bar i{position:absolute;top:0;bottom:0;right:0;border-radius:5px;background:linear-gradient(90deg,hsl(var(--h) 75% 50%),hsl(var(--h) 80% 62%))}
+.nw-live{position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;color:var(--good);background:var(--good-soft);padding:3px 8px;border-radius:999px}
+/* genre breakdown */
+.gbr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:86px 1fr 28px;align-items:center;gap:8px;width:100%;padding:5px 4px;border-radius:10px;cursor:pointer;font-size:12.5px}
+.gbr.on{background:hsla(var(--h),70%,50%,.1)}
+.gbr .n{font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbr .t{display:flex;height:10px;border-radius:6px;background:var(--empty);overflow:hidden}
+.gbr .t i{display:block;height:100%}
+.gbr .t i.f{background:hsl(var(--h) 65% 50%)}
+.gbr .t i.s{background:repeating-linear-gradient(135deg,hsl(var(--h) 65% 62%) 0 3px,hsl(var(--h) 60% 72%) 3px 6px)}
+.gbr .c{text-align:left;font-weight:800;color:var(--muted);font-size:12px}
+.gblg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.gblg span{display:inline-flex;align-items:center;gap:5px}
+.gblg i{width:12px;height:8px;border-radius:3px;background:hsl(220 30% 55%)}
+.gblg i.s{background:repeating-linear-gradient(135deg,hsl(220 30% 65%) 0 3px,hsl(220 25% 78%) 3px 6px)}
+/* title sheet */
+.mdsh-top{display:flex;gap:14px;align-items:flex-start}
+.mdsh-top .pst{flex:0 0 104px;width:104px;cursor:default}
+.mdsh-top .pst:active{transform:none}
+.mdsh-m{flex:1;min-width:0;padding-top:2px}
+.mdsh-m h3{font-size:19px;font-weight:800;line-height:1.35;margin:4px 0 2px;text-align:right;overflow-wrap:anywhere}
+.mdty{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:hsl(var(--h) 70% 38%);background:hsla(var(--h),70%,50%,.12)}
+@media (prefers-color-scheme:dark){.mdty{color:hsl(var(--h) 80% 76%)}}
+.mdgs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.mdgs span{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;color:hsl(var(--h) 65% 36%);background:hsla(var(--h),65%,50%,.12)}
+@media (prefers-color-scheme:dark){.mdgs span{color:hsl(var(--h) 75% 76%)}}
+.mdst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.mdst div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;min-width:0}
+.mdst b{display:block;font-size:17px;font-weight:800;line-height:1.3}
+.mdst span{font-size:10.5px;color:var(--muted)}
+.mdh{font-size:13px;font-weight:800;margin:18px 0 8px}
+.mdsh .seasons{margin-top:4px}
+.mdfeel{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--mc) 12%,var(--card2));border:1px solid color-mix(in srgb,var(--mc) 25%,transparent);font-size:13px}
+.mdfeel .fc{font-size:28px;line-height:1}
+.mdfeel b{font-weight:800}
+.mdds{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card2)}
+.mdd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:12.5px;cursor:pointer;border-bottom:1px solid var(--line)}
+.mdd:last-child{border-bottom:0}
+.mdd:active{background:var(--empty)}
+.mdd .dt{flex:1;font-weight:700;color:var(--ink2)}
+.mdd .ep{font-size:11.5px;color:var(--muted)}
+.mdd .mm{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;color:var(--muted);background:var(--empty)}
+.mdd .mm[style]{color:#fff;background:var(--mc)}
+@media (prefers-reduced-motion:reduce){.sky-ph i{animation:none!important}.pst,.nw{transition:none}}
 </style>
 </head>
 <body>
@@ -1061,7 +1224,24 @@ body::before{display:none}
   <radialGradient id="gCoin" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff1a8"/><stop offset=".6" stop-color="#f7c331"/><stop offset="1" stop-color="#d9930c"/></radialGradient>
   <linearGradient id="gReel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#5a40d8"/></linearGradient>
 </defs></svg>
+<svg class="gdefs" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="gpY" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#ffb300"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#fff3a6"/></radialGradient>
+  <radialGradient id="gpV" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#d9c8ff"/><stop offset=".6" stop-color="#9b7bea"/><stop offset="1" stop-color="#6a49c4"/></radialGradient>
+  <radialGradient id="gpR" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff8c9c"/><stop offset=".55" stop-color="#e8364f"/><stop offset="1" stop-color="#9d1229"/></radialGradient>
+  <linearGradient id="gpB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db6ff"/><stop offset=".5" stop-color="#4f7df0"/><stop offset="1" stop-color="#2a4fb8"/></linearGradient>
+  <radialGradient id="gpW" cx="50%" cy="90%" r="95%"><stop offset="0" stop-color="#f6dfe9"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+  <radialGradient id="gpC" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#b07a3c"/><stop offset=".7" stop-color="#5e3613"/><stop offset="1" stop-color="#3d2108"/></radialGradient>
+  <radialGradient id="gpYc" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fff1a0"/><stop offset="1" stop-color="#f3a712"/></radialGradient>
+  <linearGradient id="glf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe39a"/><stop offset=".5" stop-color="#3fb565"/><stop offset="1" stop-color="#1f7a3e"/></linearGradient>
+  <linearGradient id="gst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f7a3e"/><stop offset=".5" stop-color="#47c26f"/><stop offset="1" stop-color="#226f3a"/></linearGradient>
+  <radialGradient id="gmd" cx="45%" cy="30%" r="80%"><stop offset="0" stop-color="#a87447"/><stop offset="1" stop-color="#5a3519"/></radialGradient>
+  <radialGradient id="gsh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ggr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e58c"/><stop offset=".35" stop-color="#8fcd68"/><stop offset="1" stop-color="#5ea444"/></linearGradient>
+  <linearGradient id="ggr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c75c"/><stop offset="1" stop-color="#4c8f36"/></linearGradient>
+  <radialGradient id="gsun" cx="85%" cy="0%" r="70%"><stop offset="0" stop-color="#fff6c8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+</defs></svg>
 <header class="sky" id="sky" data-ph="day" data-wx="fair">
+  <div class="sky-ph" id="skyPh" aria-hidden="true"><i></i><i></i></div><div class="sky-shade" aria-hidden="true"></div>
   <div class="sky-g" aria-hidden="true"><i class="g-night"></i><i class="g-dawn"></i><i class="g-day"></i><i class="g-dusk"></i><i class="g-over"></i></div>
   <div class="sky-stars" id="skyStars" aria-hidden="true"></div>
   <i class="shoot" aria-hidden="true"></i>
@@ -1263,14 +1443,19 @@ body::before{display:none}
   <!-- فیلم و سریال -->
   <section class="tab" id="t-md">
     <div class="kpis k4" id="kMd"></div>
-    <div class="sec-t">قفسه‌ی سریال‌ها</div>
-    <div class="shelf" id="shelf"></div>
-    <div class="sec-t"><span>دیوار فیلم‌ها</span><span class="muted" id="filmSub"></span></div>
-    <div class="card"><div class="gfil" id="gFil"></div><div id="wall"></div></div>
-    <div class="grid g2 gap">
-      <div class="card"><h3>حال در روزهای تماشا</h3><div class="sub">روزهای فیلم/سریال در برابر بقیه‌ی روزهای ثبت‌شده</div><div id="mdMood"></div></div>
-      <div class="card"><h3>فیلم‌ها در هر ماه</h3><div class="sub">تعداد فیلم دیده‌شده</div><div class="ch"><canvas id="cFm"></canvas></div></div>
+    <div class="sec-t"><span>در حال تماشا</span><span class="muted" id="mdNowSub"></span></div>
+    <div class="mdnow" id="mdNow"></div>
+    <div class="sec-t"><span>دیوار پوسترها</span><span class="muted" id="filmSub"></span></div>
+    <div class="card mdwall-c">
+      <div class="segw" style="margin:0 0 10px"><div class="seg snap s3" id="mdSeg"><button class="on" data-v="all">همه</button><button data-v="film">فیلم</button><button data-v="ser">سریال</button></div></div>
+      <div class="gfil" id="gFil"></div>
+      <div id="wall"></div>
     </div>
+    <div class="grid g2 gap">
+      <div class="card"><h3>ژانرها</h3><div class="sub">چند عنوان از هر ژانر • روی ژانر بزن تا دیوار فیلتر شود</div><div id="mdGen"></div></div>
+      <div class="card"><h3>حال در روزهای تماشا</h3><div class="sub">روزهای فیلم/سریال در برابر بقیه‌ی روزهای ثبت‌شده</div><div id="mdMood"></div></div>
+    </div>
+    <div class="card gap"><h3>فیلم‌ها در هر ماه</h3><div class="sub">تعداد فیلم دیده‌شده</div><div class="ch"><canvas id="cFm"></canvas></div></div>
     <div class="sec-t">پلی‌استیشن</div>
     <div class="card" id="ps"></div>
   </section>
@@ -1299,7 +1484,7 @@ body::before{display:none}
 if(!window.Chart)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"><\/script>');
 </script>
 <script>
-const BANK_ENC={"iv": "0T+fTY+p+XbQ+G1p", "ct": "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"};let BANK=[],bankState=BANK_ENC?'locked':'none';const BK_LS='bank_key_v1';
+const BANK_ENC={"iv": "LgdFwrJV2j7DwHtZ", "ct": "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"};let BANK=[],bankState=BANK_ENC?'locked':'none';const BK_LS='bank_key_v1';
 (function(){try{const h=location.hash.replace(/^#/,''),m=h.match(/(?:^|&)k=([A-Za-z0-9_-]{40,})/);if(!m)return;
   try{localStorage.setItem(BK_LS,m[1])}catch(e){}
   const rest=h.split('&').filter(p=>!/^k=/.test(p)).join('&');history.replaceState(null,'',location.pathname+location.search+(rest?'#'+rest:''))}catch(e){}})();
@@ -2700,6 +2885,164 @@ function renderAll(){
   const tr=$('trend');const hv=e=>{const h=e.target.closest&&e.target.closest('.hit');if(h)trCap(+h.dataset.i)};tr.addEventListener('click',hv);tr.addEventListener('mouseover',hv);
   $('trLeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;trOff[k]=!trOff[k];b.classList.toggle('off',!!trOff[k]);
     const g=document.querySelector(`#trend .sr[data-k="${k}"]`);if(g)g.classList.toggle('s-off',!!trOff[k])});
+})();
+
+/* =================== v5: poster wall, photo sky, lifelike garden =================== */
+
+/* ---------- photographic sky ---------- */
+const SKY_PH=[['morning',5,11],['noon',11,16],['evening',16,19.5]];
+function skyKey(h){for(const [k,a,b] of SKY_PH)if(h>=a&&h<b)return k;return 'night'}
+let skyCur=null,skyLay=0;
+function skyPhoto(){
+  const sky=$('sky'),ph=$('skyPh');if(!sky||!ph)return;
+  const k=skyKey(tehHour());if(k===skyCur)return;
+  const ls=ph.querySelectorAll('i'),nx=ls[skyCur==null?0:1-skyLay];
+  const url=`sky-${k}.jpg`,show=()=>{ls.forEach(x=>x.classList.toggle('on',x===nx));skyLay=[...ls].indexOf(nx)};
+  nx.style.backgroundImage=`url("${url}")`;sky.dataset.pk=k;
+  const im=new Image();im.onload=show;im.onerror=show;im.src=url;if(im.complete)show();
+  skyCur=k}
+
+/* ---------- lifelike garden (overrides v4 drawing) ---------- */
+function flowerHead(g){
+  if(g===0){let p='';for(let i=0;i<14;i++)p+=`<ellipse cx="0" cy="-6.6" rx="2.4" ry="5.8" fill="url(#gpY)" stroke="#e59a00" stroke-width=".25" transform="rotate(${(i*25.7).toFixed(1)})"/>`;
+    return p+`<circle r="4.8" fill="url(#gpC)"/><circle cx="-1.5" cy="-1.6" r="1.4" fill="#d9a35c" opacity=".45"/>`}
+  if(g===1){let p='';for(let k=0;k<7;k++)p+=`<ellipse cx="${k%2?2:-2}" cy="${(-k*3.2).toFixed(1)}" rx="${(2.8-k*.12).toFixed(2)}" ry="3.3" fill="url(#gpV)"/>`;return `<g transform="translate(0,6)">${p}</g>`}
+  if(g===2)return `<path d="M-5.5 3 Q-9 -2 -4 -4 M5.5 3 Q9 -2 4 -4" stroke="url(#gst)" stroke-width="1.6" fill="none"/><circle r="6.6" fill="url(#gpR)"/><path d="M-4 -.5 Q0 -6 4 -.5 Q0 3.6 -2.4 0 Q0 -2.6 1.8 -.4" stroke="#8d0f24" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/><path d="M-5.6 1 Q-3 5.8 2 5.6" stroke="#ff9aa8" stroke-width=".8" fill="none" opacity=".5"/><ellipse cx="-2.6" cy="-3.4" rx="1.6" ry="1" fill="#fff" opacity=".35"/>`;
+  if(g===3)return `<path d="M-6 3 Q-7.5 -7 -3.2 -9 L0 -5 L3.2 -9 Q7.5 -7 6 3 Q0 6.5 -6 3Z" fill="url(#gpB)"/><path d="M-3.2 -9 L0 -5 L3.2 -9" stroke="#c3d3ff" stroke-width=".9" fill="none"/><path d="M-2 1 Q0 -4 2 1" stroke="#c3d3ff" stroke-width=".9" fill="none"/><path d="M-4.6 1.5 Q-5 -4 -3 -6" stroke="#fff" stroke-width=".8" fill="none" opacity=".45"/>`;
+  let p='';for(let i=0;i<10;i++)p+=`<ellipse cx="0" cy="-5.8" rx="2.1" ry="5" fill="url(#gpW)" stroke="#e9c3d4" stroke-width=".4" transform="rotate(${i*36})"/>`;return p+`<circle r="3.3" fill="url(#gpYc)"/><circle cx="-1" cy="-1" r=".9" fill="#fff" opacity=".5"/>`}
+function plantSVG(d,k,i,r){
+  const g=domGroup(d),sd=(3.4+r()*2).toFixed(1),sdl=(-r()*4).toFixed(1),gd=(i*.04).toFixed(2);
+  let inner='';
+  const leaf=(y,dir,s)=>`<path d="M${dir*.5} ${y} q${dir*7*s} ${-6*s} ${dir*10.5*s} ${-1*s} q${-dir*5*s} ${4.4*s} ${-dir*10.5*s} ${1*s}z" fill="url(#glf)"/><path d="M${dir*.5} ${y} q${dir*5*s} ${-2.6*s} ${dir*9*s} ${-1.2*s}" stroke="#1f7a3e" stroke-width=".5" fill="none" opacity=".6"/>`;
+  if(k==='flower'){const h=34+clamp((d.mood!=null?(d.mood-7)/3:(d.score-70)/30),0,1)*16;
+    inner=`<path d="M0 0 Q2 ${-h/2} 0 ${-h}" stroke="url(#gst)" stroke-width="2.3" fill="none" stroke-linecap="round"/>${leaf(-h*.38,1,1)}${leaf(-h*.6,-1,.9)}
+      <g transform="translate(0,${-h})"><g class="head">${flowerHead(g==null?4:g)}</g></g>`}
+  else if(k==='bud'){const c=g==null?'url(#gpR)':['url(#gpY)','url(#gpV)','url(#gpR)','url(#gpB)'][g];
+    inner=`<path d="M0 0 Q1.5 -13 0 -26" stroke="url(#gst)" stroke-width="2" fill="none" stroke-linecap="round"/>${leaf(-11,1,.85)}
+      <g transform="translate(0,-26)"><g class="head"><path d="M0 -9 Q5 -4 3.4 0 Q0 2.4 -3.4 0 Q-5 -4 0 -9Z" fill="${c}"/><path d="M-1 -7 Q-2.6 -3.6 -1.6 -1" stroke="#fff" stroke-width=".7" fill="none" opacity=".45"/><path d="M-3.6 0 Q-2 -3 0 -1 Q2 -3 3.6 0 Q0 2.6 -3.6 0Z" fill="url(#glf)"/></g></g>`}
+  else if(k==='sprout')inner=`<path d="M0 0 L0 -9" stroke="url(#gst)" stroke-width="1.8" stroke-linecap="round"/><g transform="translate(0,-8)"><g class="head"><path d="M0 0 Q-6 -5 -8 -1 Q-4 1.5 0 0Z" fill="url(#glf)"/><path d="M0 0 Q6 -6 8.5 -2 Q4 1.5 0 0Z" fill="url(#glf)"/></g></g>`;
+  else inner=`<circle cx="-2" cy="-1" r="1" fill="#b48a62" opacity=".7"/><circle cx="2.4" cy="-.6" r=".8" fill="#b48a62" opacity=".6"/>`;
+  const today=d.jdn===D.T||d.jdn===focusDay().j;
+  return `<g class="pl${today?' sel':''}" data-j="${d.jdn}" role="button" aria-label="${jlong(d.jdn)}"><rect x="-14" y="-62" width="28" height="68" fill="transparent"/><ellipse cx="3" cy="2.4" rx="13" ry="3.6" fill="url(#gsh)"/><ellipse class="mound" cx="0" cy="1" rx="9" ry="3.2"${today?' stroke="var(--acc)" stroke-width="1.2"':''}/>
+    <g class="sway" style="--sd:${sd}s;--sdl:${sdl}s"><g class="grow" style="--gd:${gd}s">${inner}</g></g></g>`}
+
+/* ---------- film & series ---------- */
+const FILM_H=2,EP_H=.75;
+let MDT=[],mdType='all',mdAll=false;
+const serKey=s=>s.toLowerCase().replace(/^the\s+/,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
+const filmKey=(n,y)=>n.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,'')+'|'+(y||'');
+function genres(s){return String(s||'').split(/\s*[-–،,\/]\s*/).map(x=>x==='scifi'?'علمی‌تخیلی':normG(x)).filter((x,i,a)=>x&&x!=='-'&&a.indexOf(x)===i)}
+function mediaTitles(){
+  const T=new Map();
+  filmList().forEach(f=>{const k='f:'+filmKey(f.n,f.y);let t=T.get(k);
+    if(!t){t={k,type:'film',n:f.n,y:f.y,gs:[],days:[],eps:0};T.set(k,t)}
+    f.gs.forEach(g=>{if(!t.gs.includes(g))t.gs.push(g)});if(!t.days.some(x=>x.j===f.jdn))t.days.push({j:f.jdn,ep:0})});
+  D.rows.forEach(r=>{if(!r.series)return;const m=r.series.match(/^(.*?)[\s_.-]*S(\d+)\s*$/i),base=(m?m[1]:r.series).trim(),sn=m?+m[2]:null,k='s:'+serKey(base);
+    let t=T.get(k);if(!t){t={k,type:'ser',n:base,y:'',gs:[],days:[],eps:0,seasons:{},cur:null,key:serKey(base)};T.set(k,t)}
+    if(base.length>t.n.length&&!/^\d/.test(base))t.n=base;
+    genres(r.seriesGenre).forEach(g=>{if(!t.gs.includes(g))t.gs.push(g)});
+    const e=r.ep||1;t.eps+=e;t.days.push({j:r.jdn,ep:e,sn});if(sn!=null)t.seasons[sn]=(t.seasons[sn]||0)+e});
+  const out=[...T.values()];
+  out.forEach(t=>{t.days.sort((a,b)=>a.j-b.j);t.first=t.days[0].j;t.last=t.days[t.days.length-1].j;if(!t.gs.length)t.gs=['نامشخص'];t.g=t.gs[0];
+    if(t.type==='ser'){const ld=t.days[t.days.length-1];t.cur=ld.sn;const SL=SEASON_LEN[t.key.replace(/^the /,'')]||SEASON_LEN[t.key]||{};t.SL=SL;
+      t.live=D.T-t.last<=21;const L=t.cur!=null?SL[t.cur]:null,w=t.cur!=null?t.seasons[t.cur]:null;t.curW=w;t.curL=L;t.pct=L?Math.min(100,w/L*100):null}});
+  return out.sort((a,b)=>b.last-a.last||a.n.localeCompare(b.n))}
+const sHash=s=>[...String(s)].reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381);
+function posterStyle(t){const h=(ghue(t.g)+sHash(t.n)%36-18+360)%360,h2=t.gs[1]?ghue(t.gs[1]):(h+38)%360;return `--h:${h};--h2:${h2};--rot:${sHash(t.n)%360}deg`}
+function poster(t,i,tag){const v=sHash(t.n)%4,ser=t.type==='ser';
+  const pr=ser&&t.pct!=null?`<span class="pst-pr"><i style="width:${t.pct.toFixed(0)}%"></i></span>`:'';
+  return `<${tag||'button'} class="pst tap" data-k="${i}" style="${posterStyle(t)}" aria-label="${esc(t.n)}"><span class="pst-art v${v}"></span><span class="pst-sh"></span>
+    <span class="pst-ty">${ser?'سریال':'فیلم'}</span>${t.y?`<span class="pst-y">${fa(t.y)}</span>`:ser?`<span class="pst-y">${fa(t.eps)} قسمت</span>`:''}
+    <span class="pst-b"><b dir="auto"><bdi>${esc(t.n)}</bdi></b><small>${esc(t.g)}${t.days.length>1&&!ser?` • ${fa(t.days.length)} بار`:''}</small></span>${pr}</${tag||'button'}>`}
+function mdFiltered(){return MDT.map((t,i)=>[t,i]).filter(([t])=>(mdType==='all'||t.type===mdType)&&(wallG==='همه'||t.gs.includes(wallG)))}
+function renderMedia(){
+  const {rows,E,T}=D;MDT=mediaTitles();
+  const films=MDT.filter(t=>t.type==='film'),sers=MDT.filter(t=>t.type==='ser');
+  const x=d2j(T),m1=j2d(x.jy,x.jm,1),py=x.jm===1?x.jy-1:x.jy,pm=x.jm===1?12:x.jm-1,p1=j2d(py,pm,1);
+  const fIn=(a,b)=>rows.reduce((s,r)=>s+(r.jdn>=a&&r.jdn<=b&&r.film?splitFilms(r.film).length:0),0);
+  const eIn=(a,b)=>rows.reduce((s,r)=>s+(r.jdn>=a&&r.jdn<=b&&r.series?(r.ep||1):0),0);
+  const ws=T-wcol(T),fm=fIn(m1,T),fpm=fIn(p1,m1-1),ew=eIn(ws,T),epw=eIn(ws-7,ws-1);
+  const nF=films.reduce((s,t)=>s+t.days.length,0),nE=sers.reduce((s,t)=>s+t.eps,0),hrs=nF*FILM_H+nE*EP_H;
+  $('kMd').innerHTML=[kpi(`فیلم در ${MN[x.jm-1]}`,cu(fm),`<span class="nt">${MN[pm-1]}: ${fa(fpm)}</span>`),
+    kpi('قسمت این هفته',cu(ew),`<span class="nt">هفته‌ی قبل: ${fa(epw)}</span>`),
+    kpi("ساعت تماشا",cu(hrs),`<span class="nt">تخمینی • فیلم ۲س، قسمت ۴۵د</span>`),
+    kpi('عنوان‌ها',cu(MDT.length),`<span class="nt">${fa(films.length)} فیلم • ${fa(sers.length)} سریال</span>`)].join('');
+  // currently watching
+  const live=sers.filter(t=>t.live),now=live.length?live:sers.slice(0,1);
+  $('mdNowSub').textContent=live.length?`${fa(live.length)} سریال در ۳ هفته‌ی اخیر`:sers.length?'سریالی در جریان نیست • آخرین سریال':'';
+  $('mdNow').innerHTML=!now.length?'<div class="card empty">سریالی ثبت نشده</div>':now.map(t=>{const i=MDT.indexOf(t);
+    const prog=t.curL?`فصل ${fa(t.cur)} • ${fa(Math.min(t.curW,t.curL))} از ${fa(t.curL)} قسمت`:t.cur!=null?`فصل ${fa(t.cur)} • ${fa(t.curW)} قسمت دیده‌شده`:`${fa(t.eps)} قسمت دیده‌شده`;
+    return `<button class="nw tap" data-k="${i}" style="${posterStyle(t)}"><span class="nw-p"><span class="pst-art v${sHash(t.n)%4}"></span><span class="pst-sh"></span></span><span class="nw-m"><b dir="auto"><bdi>${esc(t.n)}</bdi></b><small>${prog}</small>
+      <span class="nw-bar"><i style="width:${t.pct!=null?t.pct.toFixed(0):100}%;${t.pct==null?'opacity:.4':''}"></i></span><small>آخرین تماشا ${jshort(t.last)}${t.live?'':' '+fa(d2j(t.last).jy)} • کل ${fa(t.eps)} قسمت</small></span>${t.live?'<span class="nw-live">در حال تماشا</span>':''}</button>`}).join('');
+  // genre chips
+  const base=MDT.filter(t=>mdType==='all'||t.type===mdType),gc={};base.forEach(t=>t.gs.forEach(g=>gc[g]=(gc[g]||0)+1));
+  const gl=Object.entries(gc).sort((a,b)=>b[1]-a[1]);if(wallG!=='همه'&&!gc[wallG])wallG='همه';
+  $('gFil').innerHTML=['همه',...gl.map(g=>g[0])].map(g=>`<button class="gch tap ${g===wallG?'on':''}" data-g="${esc(g)}" style="--h:${g==='همه'?'220':ghue(g)}">${esc(g)}${g!=='همه'?` <small>${fa(gc[g])}</small>`:` <small>${fa(base.length)}</small>`}</button>`).join('');
+  // wall
+  const fl=mdFiltered(),LIM=18,shown=mdAll?fl:fl.slice(0,LIM);
+  $('filmSub').textContent=`${fa(fl.length)} عنوان${wallG!=='همه'?' • '+wallG:''}`;
+  $('wall').innerHTML=!fl.length?'<div class="empty">چیزی با این فیلتر نیست</div>':
+    `<div class="pwall">${shown.map(([t,i])=>poster(t,i)).join('')}</div>`+(fl.length>LIM?`<button class="mdmore tap" id="mdMore">${mdAll?'کمتر':`نمایش همه (${fa(fl.length)})`}</button>`:'')+
+    `<div class="muted" style="margin-top:8px;font-size:11.5px">تازه‌ترین تماشا اول • روی هر پوستر بزن</div>`;
+  // genre breakdown (primary genre)
+  const gb={};MDT.forEach(t=>{const o=gb[t.g]||(gb[t.g]={f:0,s:0});o[t.type==='film'?'f':'s']++});
+  const ge=Object.entries(gb).sort((a,b)=>(b[1].f+b[1].s)-(a[1].f+a[1].s)).slice(0,9),gm=ge.length?ge[0][1].f+ge[0][1].s:1;
+  $('mdGen').innerHTML=ge.map(([g,o])=>`<button class="gbr tap${g===wallG?' on':''}" data-g="${esc(g)}" style="--h:${ghue(g)}"><span class="n">${esc(g)}</span><span class="t"><i class="f" style="width:${o.f/gm*100}%"></i><i class="s" style="width:${o.s/gm*100}%"></i></span><span class="c">${fa(o.f+o.s)}</span></button>`).join('')+
+    `<div class="gblg"><span><i class="f"></i>فیلم</span><span><i class="s"></i>سریال</span><span class="muted">ژانر اول هر عنوان</span></div>`;
+  // mood on watch days
+  const A=rows.filter(r=>r.media>0&&r.mood!=null),B=rows.filter(r=>r.media===0&&r.mood!=null);
+  if(A.length>=FEEL_MIN&&B.length>=FEEL_MIN){const ma=avg(A.map(r=>r.mood)),mb=avg(B.map(r=>r.mood)),dd=ma-mb;
+    $('mdMood').innerHTML=`<div class="fb big"><div><span>روز تماشا</span><div class="t"><i style="width:${ma*10}%;background:var(--vio)"></i></div><em>${fmt(ma,1)}</em></div><div><span>بقیه</span><div class="t"><i style="width:${mb*10}%;background:var(--muted);opacity:.55"></i></div><em>${fmt(mb,1)}</em></div></div>
+      <p class="pm">در ${fa(A.length)} روزی که فیلم یا سریال دیدی، حالت میانگین ${fmt(ma,1)} از ۱۰ بود و در ${fa(B.length)} روز دیگر ${fmt(mb,1)}. ${Math.abs(dd)<.3?'تفاوت معناداری نیست.':dd>0?'روزهای تماشا کمی خوش‌حال‌تری.':'روزهای تماشا کمی پایین‌تری؛ شاید وقتی حال نداری بیشتر سراغ صفحه می‌روی.'}</p><div class="muted">همبستگی است، نه علت.</div>`}
+  else $('mdMood').innerHTML=insuf(A.length,B.length,'روز تماشا','بقیه');
+  const mo={};cal(D.F,D.T).forEach(r=>{const x=d2j(r.jdn),k=x.jy*100+x.jm;mo[k]=(mo[k]||0)+(r.film?splitFilms(r.film).length:0)});
+  const mk_=Object.keys(mo).map(Number).sort((a,b)=>a-b).slice(-12);
+  barChart('cFm',mk_.map(k=>MN[k%100-1]+' '+fa(String(Math.floor(k/100)).slice(2))),mk_.map(k=>mo[k]),cv('--vio'),{ticks:{precision:0,color:cv('--muted'),font:{size:10,family:'Vazir'},callback:v=>fmt(v)}});
+  const g=rows.filter(r=>r.ps||r.game||r.gameMin);
+  if(!g.length){$('ps').innerHTML=`<div class="soon"><div class="ic">🎮</div><div><h3>بازی و دقیقه‌ی پلی‌استیشن</h3><div class="muted">از اولین شبی که چک‌این‌ها رول‌آپ شوند، این بخش خودکار پر می‌شود.</div></div></div>`}
+  else{const gm2={};g.forEach(r=>{const k=r.game||'بدون نام';gm2[k]=(gm2[k]||0)+(r.gameMin||0)});
+    const tot=agg(cal(E-6,E),r=>r.gameMin).s,ge2=Object.entries(gm2).sort((a,b)=>b[1]-a[1]),mx=ge2[0][1]||1;
+    $('ps').innerHTML=`<h3>🎮 پلی‌استیشن</h3><div class="sub">${fmt(tot)} دقیقه در ۷ روز اخیر • ${fmt(g.length)} روز بازی در کل</div>`+ge2.slice(0,6).map(([n,m])=>`<div class="hb"><div class="n"><bdi>${esc(n)}</bdi></div><div class="t"><i style="width:${m/mx*100}%;background:var(--vio)"></i></div><div class="c">${fmt(m)} د</div></div>`).join('')}
+}
+function moodFace(m){return m==null?'·':m>=8?'😄':m>=6.5?'🙂':m>=5?'😐':m>=3.5?'😕':'😞'}
+function openTitle(i){
+  const t=MDT[i];if(!t)return;const ser=t.type==='ser';
+  const ds=t.days.map(x=>({...x,d:day(x.j)})),md=ds.filter(x=>x.d.mood!=null).map(x=>x.d.mood);
+  const allM=D.rows.filter(r=>r.mood!=null).map(r=>r.mood),ma=md.length?avg(md):null,mAll=allM.length?avg(allM):null;
+  const emo={};ds.forEach(x=>(x.d.emo||[]).forEach(ws=>ws.forEach(w=>emo[w]=(emo[w]||0)+1)));
+  const emoTop=Object.entries(emo).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>e[0]);
+  const yr=j=>fa(d2j(j).jy);
+  const stats=ser?[[fa(t.eps),'قسمت'],[fa(t.days.length),'روز تماشا'],[fa(Object.keys(t.seasons).length||1),'فصل'],[fmt(t.eps*EP_H,0),'ساعت تقریبی']]
+    :[[fa(t.days.length),t.days.length>1?'بار دیده‌شده':'بار دیده‌شده'],[t.y?fa(t.y):'—','سال ساخت'],[fmt(t.days.length*FILM_H,0),'ساعت تقریبی'],[ma!=null?fmt(ma,1):'—','حال آن روز']];
+  let seasons='';
+  if(ser){const ks=Object.keys(t.seasons).map(Number).sort((a,b)=>a-b);
+    seasons=`<h4 class="mdh">فصل‌ها و قسمت‌ها</h4><div class="seasons">`+(ks.length?ks.map(n=>{const w=t.seasons[n],L=t.SL[n],pct=L?Math.min(100,w/L*100):100,done=L&&w>=L;
+      return `<div class="ss ${done?'done':''} ${n===t.cur?'cur':''}"><div class="sl"><span>فصل ${fa(n)}</span><span>${L?`${fa(Math.min(w,L))}/${fa(L)}${done?' ✓':''}`:`${fa(w)} قسمت`}</span></div><div class="bar"><i style="width:${pct}%;${L?'':'opacity:.45'}"></i></div></div>`}).join('')
+      :`<div class="ss"><div class="sl"><span>بدون فصل‌بندی</span><span>${fa(t.eps)} قسمت</span></div><div class="bar"><i style="width:100%;opacity:.45"></i></div></div>`)+`</div>`}
+  const rowsH=[...ds].reverse().slice(0,40).map(x=>{const m=x.d.mood;
+    return `<button class="mdd tap" data-j="${x.j}"><span class="dt">${WD[wcol(x.j)]} ${jshort(x.j)} ${yr(x.j)}</span>${ser?`<span class="ep">${x.sn!=null?`ف${fa(x.sn)} • `:''}${fa(x.ep)} قسمت</span>`:''}<span class="mm"${m!=null?` style="--mc:${moodCol(m)}"`:''}>${m!=null?`${moodFace(m)} ${fmt(m,1)}`:'حال ثبت نشده'}</span></button>`}).join('')+(ds.length>40?`<div class="muted" style="font-size:11.5px;padding:4px 2px">و ${fa(ds.length-40)} روز قدیمی‌تر</div>`:'');
+  const feel=ma==null?`<div class="muted">در روزهای تماشای این عنوان حالی ثبت نشده.</div>`:
+    `<div class="mdfeel" style="--mc:${moodCol(ma)}"><span class="fc">${moodFace(ma)}</span><div><b>${fmt(ma,1)} از ۱۰</b> حال میانگین در ${fa(md.length)} روزِ تماشا<div class="muted" style="font-size:12px">${mAll!=null?`میانگین کل روزها ${fmt(mAll,1)} • ${Math.abs(ma-mAll)<.3?'هم‌اندازه‌ی همیشه':ma>mAll?'بالاتر از معمول':'پایین‌تر از معمول'}`:''}</div></div></div>`+
+    (emoTop.length?`<div class="ecs" style="margin-top:8px">${emoChips(emoTop)}</div>`:'');
+  openSheet(`<div class="mdsh" style="${posterStyle(t)}">
+    <div class="mdsh-top">${poster(t,i,'div')}<div class="mdsh-m"><span class="mdty">${ser?'📺 سریال':'🎬 فیلم'}${t.live?' • در حال تماشا':''}</span><h3 dir="auto"><bdi>${esc(t.n)}</bdi></h3>
+      <div class="muted" style="font-size:12px">${t.first===t.last?`${jshort(t.first)} ${yr(t.first)}`:`${jshort(t.first)} ${yr(t.first)} تا ${jshort(t.last)} ${yr(t.last)}`}</div>
+      <div class="mdgs">${t.gs.map(g=>`<span style="--h:${ghue(g)}">${esc(g)}</span>`).join('')}</div></div></div>
+    <div class="mdst">${stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    ${seasons}
+    <h4 class="mdh">حسِ این تماشا</h4>${feel}<div class="muted" style="font-size:11px;margin-top:6px">امتیاز جداگانه‌ای برای فیلم‌ها ثبت نمی‌شود؛ این حالِ ثبت‌شده‌ی همان روزهاست.</div>
+    <h4 class="mdh">روزهایی که در ردیاب آمده</h4><div class="mdds">${rowsH}</div>
+    <button class="btn tap" onclick="closeSheet()" style="margin-top:12px;width:100%">بستن</button></div>`)}
+(function v5init(){
+  try{skyPhoto()}catch(e){console.error('skyPhoto',e)}
+  setInterval(()=>{if(!document.hidden)try{skyPhoto()}catch(e){}},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{skyPhoto()}catch(e){}});
+  const pick=e=>{const b=e.target.closest('[data-k]');if(b)openTitle(+b.dataset.k)};
+  $('wall').addEventListener('click',e=>{if(e.target.closest('#mdMore')){mdAll=!mdAll;renderMedia();if(!mdAll)$('wall').scrollIntoView({block:'start'});return}pick(e)});
+  $('mdNow').addEventListener('click',pick);
+  $('mdGen').addEventListener('click',e=>{const b=e.target.closest('.gbr');if(!b)return;wallG=wallG===b.dataset.g?'همه':b.dataset.g;mdAll=false;renderMedia();$('gFil').scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'})});
+  $('sheet').addEventListener('click',e=>{const b=e.target.closest('.mdd[data-j]');if(b)openDay(+b.dataset.j)});
+  segInit($('mdSeg'),b=>{mdType=b.dataset.v;mdAll=false;renderMedia()});
 })();
 </script>
 </body>
