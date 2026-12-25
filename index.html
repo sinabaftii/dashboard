@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
@@ -1191,6 +1193,263 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
 .mdd .mm{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;color:var(--muted);background:var(--empty)}
 .mdd .mm[style]{color:#fff;background:var(--mc)}
 @media (prefers-reduced-motion:reduce){.pst,.nw{transition:none}}
+
+/* =================== v6: magical sky, gamification, work, ratings =================== */
+/* ---------- sky: crossfade, stars, sun/moon, parallax ---------- */
+.sky-g i{transition:opacity 3s ease}
+.sky-stars{transition:opacity 3s ease}
+.sky-stars i{animation:twk6 var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes twk6{from{opacity:.18;transform:scale(.7)}to{opacity:var(--o);transform:scale(1)}}
+.sky-stars i.spk::before,.sky-stars i.spk::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.2px;margin:-.6px 0 0 -6px;border-radius:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0;animation:spark var(--sd) ease-in-out infinite;animation-delay:var(--dl)}
+.sky-stars i.spk::after{animation-name:spark2}
+@keyframes spark{0%,84%,100%{opacity:0;transform:scale(.2)}91%{opacity:1;transform:scale(1.5)}}
+@keyframes spark2{0%,84%,100%{opacity:0;transform:rotate(90deg) scale(.2)}91%{opacity:1;transform:rotate(90deg) scale(1.5)}}
+.sky .shoot{animation:none!important}
+.sky[data-ph=night]:not([data-wx=rain]) .shoot.s1{top:14%;left:-12%;animation:shoot 13s 4s ease-in infinite!important}
+.sky[data-ph=night]:not([data-wx=rain]) .shoot.s2{top:30%;left:28%;width:64px;animation:shoot2 21s 12s ease-in infinite!important}
+@keyframes shoot2{0%,93%{opacity:0;transform:translate(0,0) rotate(24deg)}94.5%{opacity:.9}100%{opacity:0;transform:translate(190px,84px) rotate(24deg)}}
+.sky-orb .sglow,.sky-orb .mhalo{position:absolute;border-radius:50%;opacity:0;transition:opacity 2.5s;pointer-events:none}
+.sky-orb .sglow{left:-86px;top:-86px;width:172px;height:172px;background:radial-gradient(circle,rgba(255,236,160,.6) 0,rgba(255,214,120,.22) 38%,rgba(255,200,110,0) 70%);animation:sglow 6s ease-in-out infinite}
+@keyframes sglow{50%{transform:scale(1.16)}}
+.sky[data-ph=day] .sglow,.sky[data-ph=dawn] .sglow,.sky[data-ph=dusk] .sglow{opacity:1}
+.sky[data-ph=dusk] .sglow,.sky[data-ph=dawn] .sglow{background:radial-gradient(circle,rgba(255,170,110,.6) 0,rgba(255,130,90,.22) 40%,rgba(255,120,80,0) 70%)}
+.sky-orb .sun i{animation:spin 140s linear infinite;opacity:.6}
+.sky-orb .sun i.r2{inset:-36px;opacity:.28;animation-duration:200s;animation-direction:reverse;background:repeating-conic-gradient(from 8deg,rgba(255,240,190,.5) 0 3deg,transparent 3deg 17deg)}
+.sky-orb .mhalo{left:-62px;top:-62px;width:124px;height:124px;background:radial-gradient(circle,rgba(255,248,220,.32) 0,rgba(200,210,255,.12) 42%,rgba(200,210,255,0) 70%);animation:sglow 8s ease-in-out infinite}
+.sky[data-ph=night] .mhalo{opacity:1}
+.sky-orb .moon::after{display:none}
+.sky-orb .moon em{position:absolute;border-radius:50%;background:rgba(150,128,86,.26);box-shadow:inset 1px 1px 1.5px rgba(90,70,40,.35),inset -1px -1px 1px rgba(255,255,240,.4)}
+.moon .c1{left:8px;top:9px;width:8px;height:8px}.moon .c2{left:23px;top:6px;width:5px;height:5px}.moon .c3{left:19px;top:19px;width:9px;height:9px}.moon .c4{left:6px;top:25px;width:5px;height:5px}.moon .c5{left:29px;top:27px;width:4px;height:4px}
+.sky-clouds.back{z-index:-2}
+.cloud.bk svg{filter:none}
+.sky-mtns{position:absolute;left:0;right:0;bottom:-1px;height:96px;z-index:0;overflow:hidden;direction:ltr;pointer-events:none}
+.sky-mtns .ml{position:absolute;left:0;bottom:0;width:200%;animation:mtn var(--md) linear infinite;will-change:transform}
+.sky-mtns .ml svg,.sky-mtns .mbase{position:absolute;left:0;bottom:0;width:100%;height:100%;display:block}
+.ml1{--md:340s;height:100%}.ml2{--md:210s;height:78%}.ml3{--md:130s;height:58%}
+@keyframes mtn{to{transform:translateX(-50%)}}
+.sky-mtns path{transition:fill 3s}
+.sky-mtns .m1{fill:hsla(222,32%,60%,.62)}.sky-mtns .snow{fill:rgba(255,255,255,.92)}
+.sky-mtns .m2{fill:hsla(226,30%,40%,.66)}.sky-mtns .m25{fill:hsla(160,24%,32%,.72)}.sky-mtns .pines{fill:hsla(150,32%,22%,.9)}
+.sky-mtns .m3{fill:var(--bg)}
+.sky[data-ph=dawn] .sky-mtns .m1{fill:hsla(285,24%,56%,.6)}.sky[data-ph=dawn] .sky-mtns .m2{fill:hsla(270,24%,36%,.7)}.sky[data-ph=dawn] .snow{fill:#ffe1d2}
+.sky[data-ph=dusk] .sky-mtns .m1{fill:hsla(305,24%,48%,.62)}.sky[data-ph=dusk] .sky-mtns .m2{fill:hsla(275,28%,30%,.74)}.sky[data-ph=dusk] .snow{fill:#ffd2c4}.sky[data-ph=dusk] .m25{fill:hsla(260,24%,22%,.8)}
+.sky[data-ph=night] .sky-mtns .m1{fill:hsla(232,30%,30%,.8)}.sky[data-ph=night] .sky-mtns .m2{fill:hsla(232,32%,19%,.88)}.sky[data-ph=night] .snow{fill:rgba(215,225,255,.6)}.sky[data-ph=night] .m25{fill:hsla(215,30%,12%,.92)}.sky[data-ph=night] .pines{fill:#0c171d}
+.sky-dust,.sky-fly{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s}
+.sky[data-tp=morning]:not([data-wx=rain]) .sky-dust{opacity:1}
+.sky[data-tp=evening]:not([data-wx=rain]) .sky-fly{opacity:1}
+.sky-dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffbe8 0,rgba(255,236,180,.7) 45%,rgba(255,230,170,0) 70%);animation:dust var(--d) linear infinite;animation-delay:var(--dl);opacity:0}
+@keyframes dust{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}80%{opacity:.6}100%{opacity:0;transform:translate(var(--dx),-130px)}}
+.sky-fly i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fbffb0;box-shadow:0 0 6px 2px rgba(214,255,110,.65),0 0 14px 4px rgba(214,255,110,.25);animation:ffw var(--d) ease-in-out infinite alternate,ffb var(--b) ease-in-out infinite;animation-delay:var(--dl),var(--dl)}
+@keyframes ffw{to{transform:translate(var(--dx),var(--dy))}}
+@keyframes ffb{0%,100%{opacity:.08}45%,60%{opacity:1}}
+.ver{margin-top:14px;text-align:center;font-size:10.5px;color:var(--muted);opacity:.75;letter-spacing:.2px}
+@media (min-width:900px){.sky-mtns{height:116px}}
+
+/* ---------- coins / hero ---------- */
+.gm-hero{background:linear-gradient(135deg,hsla(42,95%,60%,.22),hsla(320,80%,65%,.14) 60%,hsla(260,80%,65%,.14));overflow:hidden;position:relative}
+.gm-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);transform:translateX(-100%);animation:shine 6s 1s ease-in-out infinite;pointer-events:none}
+.gh-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gh-coin{display:flex;align-items:center;gap:10px}
+.gh-coin .coin{filter:drop-shadow(0 3px 6px rgba(200,140,0,.35));animation:coinSpin 5s ease-in-out infinite}
+@keyframes coinSpin{0%,80%,100%{transform:rotateY(0)}90%{transform:rotateY(180deg)}}
+.gh-coin small{display:block;font-size:11.5px;color:var(--muted)}
+.gh-coin b{font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.gh-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;justify-content:flex-end}
+.ghc{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.gh-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.gh-btns{display:flex;gap:8px;margin-top:10px}.gh-btns .btn{flex:1}
+/* xp map */
+.xpscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;direction:ltr;margin:4px -6px 0}
+.xpscroll::-webkit-scrollbar{display:none}
+.xpscroll svg{display:block}
+.xroad{fill:none;stroke:var(--line);stroke-width:10;stroke-linecap:round}
+.xroad2{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;opacity:.7}
+.xn .xb{fill:var(--card2);stroke:var(--line);stroke-width:2}
+.xn.past .xb{fill:#ffd54a;stroke:#e0a10c}.xn.cur .xb{fill:var(--acc);stroke:#fff;stroke-width:3}
+.xn .xt{text-anchor:middle;font-size:11px;font-weight:800;fill:var(--muted)}
+.xn.past .xt{fill:#7a4d00}.xn.cur .xt{fill:#fff;font-size:13px}
+.xn .xl{text-anchor:middle;font-size:8.5px;fill:var(--muted);font-weight:600}.xn.cur .xl{fill:var(--ink);font-weight:800}
+.xpulse{fill:var(--acc);opacity:.25;transform-box:fill-box;transform-origin:center;animation:xp 2.2s ease-out infinite}
+@keyframes xp{from{transform:scale(.7);opacity:.45}to{transform:scale(1.4);opacity:0}}
+.xme{animation:bob 2.4s ease-in-out infinite}
+/* boss */
+.bo-in{display:flex;gap:12px;align-items:center;margin-top:6px}
+.bo-m svg{width:76px;height:64px;display:block}
+.bo-m .bob{animation:bossB 2.6s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}
+@keyframes bossB{50%{transform:translateY(-3px) scale(1.03,.97)}}
+.bo-in.dead .bo-m{filter:grayscale(.6);opacity:.7;transform:rotate(-8deg)}
+.bo-r{flex:1;min-width:0}.bo-r b{font-size:14px}
+.hp{position:relative;height:16px;border-radius:9px;background:var(--empty);overflow:hidden;margin:6px 0}
+.hp i{position:absolute;inset:0 0 0 auto;border-radius:9px;background:linear-gradient(90deg,#ff9f43,#ff4d6d);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hp span{position:relative;display:block;text-align:center;font-size:10.5px;font-weight:800;line-height:16px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.bo-in.dead .hp span{color:var(--good);text-shadow:none}
+.bo-d{display:flex;gap:4px;margin:4px 0}
+.bo-d i{flex:1;height:18px;border-radius:6px;background:var(--empty);font-style:normal;font-size:10px;display:grid;place-items:center}
+.bo-d i.hit{background:color-mix(in srgb,#ff9f43 30%,var(--card));animation:pop .5s}
+.bo-d i.f{opacity:.4}
+/* season */
+.se-w{display:flex;gap:5px;margin:8px 0}
+.se-w i{flex:1;height:7px;border-radius:4px;background:var(--empty)}.se-w i.y{background:var(--good)}.se-w i.c{background:var(--acc);animation:pulse 2s infinite}
+.se-g{display:flex;gap:10px;align-items:center}
+.se-r{width:64px;height:54px;flex-shrink:0;border-radius:14px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.se-r svg{width:56px;height:46px}
+.se-g>div:last-child{flex:1;min-width:0}.se-g .bar{margin-top:5px}
+/* badges */
+.bdg2{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media (min-width:720px){.bdg2{grid-template-columns:repeat(6,1fr)}}
+.bd2{perspective:700px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:center;cursor:pointer;min-width:0}
+.bd2 .fl{display:block;position:relative;height:100%;transform-style:preserve-3d}
+.bd2 .fr,.bd2 .bk{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px}
+.bd2 .fr{display:flex;flex-direction:column;align-items:center;height:100%;padding:10px 6px 9px;background:var(--card);border:1px solid var(--card-b,var(--line));box-shadow:var(--neu,var(--shadow))}
+.bd2 .bk{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff3b0,#ffd54a 45%,#f0a50c)}
+.bd2 .bk{opacity:0}
+.bd2.flip .fl{animation:bflip 1.15s cubic-bezier(.3,.7,.3,1)}
+.bd2.flip .bk{animation:bkf 1.15s linear}
+.bd2.flip .fr{animation:frf 1.15s linear}
+@keyframes bkf{0%,26%{opacity:1}30%,100%{opacity:0}}
+@keyframes frf{0%,26%{opacity:0}30%,100%{opacity:1}}
+@keyframes bflip{0%{transform:rotateY(180deg) scale(.85)}55%{transform:rotateY(-14deg) scale(1.08)}100%{transform:none}}
+.bd2 b{display:block;font-size:12px;margin-top:3px;line-height:1.4}
+.bd2 .st{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.45}
+.bd2 .bar{height:4px;width:100%;margin-top:5px}
+.bd2 .tp{display:flex;gap:3px;margin-top:5px}.bd2 .tp i{width:7px;height:7px;border-radius:50%;background:var(--empty)}
+.bd2 .tp i.b{background:#cd7f32}.bd2 .tp i.s{background:#aab4c3}.bd2 .tp i.g{background:#e9b21a}
+.bd2.t3 .fr{border-color:#e9b21a;box-shadow:0 0 0 1px rgba(233,178,26,.35),var(--neu,var(--shadow))}
+.bd2.lock .fr,.bd2.hid .fr{background:var(--card2)}
+.bd2.hid .fr{border-style:dashed}
+.md{position:relative;display:inline-block;width:46px;height:46px}
+.md svg{position:absolute;inset:0;width:100%;height:100%}
+.md>b{position:absolute;left:0;right:0;top:15px;font-size:17px;line-height:1;margin:0}
+.md .rb{fill:#c0392b}.md .ring{fill:#cd7f32}.md .face{fill:#f3c79b}.md .gl{fill:none;stroke:#fff;stroke-width:1.4;opacity:.55;stroke-linecap:round}
+.md.s .rb{fill:#3d7be0}.md.s .ring{fill:#9aa6b8}.md.s .face{fill:#eef2f7}
+.md.g .rb{fill:#8e44ad}.md.g .ring{fill:#e3a90f}.md.g .face{fill:#ffe48a}
+.md.n .rb{fill:var(--line)}.md.n .ring{fill:var(--line)}.md.n .face{fill:var(--card)}.md.n>b{filter:grayscale(1);opacity:.45}
+.md.q .ring{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}.md.q .face{fill:var(--card)}.md.q>b{color:var(--muted);font-weight:900}
+.bdt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.bdt>div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);opacity:.65}
+.bdt>div.on{opacity:1}.bdt b{display:block;font-size:12.5px}.bdt span,.bdt small{display:block;font-size:10.5px;color:var(--muted)}
+.cft{position:fixed;z-index:999;width:0;height:0;pointer-events:none}
+.cft i{position:absolute;left:-3px;top:-4px;width:7px;height:10px;border-radius:2px;background:var(--c);animation:cft var(--d) cubic-bezier(.15,.6,.35,1) forwards}
+@keyframes cft{0%{transform:translate(0,0) rotate(0);opacity:1}45%{transform:translate(calc(var(--dx) * .8),var(--dy)) rotate(calc(var(--r) * .5));opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 220px)) rotate(var(--r));opacity:0}}
+/* reading challenge */
+.chal-in{display:flex;align-items:center;gap:10px;margin:8px 0 4px;padding:8px 10px;border-radius:14px;background:linear-gradient(120deg,hsla(48,100%,70%,.22),hsla(320,90%,75%,.16));border:1px solid color-mix(in srgb,#ffd24a 40%,var(--line))}
+.chal-ic{width:38px;height:38px;flex-shrink:0}
+.spin6{animation:spin 18s linear infinite;transform-origin:center;transform-box:fill-box}
+.chal-m b{display:block;font-size:13.5px}.chal-m small{display:block;font-size:11px;color:var(--muted)}
+.dots30 i.ch{position:relative;background:#ffd24a!important}
+/* garden decorations */
+.garden .dc{transform-box:fill-box}
+.dc-new{animation:dcIn .9s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center bottom}
+@keyframes dcIn{from{transform:scale(0);opacity:0}}
+.dc-tree .sw{animation:swayG 6s ease-in-out infinite;transform-origin:0 -20px;transform-box:view-box}
+.dc-lantern .lglow{animation:lglow 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes lglow{50%{opacity:.55;transform:scale(1.18)}}
+.dc-pond .rip{animation:rip 3.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.dc-birds .brd{animation:brd 26s linear infinite;transform:translate(-20px,24px)}
+.dc-birds .brd.b2{animation-duration:31s;animation-delay:-9s}
+@keyframes brd{0%{transform:translate(360px,30px)}50%{transform:translate(170px,14px)}100%{transform:translate(-30px,26px)}}
+.dc-ffly .ff{fill:#f6ff9a;filter:drop-shadow(0 0 2px #d8ff6a);animation:ffb var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+.dc-swing .swg{animation:swg 3.4s ease-in-out infinite;transform-origin:0 -34px;transform-box:view-box}
+@keyframes swg{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.dc-kite .kt{animation:kite 4s ease-in-out infinite}
+@keyframes kite{50%{transform:translate(64px,20px) rotate(10deg)}}
+.dc-windmill .wm{animation:spin 9s linear infinite;transform-origin:0 0;transform-box:view-box}
+.pl.star .sf{animation:bloomIn .8s both,starG 3.2s 1s ease-in-out infinite}
+@keyframes starG{50%{transform:scale(1.08) rotate(8deg)}}
+.spk6{animation:spk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.spk6.b{animation-delay:-1.2s}
+.gshop-row{margin-top:10px}
+.gshop{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:14px;font:inherit;color:inherit;text-align:right;cursor:pointer;background:linear-gradient(120deg,hsla(45,100%,62%,.18),hsla(140,60%,55%,.14));border:1px solid color-mix(in srgb,#f5b81c 40%,var(--line))}
+.gshop b{display:block;font-size:13.5px}.gshop small{display:block;font-size:11px;color:var(--muted)}
+.gshop>span:nth-child(2){flex:1;min-width:0}.gs-go{font-size:12px;font-weight:800;color:var(--acc);white-space:nowrap}
+.shop .sh-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.shop .sh-h h3{margin:0}
+.sh-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sh-it{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line);text-align:center;min-width:0}
+.sh-it b{font-size:12px}.sh-it small{font-size:10px;line-height:1.4}
+.sh-pv{width:100%;height:56px;border-radius:10px;background:linear-gradient(180deg,#cfeaff 0,#e8f6ff 55%,#a9db7f 56%,#8cc965 100%);display:grid;place-items:center;overflow:hidden}
+.sh-pv svg{width:90%;height:52px}
+.sh-it.own{border-color:var(--good)}.sh-ok{font-size:11px;font-weight:800;color:var(--good)}
+.sh-it.rw:not(.own) .sh-pv{filter:grayscale(.8);opacity:.55}
+.sh-buy{padding:5px 10px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
+.sh-buy[disabled]{opacity:.5}
+/* work card */
+.work-c .wk-g{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
+@media (min-width:720px){.work-c .wk-g{grid-template-columns:1fr 1fr}}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:12.5px}
+.tk{display:grid;grid-template-columns:14px minmax(0,1fr) 34% 38px;align-items:center;gap:6px;padding:5px 0;font-size:12.5px}
+.tk-s{color:#f5a524;font-size:13px}
+.tk-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tk-n small{font-size:10px;color:var(--muted);margin-inline-start:5px}
+.tk-b{height:8px;border-radius:5px;background:var(--empty);overflow:hidden}
+.tk-b i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--teal,#0fa3a3));animation:barX .9s cubic-bezier(.2,.8,.2,1);transform-origin:right}
+.tk.done .tk-b i{background:var(--good)}.tk.done .tk-n{color:var(--muted)}
+.tk-p{font-size:11px;font-weight:800;text-align:left;font-variant-numeric:tabular-nums}.tk.done .tk-p{color:var(--good)}
+.wstrip{display:flex;gap:6px;margin:2px 0 6px}
+.wstrip .ws{flex:1;text-align:center}
+.wstrip .wb{display:flex;align-items:flex-end;height:34px;border-radius:8px;background:var(--empty);overflow:hidden}
+.wstrip .wb i{display:block;width:100%;background:linear-gradient(0deg,var(--acc),color-mix(in srgb,var(--acc) 50%,#fff));border-radius:6px;animation:barUp .9s cubic-bezier(.2,.8,.2,1);transform-origin:bottom}
+.wstrip small{display:block;font-size:10px;color:var(--muted);margin-top:2px}.wstrip b{display:block;font-size:9.5px;color:var(--good);min-height:12px}
+.wstrip .ws.t small{color:var(--acc);font-weight:800}.wstrip .ws.f{opacity:.4}
+.tkm{padding:2px 0 4px;border-bottom:1px dashed var(--line)}
+.tk-tr{display:flex;align-items:center;gap:3px;padding-inline-start:20px}
+.tk-tr i{width:16px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p),var(--empty) var(--p))}
+.tk-tr small{font-size:10px;color:var(--muted);margin-inline-start:4px}
+.tk-done{display:flex;flex-wrap:wrap;gap:6px}
+.tk-done span{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--good-soft,color-mix(in srgb,var(--good) 15%,var(--card)));color:var(--good);font-weight:700}
+.wk-empty{display:flex;gap:12px;align-items:center;margin-top:6px}
+.wk-empty svg{width:52px;height:44px;flex-shrink:0;animation:bob 3s ease-in-out infinite}
+.wk-empty b{font-size:13.5px}.wk-empty .muted{font-size:12px;line-height:1.7}
+/* game -> sleep */
+.gs-wait{display:flex;gap:12px;align-items:flex-start;margin-top:8px;padding:12px;border-radius:14px;background:var(--card2)}
+.gs-wait>span{font-size:26px;animation:bob 3s ease-in-out infinite}.gs-wait b{font-size:13.5px}.gs-wait .muted{font-size:12px;line-height:1.75}
+.gs-m{margin-top:10px}.gs-l{font-size:12.5px;font-weight:700}
+.gs-b>div{display:grid;grid-template-columns:86px 1fr 32px;align-items:center;gap:6px;margin-top:4px}
+.gs-b small{font-size:10.5px;color:var(--muted)}
+.gs-b .t{height:10px;border-radius:6px;background:var(--empty);overflow:hidden;display:block}
+.gs-b .t i{display:block;height:100%;border-radius:6px;animation:barX 1s cubic-bezier(.2,.8,.2,1);transform-origin:right}
+.gs-b em{font-style:normal;font-size:12px;font-weight:800;text-align:left}
+.gs-sc{width:100%;height:auto;margin-top:10px;direction:ltr}
+/* film: best + watchlist */
+.bestrow,.wishrow{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bestrow::-webkit-scrollbar,.wishrow::-webkit-scrollbar{display:none}
+.bst{flex:0 0 112px;scroll-snap-align:start;position:relative;text-align:center}
+.bst .pst{width:100%}
+.bst.gold .pst{box-shadow:0 0 0 3px #f1c232,0 0 0 5px #fff3c4,0 6px 22px rgba(233,178,26,.45)}
+.bst.gold::after{content:"";position:absolute;inset:0 0 22px 0;border-radius:12px;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,250,210,.55) 48%,transparent 60%);background-size:250% 100%;animation:goldS 3.6s ease-in-out infinite}
+@keyframes goldS{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.bst-r{display:block;margin-top:5px}
+.st5{display:inline-flex;gap:1px;font-size:13px;line-height:1;direction:ltr}
+.st5 i{font-style:normal;color:var(--empty)}.st5 i.on{color:#f5b81c;text-shadow:0 0 6px rgba(245,184,28,.45)}
+.mdrate{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.mdrate .st5{font-size:17px}.mdrate.gold .st5 i.on{animation:pop .6s both}
+.hint-c{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.hint-c>span{font-size:22px}.hint-c b{font-size:13px}.hint-c .muted{font-size:11.5px;line-height:1.7}
+.tkt{flex:0 0 auto;max-width:200px;position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 16px 10px 14px;border-radius:12px;scroll-snap-align:start;
+  background:linear-gradient(135deg,hsl(var(--h) 70% 92%),hsl(calc(var(--h) + 40) 70% 86%));color:#24262b;border:1px dashed hsla(var(--h),40%,40%,.4)}
+@media (prefers-color-scheme:dark){.tkt{background:linear-gradient(135deg,hsl(var(--h) 35% 26%),hsl(calc(var(--h) + 40) 35% 20%));color:#eef0f3}}
+.tkt::before,.tkt::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg)}
+.tkt::before{left:-6px}.tkt::after{right:-6px}
+.tkt b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tkt small{font-size:10px;opacity:.7}.tkt-i{font-size:14px}
+/* wrapped */
+.sp.wr .wr-c{display:flex;align-items:center;gap:6px;justify-content:center;margin:14px 0 6px;font-size:14px}
+.sp.wr .wr-c b{font-size:22px}
+.wr-wk{display:flex;gap:8px;justify-content:center;align-items:flex-end;height:110px;margin:12px 0}
+.wr-wk>div{display:flex;flex-direction:column;align-items:center;gap:4px;width:38px}
+.wr-wk span{display:flex;align-items:flex-end;width:26px;height:86px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.wr-wk i{display:block;width:100%;border-radius:9px;animation:barUp 1s cubic-bezier(.2,.8,.2,1);transform-origin:bottom}
+.wr-wk small{font-size:10px;opacity:.85}
+.wr-po{width:120px;margin:8px auto 10px}.wr-po .pst{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sgrid.two{grid-template-columns:1fr 1fr}
+.wr-bk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.wr-bk span{font-size:11.5px;padding:5px 10px;border-radius:8px;background:hsla(var(--hu),60%,55%,.35);border-inline-start:3px solid hsl(var(--hu) 60% 60%)}
+.wr-bd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.wr-bd>div{display:flex;flex-direction:column;align-items:center;gap:3px;animation:pop .6s both}
+.wr-bd span{font-size:28px;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,#ffd54a 50%,#f0a50c);box-shadow:0 4px 14px rgba(240,165,12,.4)}
+.wr-bd small{font-size:10.5px;text-align:center;line-height:1.4}
+.wrp-b .wkic{background:linear-gradient(135deg,#ff6fa8,#ffb347)}
+@media (prefers-reduced-motion:reduce){
+  .sky-dust,.cft{display:none!important}
+  .gm-hero::after,.gh-coin .coin,.xpulse,.xme,.bo-m .bob,.dc-new,.dc-tree .sw,.dc-lantern .lglow,.dc-pond .rip,.dc-birds .brd,.dc-ffly .ff,.dc-swing .swg,.dc-kite .kt,.dc-windmill .wm,.pl.star .sf,.spk6,.spin6,.bd2.flip .fl,.bd2.flip .bk,.bd2.flip .fr,.bst.gold::after,.wk-empty svg,.gs-wait>span,.tk-b i,.wstrip .wb i,.gs-b .t i,.wr-wk i,.wr-bd>div{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -1221,17 +1480,20 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
   
   <div class="sky-g" aria-hidden="true"><i class="g-night"></i><i class="g-dawn"></i><i class="g-day"></i><i class="g-dusk"></i><i class="g-over"></i></div>
   <div class="sky-stars" id="skyStars" aria-hidden="true"></div>
-  <i class="shoot" aria-hidden="true"></i>
-  <div class="sky-orb" id="skyOrb" aria-hidden="true"><div class="sun"><i></i></div><div class="moon" id="moon"><i></i></div></div>
+  <i class="shoot s1" aria-hidden="true"></i><i class="shoot s2" aria-hidden="true"></i>
+  <div class="sky-orb" id="skyOrb" aria-hidden="true"><div class="sglow"></div><div class="mhalo"></div><div class="sun"><i></i><i class="r2"></i></div><div class="moon" id="moon"><em class="c1"></em><em class="c2"></em><em class="c3"></em><em class="c4"></em><em class="c5"></em><i></i></div></div>
+  <div class="sky-clouds back" id="skyClouds2" aria-hidden="true"></div>
+  <div class="sky-dust" id="skyDust" aria-hidden="true"></div>
+  <div class="sky-mtns" aria-hidden="true">
+    <div class="ml ml1"><svg viewBox="0 0 800 100" preserveAspectRatio="none"><path class="m1" d="M0 64 L34 48 L58 54 L92 30 L112 40 L140 22 L166 36 L196 26 L226 44 L262 32 L296 50 L330 38 L362 52 L400 64 L434 48 L458 54 L492 30 L512 40 L540 22 L566 36 L596 26 L626 44 L662 32 L696 50 L730 38 L762 52 L800 64 L800 100 L0 100Z"/><path class="snow" d="M80 36 L92 30 L104 36 L98 38 L92 34 L86 39Z M130 28 L140 22 L152 30 L146 31 L140 27 L135 32Z M188 30 L196 26 L206 32 L200 33 L196 30 L192 34Z M254 36 L262 32 L272 38 L266 39 L262 36 L258 40Z M480 36 L492 30 L504 36 L498 38 L492 34 L486 39Z M530 28 L540 22 L552 30 L546 31 L540 27 L535 32Z M588 30 L596 26 L606 32 L600 33 L596 30 L592 34Z M654 36 L662 32 L672 38 L666 39 L662 36 L658 40Z"/></svg></div>
+    <div class="ml ml2"><svg viewBox="0 0 800 100" preserveAspectRatio="none"><path class="m2" d="M0 72 L44 58 L74 66 L108 50 L136 60 L170 44 L200 56 L240 46 L276 62 L312 54 L350 66 L400 72 L444 58 L474 66 L508 50 L536 60 L570 44 L600 56 L640 46 L676 62 L712 54 L750 66 L800 72 L800 100 L0 100Z"/></svg></div>
+    <div class="ml ml3"><svg viewBox="0 0 800 100" preserveAspectRatio="none"><path class="m25" d="M0 84 Q50 70 100 78 T200 76 T300 80 T400 84 Q450 70 500 78 T600 76 T700 80 T800 84 L800 100 L0 100Z"/><g class="pines"><path d="M60 80 l5 -14 l5 14z M70 81 l4 -11 l4 11z M260 79 l5 -15 l5 15z M330 82 l4 -10 l4 10z M460 80 l5 -14 l5 14z M470 81 l4 -11 l4 11z M660 79 l5 -15 l5 15z M730 82 l4 -10 l4 10z"/></g></svg></div>
+    <svg class="mbase" viewBox="0 0 400 100" preserveAspectRatio="none"><path class="m3" d="M0 90 Q60 80 120 86 T240 84 T400 88 L400 100 L0 100Z"/></svg>
+  </div>
   <div class="sky-clouds" id="skyClouds" aria-hidden="true"></div>
   <div class="sky-birds" aria-hidden="true"><svg viewBox="0 0 40 14"><path d="M2 8q5-6 9 0q4-6 9 0"/></svg><svg viewBox="0 0 40 14"><path d="M2 8q5-6 9 0q4-6 9 0"/></svg></div>
+  <div class="sky-fly" id="skyFly" aria-hidden="true"></div>
   <div class="sky-rain" id="skyRain" aria-hidden="true"></div>
-  <svg class="sky-mtn" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
-    <path class="m1" d="M0 70 L30 58 L62 64 L96 40 L118 52 L150 30 L170 42 L200 26 L232 46 L262 36 L300 54 L330 44 L362 58 L400 48 L400 100 L0 100Z"/>
-    <path class="m2" d="M0 78 L40 66 L70 72 L100 60 L128 70 L156 50 L176 38 L188 31 L200 38 L222 52 L250 62 L286 56 L320 68 L356 60 L400 70 L400 100 L0 100Z"/>
-    <path class="snow" d="M176 38 L188 31 L200 38 L194 40 L188 36 L182 41Z"/>
-    <path class="m3" d="M0 88 Q60 76 120 84 T240 82 T400 86 L400 100 L0 100Z"/>
-  </svg>
   <div class="wrap sky-in">
     <div class="who" onclick="openProfile()"><p class="greet" id="greet"></p><h1 id="pName">سینا بافتی</h1><p class="motto" id="pMotto"></p><p class="stl"><span class="dot" id="dot"></span><span id="st">در حال بارگذاری…</span></p></div>
     <div class="sky-side">
@@ -1289,6 +1551,7 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
         <div class="card tip" id="tdTip"></div>
       </div>
     </div>
+    <div class="card gap1 work-c" id="workCard"></div>
     <div class="grid g2 gap">
       <div class="card"><div class="hdrow"><h3>هدف‌های این هفته</h3><button class="lnk tap" onclick="openGoals()">ویرایش</button></div><div class="sub" id="goalSub">شنبه تا جمعه</div><div id="goals"></div></div>
       <div class="card"><h3>۱۴ روز اخیر</h3><div class="sub" id="s14">—</div><div class="ch sm"><canvas id="c14"></canvas></div></div>
@@ -1307,12 +1570,13 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
   <section class="tab" id="t-pt">
     <div class="segw"><div class="seg snap s3" id="ptSeg"><button class="on" data-v="feel">حال و احساس</button><button data-v="beh">رفتار</button><button data-v="cmp">مقایسه</button></div></div>
     <div class="sub-p on" id="p-feel">
-      <div class="card garden-c" id="gardenCard"><div class="hdrow"><h3>باغ ۳۰ روز</h3><span class="sub0" id="gdSub"></span></div><div class="sub" id="gdLine">هر روز یک گیاه</div><div class="garden" id="garden"></div><div class="gleg" id="gdLeg"></div></div>
+      <div class="card garden-c" id="gardenCard"><div class="hdrow"><h3>باغ ۳۰ روز</h3><span class="sub0" id="gdSub"></span></div><div class="sub" id="gdLine">هر روز یک گیاه</div><div class="garden" id="garden"></div><div class="gleg" id="gdLeg"></div><div class="gshop-row" id="gShopRow"></div></div>
       <button class="card tap wkbtn" onclick="openStory()"><span class="wkic">✦</span><span><b>روایت هفته</b><small id="wkSub">داستان این هفته در ۵ صفحه</small></span><span class="chev" dir="ltr">‹</span></button>
       <div class="card gap1"><div class="hdrow"><h3>نقشه‌ی احساس</h3><span class="seg snap s2 mini" id="emSeg"><button class="on" data-v="30">۳۰ روز</button><button data-v="90">۹۰ روز</button></span></div><div class="sub" id="emSub">هر نقطه یک نوبت چک‌این</div><div id="emMap"></div></div>
       <div class="sec-t">چی حالم رو خوب می‌کنه؟</div>
       <div class="grid g2" id="feel"></div>
       <div class="muted note" id="feelNote"></div>
+      <div class="card gap1 gs-c" id="gameSleep"></div>
       <div class="card gap1"><div class="hdrow"><h3>سال در پیکسل</h3><span class="seg snap s2 mini" id="pxSeg"></span></div><div class="sub" id="pxSub">هر خانه یک روز؛ رنگ = حال روز</div><div id="pixels"></div>
         <div class="leg" id="pxLeg"></div></div>
       <div class="grid g2 gap">
@@ -1392,14 +1656,18 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
 
   <!-- رشد -->
   <section class="tab" id="t-gr">
-    <div class="card" id="lvlCard"></div>
+    <div class="card gm-hero" id="gmHero"></div>
+    <div class="card gap1" id="lvlCard"></div>
     <div class="kpis" id="kGr"></div>
+    <div class="card gap1 xpmap-c" id="xpMap"></div>
+    <div class="grid g2 gap"><div class="card boss-c" id="boss"></div><div class="card season-c" id="season"></div></div>
+    <button class="card tap wkbtn wrp-b gap1" id="wrapBtn" onclick="openWrapped()"><span class="wkic">🎞</span><span><b id="wrapT">Wrapped ماه</b><small id="wrapSub">مرور ماه در چند اسلاید</small></span><span class="chev" dir="ltr">‹</span></button>
     <div class="card gap1"><h3>امتیاز تجربه (XP) در ۱۴ روز اخیر</h3><div class="sub" id="xpSub">—</div><div class="ch sm"><canvas id="cXp"></canvas></div></div>
     <div class="sec-t">مطالعه</div>
     <div class="card flip-c" id="flipCard"></div>
     <div class="card gap1" id="rdStreak"></div>
     <div class="kpis k4 gap1" id="kBk"></div>
-    <div class="card gap1 shelf-c"><div class="hdrow"><h3>قفسه‌ی کتاب‌ها</h3><span class="sub0" id="bkSub">—</span></div><div class="sub">ضخامت = صفحه‌ها • ارتفاع = زمان مطالعه • روی هر کتاب بزن</div>
+    <div class="card gap1 shelf-c"><div class="hdrow"><h3>قفسه‌ی کتاب‌ها</h3><span class="sub0" id="bkSub">—</span></div><div class="sub">ضخامت = صفحه‌ها • ارتفاع = زمان مطالعه • روی هر کتاب بزن</div><div class="chal" id="chalRow"></div>
       <div class="bshelf" id="bshelf"></div><div class="bkd" id="bkDetail"></div>
       <details class="bklist"><summary>فهرست کامل کتاب‌ها</summary><div class="scroll" id="books"></div></details></div>
     <div class="card gap"><h3>دقیقه مطالعه روزانه</h3><div class="sub">۶۰ روز اخیر</div><div class="ch"><canvas id="cRd"></canvas></div></div>
@@ -1407,13 +1675,14 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
       <div class="card"><h3>صفحات در هر ماه</h3><div class="sub">مقایسه‌ی ماه‌ها</div><div class="ch"><canvas id="cRm"></canvas></div></div>
       <div class="card"><h3>مطالعه بر اساس روز هفته</h3><div class="sub">درصد روزهای ثبت‌شده‌ای که مطالعه کردی</div><div class="ch"><canvas id="cRw"></canvas></div></div>
     </div>
-    <div class="sec-t">نشان‌ها</div>
-    <div class="bdg" id="badges"></div>
-    <details class="info"><summary>ⓘ XP و سطح چطور حساب می‌شوند؟</summary>
-      <p><b>هر روز ثبت‌شده:</b> +۵ ثبت • +۱۰ مطالعه • +۵ خواب ≥ ۳ • +۵ بدون قلیون • +۵ وقت تلف ≤ ۶۰ • +۵ کاری برای خودم • +۱۰ هر چهار چک‌این • +۱۰ دانشگاه • +۱۰ دیدار خانواده.<br>
-      <b>منفی:</b> −۱۵ قلیون • −۱۰ وقت تلف بیش از ۱۲۰ دقیقه • −۱۰ روز ثبت‌نشده.<br>
-      XP از اولین روز ثبت جمع می‌شود و هیچ‌وقت زیر صفر نمی‌رود. <b>سطح</b> از XP فعلی حساب می‌شود (سطح n از ۵۰×n×(n−۱) XP شروع می‌شود: سطح ۲ = ۱۰۰، سطح ۳ = ۳۰۰، سطح ۵ = ۱۰۰۰، سطح ۱۰ = ۴۵۰۰)، پس با روزهای بد یا ثبت‌نشده سطح پایین هم می‌آید.<br>
-      <b>نشان‌ها:</b> نشان‌های «پشت‌سرهم» با شکستن زنجیره «از دست رفت» می‌شوند تا دوباره به حدش برسی؛ نشان‌های جمعی (صفحات، روزهای مطالعه، کتاب‌ها) ماندگارند. امروز تا ثبت نشده زنجیره را نمی‌شکند.</p>
+    <div class="sec-t"><span>نشان‌ها</span><span class="muted" id="bdgSub"></span></div>
+    <div class="bdg2" id="badges"></div>
+    <details class="info"><summary>ⓘ XP، سکه و نشان‌ها چطور حساب می‌شوند؟</summary>
+      <p><b>فقط پاداش، بدون جریمه:</b> هیچ روزی XP یا سکه کم نمی‌کند و هیچ نشانی از دست نمی‌رود. روز ثبت‌نشده فقط صفر است.<br>
+      <b>XP هر روز:</b> +۵ ثبت • +۳ هر نوبت چک‌این • +۱۰ هر چهار نوبت • +۱۰ مطالعه • +۱۵ چالش مطالعه • +۵ خواب ≥ ۳ • +۵ بدون قلیون • +۵ وقت تلف ≤ ۶۰ (روز کاری) • +۵ کاری برای خودم • +۱۰ دانشگاه • +۱۰ خانواده • +۵ هر کار تمام‌شده • +۲ امتیاز به فیلم.<br>
+      <b>سطح:</b> سطح n از ۵۰×n×(n−۱) XP شروع می‌شود و چون XP فقط بالا می‌رود، سطح هیچ‌وقت پایین نمی‌آید.<br>
+      <b>سکه:</b> از ستون «سکه»ی شیت؛ اگر برای روزی خالی بود: ۱۰ سکه برای هر نوبت چک‌این و ۳۰ سکه‌ی جایزه برای روز کامل (۴ نوبت). +۵۰ برای شکست غول هفته و +۲۵ برای هر پله‌ی نشان. با سکه‌ها در «فروشگاه باغ» تزئین می‌خری.<br>
+      <b>نشان‌ها:</b> برنزی، نقره‌ای، طلایی. نشان‌های «؟» مخفی‌اند تا پیدایشان کنی.</p>
     </details>
   </section>
 
@@ -1422,6 +1691,8 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
     <div class="kpis k4" id="kMd"></div>
     <div class="sec-t"><span>در حال تماشا</span><span class="muted" id="mdNowSub"></span></div>
     <div class="mdnow" id="mdNow"></div>
+    <div id="mdBestW"><div class="sec-t"><span>بهترین‌ها</span><span class="muted" id="bestSub"></span></div><div class="best" id="mdBest"></div></div>
+    <div id="mdWishW"><div class="sec-t"><span>می‌خوام ببینم</span><span class="muted" id="wishSub"></span></div><div class="wish" id="mdWish"></div></div>
     <div class="sec-t"><span>دیوار پوسترها</span><span class="muted" id="filmSub"></span></div>
     <div class="card mdwall-c">
       <div class="segw" style="margin:0 0 10px"><div class="seg snap s3" id="mdSeg"><button class="on" data-v="all">همه</button><button data-v="film">فیلم</button><button data-v="ser">سریال</button></div></div>
@@ -1461,7 +1732,7 @@ body{background:radial-gradient(55% 380px at 100% 300px,hsla(var(--tint-h,260),8
 if(!window.Chart)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"><\/script>');
 </script>
 <script>
-const BANK_ENC={"iv": "HS97lc1zTOzdxMja", "ct": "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"};let BANK=[],bankState=BANK_ENC?'locked':'none';const BK_LS='bank_key_v1';
+const BUILD="20261226.0003";const BANK_ENC={"iv": "aPC10rWwTXYN0Pm1", "ct": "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"};let BANK=[],bankState=BANK_ENC?'locked':'none';const BK_LS='bank_key_v1';
 (function(){try{const h=location.hash.replace(/^#/,''),m=h.match(/(?:^|&)k=([A-Za-z0-9_-]{40,})/);if(!m)return;
   try{localStorage.setItem(BK_LS,m[1])}catch(e){}
   const rest=h.split('&').filter(p=>!/^k=/.test(p)).join('&');history.replaceState(null,'',location.pathname+location.search+(rest?'#'+rest:''))}catch(e){}})();
@@ -1515,7 +1786,7 @@ const num=v=>{const s=cl(v).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace('٫','.
 const yn=v=>{const s=cl(v);return s==='بله'?true:(s==='خیر'||s==='نه')?false:null};
 const NO_TRIG=/^(نداشتم|ندارم|نداشت|خیر|نه|هیچ|هیچی|ندارم\.?)$/;
 const NO_SELF=/نکردم|^خیر$|^نه$|^هیچ/;
-const COLN={uni:'دانشگاه',mafia:'مافیا',fam:'خانواده',moodDay:'حال روز (۱-۵)',s0:'حال صبح',s1:'حال ظهر',s2:'حال عصر',s3:'حال شب',energy:'انرژی (۱-۵)',company:'وقت باکیفیت با',tension:'تنش (تعداد نوبت)',ps:'پلی‌استیشن؟',game:'بازی',gameMin:'دقیقه بازی',ci:'تعداد چک‌این',e0:'احساس صبح',e1:'احساس ظهر',e2:'احساس عصر',e3:'احساس شب',place:'کجا بودم',dtype:'نوع روز',why:'چرای حال',care:'مراقبت: چه کاری',spend:'خرج روز (تومان)',income:'درآمد روز (تومان)',save:'پس‌انداز روز (تومان)',spendCat:'خرج به دسته'};
+const COLN={uni:'دانشگاه',mafia:'مافیا',fam:'خانواده',moodDay:'حال روز (۱-۵)',s0:'حال صبح',s1:'حال ظهر',s2:'حال عصر',s3:'حال شب',energy:'انرژی (۱-۵)',company:'وقت باکیفیت با',tension:'تنش (تعداد نوبت)',ps:'پلی‌استیشن؟',game:'بازی',gameMin:'دقیقه بازی',ci:'تعداد چک‌این',e0:'احساس صبح',e1:'احساس ظهر',e2:'احساس عصر',e3:'احساس شب',place:'کجا بودم',dtype:'نوع روز',why:'چرای حال',care:'مراقبت: چه کاری',spend:'خرج روز (تومان)',income:'درآمد روز (تومان)',save:'پس‌انداز روز (تومان)',spendCat:'خرج به دسته',tasks:'کارها',tdone:'کارهای تمام‌شده',tprog:'میانگین پیشرفت',rate:'امتیاز تماشا',chal:'چالش مطالعه',coins:'سکه',wish:'می‌خوام ببینم'};
 const SLOTS=['صبح','ظهر','عصر','شب'];
 const FAMP=['پدر و مادرم','پدر و مادر سارا','مادربزرگم','مادربزرگ سارا'];
 const splitList=s=>cl(s).split(/\s*[،,]\s*/).map(x=>x.trim()).filter(Boolean);
@@ -1523,6 +1794,9 @@ const amt=v=>{let s=cl(v).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/
   const neg=/^[\s\u200e]*[-−]/.test(s);s=s.replace(/تومان|تومن|ت$/g,'').replace(/[,٬،\s\u200e\u200f]/g,'').replace('٫','.');const mul=/میلیون/.test(s)?1e6:/هزار/.test(s)?1e3:1;const n=parseFloat(s.replace(/[^\d.]/g,''))*mul;return isNaN(n)?null:(neg?-n:n)};
 function catSplit(v){const s=cl(v);if(!s)return[];const o=[];
   for(const p of s.split(/\s*[،؛;|\n]\s*|,\s*(?=[^\d۰-۹\s])/)){const m=p.match(/^\s*(.+?)\s*[:：]\s*(.+)$/);if(!m)continue;const a=amt(m[2]);if(a!=null&&a>0)o.push([m[1].trim(),a])}return o}
+function taskSplit(v){const s=cl(v);if(!s)return[];const o=[];
+  for(const p of s.split(/\s*\|\s*/)){const m=p.match(/^\s*(★)?\s*(.+?)\s*[:：]\s*([\d۰-۹]+)\s*[%٪]?\s*$/);if(!m)continue;
+    const t=m[2].trim(),pr=Math.max(0,Math.min(100,num(m[3])||0));if(t)o.push({t,p:pr,pr:!!m[1]})}return o}
 function parse(rows){
   const H=(rows.find(r=>Array.isArray(r)&&cl(r[0])==='تاریخ')||[]).map(h=>String(h||''));
   const ix={};for(const k in COLN){ix[k]=H.findIndex(h=>nh(h)===nh(COLN[k]))}
@@ -1550,7 +1824,7 @@ function parse(rows){
       uni:yn(g(r,'uni')),mafia:yn(g(r,'mafia')),fam:splitList(g(r,'fam')).filter(x=>FAMP.includes(x)),
       slots:[num(g(r,'s0')),num(g(r,'s1')),num(g(r,'s2')),num(g(r,'s3'))],energy:num(g(r,'energy')),company:comp,
       tension:num(g(r,'tension')),ps:yn(g(r,'ps')),game:cl(g(r,'game')),gameMin:num(g(r,'gameMin')),ci:num(g(r,'ci')),
-      emo:[0,1,2,3].map(k=>splitList(g(r,'e'+k))),places:splitList(g(r,'place')),dtype:cl(g(r,'dtype')),why:slotMap(cl(g(r,'why'))),care:cl(g(r,'care')),trigS:slotMap(trigT),spend:amt(g(r,'spend')),income:amt(g(r,'income')),save:amt(g(r,'save')),cats:catSplit(g(r,'spendCat'))};
+      emo:[0,1,2,3].map(k=>splitList(g(r,'e'+k))),places:splitList(g(r,'place')),dtype:cl(g(r,'dtype')),why:slotMap(cl(g(r,'why'))),care:cl(g(r,'care')),trigS:slotMap(trigT),spend:amt(g(r,'spend')),income:amt(g(r,'income')),save:amt(g(r,'save')),cats:catSplit(g(r,'spendCat')),tasks:taskSplit(g(r,'tasks')),rate:num(g(r,'rate')),chal:yn(g(r,'chal')),coins:num(g(r,'coins')),wish:cl(g(r,'wish')).split(/\s*\|\s*/).map(x=>x.trim()).filter(Boolean)};
     o.money=o.spend!=null||o.income!=null||o.save!=null||o.cats.length>0;
     o.fam=[...new Set([...o.fam,...o.places.filter(x=>FAMP.includes(x))])];
     const items=[['مطالعه',o.read],['خواب ≥ ۳',o.sleep==null?null:o.sleep>=3],['کار برای خودم',o.selfCare],['بدون قلیون',o.hookah==null?null:!o.hookah],['تلف ≤ ۶۰ دقیقه',o.waste==null?null:o.waste<=60]];
@@ -3020,6 +3294,448 @@ function openTitle(i){
   $('mdGen').addEventListener('click',e=>{const b=e.target.closest('.gbr');if(!b)return;wallG=wallG===b.dataset.g?'همه':b.dataset.g;mdAll=false;renderMedia();$('gFil').scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'})});
   $('sheet').addEventListener('click',e=>{const b=e.target.closest('.mdd[data-j]');if(b)openDay(+b.dataset.j)});
   segInit($('mdSeg'),b=>{mdType=b.dataset.v;mdAll=false;renderMedia()});
+})();
+
+/* =================== v6: work, game→sleep, ratings, reading challenge, gamification, magical sky =================== */
+const isWork=j=>wcol(j)<=4;
+const tkey=s=>String(s||'').toLowerCase().replace(/[\s\u200c]+/g,' ').trim();
+const stars5=n=>`<span class="st5" aria-label="${fa(n)} ستاره">${[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}">★</i>`).join('')}</span>`;
+function ciN(d){if(!d||!d.logged)return 0;if(d.ci!=null)return d.ci;return (d.slots||[]).filter(x=>x!=null).length}
+function dayCoins(d){if(!d||!d.logged)return 0;if(d.coins!=null)return d.coins;const n=ciN(d);return n?10*n+(n>=4?30:0):10}
+
+/* ---------- XP: rewards only (overrides app.js) ---------- */
+function xpOf(d){
+  if(!d.logged)return{xp:0,p:[]};
+  const n=ciN(d),p=[['ثبت روز',5]];
+  if(n)p.push([`${fa(n)} نوبت چک‌این`,3*n]);
+  if(n>=4)p.push(['هر چهار نوبت',10]);
+  if(d.read)p.push(['مطالعه',10]);
+  if(d.chal)p.push(['چالش مطالعه',15]);
+  if(d.sleep!=null&&d.sleep>=3)p.push(['خواب خوب',5]);
+  if(d.hookah===false)p.push(['بدون قلیون',5]);
+  if(isWork(d.jdn)&&d.waste!=null&&d.waste<=60)p.push(['تلف ≤ ۶۰',5]);
+  if(d.selfCare)p.push(['کاری برای خودم',5]);
+  if(d.uni)p.push(['دانشگاه',10]);
+  if(d.fam&&d.fam.length)p.push(['خانواده',10]);
+  const td=(d.tasks||[]).filter(t=>t.p>=100).length;if(td)p.push(['کار تمام‌شده',5*td]);
+  if(d.rate!=null)p.push(['امتیاز به فیلم',2]);
+  return{xp:p.reduce((s,x)=>s+x[1],0),p}}
+
+/* ---------- game engine: coins, badges, boss, chapters ---------- */
+const BT=[
+  {id:'ci',ic:'📝',n:'چک‌این‌کار',u:'نوبت چک‌این',t:[10,50,150]},
+  {id:'chal',ic:'📚',n:'کتاب‌خون',u:'چالش مطالعه',t:[3,10,30]},
+  {id:'task',ic:'✅',n:'کارتمام‌کن',u:'کار رسیده به ۱۰۰٪',t:[3,15,50]},
+  {id:'rate',ic:'🎬',n:'منتقد',u:'امتیاز به فیلم و سریال',t:[5,20,50]},
+  {id:'combo',ic:'⚡',n:'کومبو',u:'روز با ۳ عادت خوب با هم',t:[1,7,30]},
+  {id:'harm',ic:'☯️',n:'هماهنگی',u:'هفته‌ی متعادل (مطالعه، بازی، خواب)',t:[1,4,12]}];
+const TIER=[{n:'برنزی',c:'b'},{n:'نقره‌ای',c:'s'},{n:'طلایی',c:'g'}];
+const BH=[
+  {id:'owl',ic:'🦉',n:'جغد کتاب‌خون',d:'روزی که دست‌کم یک ساعت کتاب خواندی'},
+  {id:'gold',ic:'🌟',n:'روز طلایی',d:'هر چهار نوبت چک‌این + مطالعه + بدون قلیون + حال ≥ ۴ از ۵'},
+  {id:'mafia',ic:'🎭',n:'مافیای خوش‌حال',d:'شب مافیا با حال ≥ ۴ از ۵'},
+  {id:'nh7',ic:'🌬️',n:'بی‌قلیون ۷',d:'۷ روز ثبت‌شده‌ی بدون قلیون پشت هم (روز ثبت‌نشده زنجیره را نمی‌شکند)'},
+  {id:'back',ic:'🕊️',n:'برگشت',d:'بعد از چند روز فاصله دوباره ثبت کردی. خوش برگشتی!'}];
+const BS=[{id:'yalda',ic:'🍉',n:'شب یلدا',m:9,dd:[30],w:'۳۰ آذر'},{id:'nowruz',ic:'🌷',n:'نوروز',m:1,dd:[1,2,3,4],w:'۱ تا ۴ فروردین'},{id:'bday',ic:'🎂',n:'تولد',m:3,dd:[29],w:'۲۹ خرداد'}];
+const BOSS=[
+  {id:'waste',n:'غول وقت تلف‌شده',ic:'🕰️',hint:'هر روز کاری با وقت تلف ≤ ۶۰ دقیقه یک ضربه',good:d=>d.logged&&isWork(d.jdn)&&d.waste!=null&&d.waste<=60},
+  {id:'night',n:'غول شب‌بیداری',ic:'🦇',hint:'هر روز با خواب خوب (≥ ۳ از ۵) و بازی ≤ ۲ ساعت یک ضربه',good:d=>d.logged&&d.sleep!=null&&d.sleep>=3&&(d.gameMin==null||d.gameMin<=120)}];
+const HITS=4;
+const CHP=[{n:'فصل جوانه‌ها',ic:'🌱',r:'swing',rn:'تاب باغ'},{n:'فصل باران‌های نرم',ic:'🌧️',r:'rainbow',rn:'رنگین‌کمان'},{n:'فصل فانوس‌ها',ic:'🏮',r:'kite',rn:'بادبادک'},{n:'فصل ستاره‌ها',ic:'✨',r:'windmill',rn:'آسیاب بادی'}];
+const CH_GOAL=25;
+const SHOP=[{id:'lantern',n:'فانوس',p:500},{id:'bench',n:'نیمکت',p:800},{id:'birds',n:'پرنده‌ها',p:1200},{id:'ffly',n:'کرم‌های شب‌تاب',p:1600},{id:'tree',n:'درخت',p:2200},{id:'pond',n:'برکه',p:3000}];
+const SHOP_K='garden_shop_v1',SEEN_K='bdg_seen_v1';
+function shopState(){const s=lsGet(SHOP_K,{});s.own=s.own||{};return s}
+function bossOf(ws){
+  const prev=cal(ws-7,ws-1),bw=prev.filter(d=>d.logged&&isWork(d.jdn)&&d.waste!=null&&d.waste>60).length,bn=prev.filter(d=>d.logged&&((d.sleep!=null&&d.sleep<3)||(d.gameMin||0)>120)).length;
+  return bn>bw?BOSS[1]:bw>bn?BOSS[0]:BOSS[Math.floor(ws/7)%2]}
+let GMc=null,GMd=null;
+function gm(){
+  if(GMd===D&&GMc)return GMc;
+  const {F,E,T}=D,C={ci:0,chal:0,task:0,rate:0,combo:0,harm:0},earn={},hit=(k,j)=>{if(earn[k]==null)earn[k]=j};
+  const doneT=new Set();let nh=0,last=null,coinsDay=0;const daily=[];
+  for(let j=F;j<=E;j++){const d=day(j);
+    if(d.logged){
+      C.ci+=ciN(d);if(d.chal)C.chal++;
+      (d.tasks||[]).forEach(t=>{const k=tkey(t.t);if(t.p>=100&&!doneT.has(k)){doneT.add(k);C.task++}});
+      if(d.rate!=null)C.rate++;
+      const goods=[d.read,d.selfCare,d.hookah===false,d.sleep!=null&&d.sleep>=3,isWork(j)&&d.waste!=null&&d.waste<=60].filter(Boolean).length;if(goods>=3)C.combo++;
+      if((d.mins||0)>=60)hit('owl',j);
+      if(ciN(d)>=4&&d.read&&d.hookah===false&&d.mood!=null&&d.mood>=8)hit('gold',j);
+      if(d.mafia&&d.mood!=null&&d.mood>=8)hit('mafia',j);
+      if(d.hookah===false){nh++;if(nh>=7)hit('nh7',j)}else if(d.hookah===true)nh=0;
+      if(last!=null&&j-last>=4)hit('back',j);
+      last=j;const x=d2j(j);BS.forEach(b=>{if(x.jm===b.m&&b.dd.includes(x.jd))hit(b.id,j)})}
+    if(wcol(j)===6&&j-6>=F){const w=cal(j-6,j),L=w.filter(x=>x.logged),g=w.filter(x=>(x.gameMin||0)>0),sl=w.filter(x=>x.sleep!=null);
+      if(L.length>=5&&w.filter(x=>x.read).length>=3&&(!g.length||avg(g.map(x=>x.gameMin))<=120)&&sl.length>=3&&avg(sl.map(x=>x.sleep))>=3)C.harm++}
+    BT.forEach(b=>b.t.forEach((t,k)=>{if(C[b.id]>=t)hit(b.id+k,j)}));
+    const c=dayCoins(d);coinsDay+=c;daily.push({j,c})}
+  // weekly boss
+  const weeks=[];for(let ws=F-wcol(F);ws<=T;ws+=7){const b=bossOf(ws),dd=cal(ws,Math.min(ws+6,T)),hits=dd.filter(b.good);
+    const kill=hits.length>=HITS?hits[HITS-1].jdn:null;weeks.push({ws,b,hits:hits.map(x=>x.jdn),hp:Math.max(0,100-hits.length*100/HITS),kill})}
+  const wins=weeks.filter(w=>w.kill!=null);
+  // chapters (6 weeks each, from the Saturday of the first logged week)
+  const c0=F-wcol(F),chI=Math.floor((T-c0)/42),chs=[];
+  for(let i=0;i<=chI;i++){const a=c0+i*42,b=a+41,L=cal(a,Math.min(b,T)).filter(x=>x.logged).length,th=CHP[i%CHP.length];chs.push({i,a,b,L,th,done:L>=CH_GOAL})}
+  const rewards=new Set(chs.filter(c=>c.done).map(c=>c.th.r));
+  const tiers=Object.keys(earn).length,bonus=wins.length*50+tiers*25;
+  const total=coinsDay+bonus,spent=Object.keys(shopState().own).reduce((s,k)=>{const it=SHOP.find(x=>x.id===k);return s+(it?it.p:0)},0);
+  GMc={C,earn,daily,coinsDay,weeks,wins,chs,ch:chs[chs.length-1],rewards,bonus,total,spent,bal:Math.max(0,total-spent),doneT};GMd=D;return GMc}
+function gmReset(){GMc=null}
+
+/* ---------- confetti + flip ---------- */
+function confetti(x,y,n=34){
+  if(reduced())return;const w=document.createElement('div');w.className='cft';w.style.left=x+'px';w.style.top=y+'px';
+  const cs=['#ffd24a','#ff6fa8','#6dd3ff','#7ee08a','#b49cff','#ff9f43'];let h='';
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*120;h+=`<i style="--dx:${(Math.cos(a)*v).toFixed(0)}px;--dy:${(Math.sin(a)*v-80).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;--c:${cs[i%cs.length]};--d:${(.9+Math.random()*.7).toFixed(2)}s"></i>`}
+  w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),1900)}
+
+/* ---------- growth tab (overrides app.js) ---------- */
+const LVN=['جوانه','نهال','باغبانِ تازه‌کار','کاشف','نگهبان باغ','قصه‌گوی شب','جادوگر باغ','استاد فصل‌ها','ستاره‌چین','افسانه'];
+const lvName=L=>LVN[Math.min(LVN.length-1,L-1)]+(L>LVN.length?' '+fa(L-LVN.length+1):'');
+const coinSvg=s=>`<svg class="coin" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f5b81c"/><circle cx="12" cy="12" r="8" fill="#ffd54a" stroke="#e09a0b" stroke-width="1"/><path d="M12 7.2l1.4 2.9 3.2.4-2.3 2.2.6 3.2L12 14.4l-2.9 1.5.6-3.2-2.3-2.2 3.2-.4z" fill="#f0a50c"/><ellipse cx="9" cy="8" rx="2.4" ry="1.2" fill="#fff" opacity=".55" transform="rotate(-30 9 8)"/></svg>`;
+function renderGrowth(){
+  const G=growth(),L=lvlOf(G.cum),a=lvlStart(L),b=lvlStart(L+1),pct=(G.cum-a)/(b-a)*100,M=gm();
+  $('gmHero').innerHTML=`<div class="gh-top"><div class="gh-coin">${coinSvg(46)}<div><small>سکه‌ها</small><b>${cu(M.bal)}</b></div></div>
+    <div class="gh-chips"><span class="ghc">⭐ سطح ${fa(L)} • ${lvName(L)}</span><span class="ghc">${M.ch.th.ic} ${M.ch.th.n}</span>${M.wins.length?`<span class="ghc">🏆 ${fa(M.wins.length)} غول</span>`:''}</div></div>
+    <div class="gh-sub">کل سکه‌های جمع‌شده ${fmt(M.total)}${M.spent?` • خرج باغ ${fmt(M.spent)}`:''}</div>
+    <div class="gh-btns"><button class="btn p tap" id="ghShop">🛍 فروشگاه باغ</button><button class="btn tap" onclick="goPt('feel','garden')">🌼 دیدن باغ</button></div>`;
+  $('ghShop').onclick=()=>openShop();
+  $('lvlCard').innerHTML=`<div class="lvl"><div class="badge-l"><div><small>سطح</small><b>${fa(L)}</b></div></div><div class="r">
+    <div style="font-size:15px;font-weight:700">${fmt(G.cum)} XP <span class="muted" style="font-weight:600;font-size:12px">• ${lvName(L)}</span></div>
+    <div class="muted">${fmt(b-G.cum)} XP تا سطح ${fa(L+1)} (${lvName(L+1)})</div>
+    <div class="bar" style="height:10px"><i style="width:${pct}%"></i></div>
+    <div class="muted" style="margin-top:6px">XP فقط جمع می‌شود؛ هیچ روزی از آن کم نمی‌کند.</div></div></div>`;
+  const h7=G.hist.slice(-7).reduce((s,x)=>s+x.xp,0),h30=G.hist.slice(-30).reduce((s,x)=>s+x.xp,0);
+  $('kGr').innerHTML=[kpi('XP امروز',G.todayX==null?'—':`<span class="up">${sgn(G.todayX)}</span>`,G.todayX==null?'<span class="nt">امروز هنوز ثبت نشده</span>':''),
+    kpi('XP در ۷ روز',`<span class="up">${sgn(h7)}</span>`,''),kpi('XP در ۳۰ روز',`<span class="up">${sgn(h30)}</span>`,'')].join('');
+  const h14=G.hist.slice(-14);
+  $('xpSub').textContent=`جمع ۱۴ روز: ${sgn(h14.reduce((s,x)=>s+x.xp,0))}`;
+  barChart('cXp',h14.map(x=>jshort(x.j)),h14.map(x=>x.xp),cv('--good'),{beginAtZero:true});
+  renderXpMap(G,L);renderBoss();renderSeason();renderBadges();renderWrapBtn();
+  const on=document.querySelector('.tab.on');if(on&&on.id==='t-gr'){xpCenter();setTimeout(playUnlocks,500)}
+}
+function renderXpMap(G,L){
+  const lo=Math.max(1,L-3),hi=lo+8,n=hi-lo+1,W=n*64+20,pts=[];
+  for(let k=0;k<n;k++){const lv=lo+k;pts.push({lv,x:W-30-k*64,y:k%2?92:46})}
+  let path=`M${pts[0].x} ${pts[0].y}`;for(let k=1;k<n;k++){const p=pts[k-1],q=pts[k];path+=` C${p.x-32} ${p.y} ${q.x+32} ${q.y} ${q.x} ${q.y}`}
+  const pct=(G.cum-lvlStart(L))/(lvlStart(L+1)-lvlStart(L));
+  const nodes=pts.map(p=>{const st=p.lv<L?'past':p.lv===L?'cur':'fut';
+    return `<g class="xn ${st}" transform="translate(${p.x},${p.y})">${st==='cur'?'<circle class="xpulse" r="22"/>':''}<circle class="xb" r="${st==='cur'?17:13}"/>
+      <text class="xt" y="${st==='cur'?5:4}">${st==='past'?'✓':fa(p.lv)}</text><text class="xl" y="${p.y<60?38:-26}">${st==='fut'?fmt(lvlStart(p.lv))+' XP':lvName(p.lv)}</text></g>`}).join('');
+  const cur=pts.find(p=>p.lv===L),nx=pts.find(p=>p.lv===L+1);
+  const me=cur&&nx?`<g class="xme" transform="translate(${(cur.x+(nx.x-cur.x)*pct).toFixed(1)},${(cur.y+(nx.y-cur.y)*pct-24).toFixed(1)})"><path d="M0 8 L-5 0 A6 6 0 1 1 5 0Z" fill="var(--acc)"/><circle cy="-3" r="2.6" fill="#fff"/></g>`:'';
+  $('xpMap').innerHTML=`<div class="hdrow"><h3>🗺️ نقشه‌ی سطح‌ها</h3><span class="sub0">سطح ${fa(L)} • ${Math.round(pct*100).toLocaleString('fa-IR')}٪ تا بعدی</span></div>
+    <div class="xpscroll" id="xpScroll"><svg viewBox="0 0 ${W} 132" width="${W}" height="132" role="img" aria-label="نقشه‌ی سطح‌ها">
+      <path class="xroad" d="${path}"/><path class="xroad2" d="${path}"/>${nodes}${me}</svg></div>`;
+  xpCenter()}
+function xpCenter(){const sc=$('xpScroll'),n=sc&&sc.querySelector('.xn.cur');if(!sc||!n||!sc.clientWidth)return;const t=n.getAttribute('transform').match(/translate\(([\d.]+)/);if(t)sc.scrollLeft=+t[1]-sc.clientWidth/2}
+function renderBoss(){
+  const M=gm(),w=M.weeks[M.weeks.length-1],b=w.b,dead=w.hp<=0;
+  const dots=[0,1,2,3,4,5,6].map(k=>{const j=w.ws+k,h=w.hits.includes(j),fut=j>D.T;return `<i class="${h?'hit':''}${fut?' f':''}" title="${jshort(j)}">${h?'⚔':''}</i>`}).join('');
+  $('boss').innerHTML=`<div class="hdrow"><h3>👾 غول هفته</h3><span class="sub0">${jshort(w.ws)} تا ${jshort(w.ws+6)}</span></div>
+    <div class="bo-in ${dead?'dead':''}"><div class="bo-m" aria-hidden="true">${bossSvg(b.id,dead)}</div><div class="bo-r"><b>${b.n}</b>
+      <div class="hp"><i style="width:${w.hp}%"></i><span>${dead?'شکست خورد! +۵۰ سکه':`جان ${fa(Math.round(w.hp))}٪`}</span></div>
+      <div class="bo-d">${dots}</div><div class="muted" style="font-size:11.5px">${b.hint} • ${fa(HITS)} ضربه برای شکست. روزهای دیگر فقط ضربه نمی‌زنند؛ جریمه‌ای در کار نیست.</div></div></div>
+    ${M.wins.length?`<div class="muted" style="margin-top:8px;font-size:11.5px">🏆 تا حالا ${fa(M.wins.length)} غول را شکست دادی</div>`:''}`}
+function bossSvg(id,dead){
+  const eye=dead?'<path d="M-9 -6l5 5M-4 -6l-5 5M4 -6l5 5M9 -6l-5 5" stroke="#2b1d3a" stroke-width="2" stroke-linecap="round"/>':'<circle cx="-6" cy="-4" r="3.2" fill="#fff"/><circle cx="6" cy="-4" r="3.2" fill="#fff"/><circle cx="-5.4" cy="-3.6" r="1.6" fill="#2b1d3a"/><circle cx="6.6" cy="-3.6" r="1.6" fill="#2b1d3a"/>';
+  if(id==='night')return `<svg viewBox="-34 -30 68 56"><g class="${dead?'':'bob'}"><path d="M-30 -6 Q-22 -22 -12 -8 Q-8 -18 0 -10 Q8 -18 12 -8 Q22 -22 30 -6 Q20 -2 14 4 Q6 0 0 6 Q-6 0 -14 4 Q-20 -2 -30 -6Z" fill="#5b3f8f"/><ellipse cy="2" rx="14" ry="13" fill="#6d4fa8"/><path d="M-8 -12 L-11 -20 L-4 -13Z M8 -12 L11 -20 L4 -13Z" fill="#6d4fa8"/>${eye}<path d="M-4 6 q4 3 8 0" stroke="#2b1d3a" stroke-width="1.6" fill="none"/><path d="M-3 7l1 3 1-3M1 7l1 3 1-3" fill="#fff"/></g>${dead?'<text y="24" text-anchor="middle" font-size="9">💫</text>':''}</svg>`;
+  return `<svg viewBox="-34 -30 68 56"><g class="${dead?'':'bob'}"><ellipse cy="4" rx="22" ry="19" fill="#e07a3f"/><ellipse cy="6" rx="15" ry="12" fill="#f4a261"/><circle cy="8" r="9" fill="#fff4e0" stroke="#8a4b22" stroke-width="1.4"/><path d="M0 8 L0 2 M0 8 L5 10" stroke="#8a4b22" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-14 -12 L-18 -24 L-8 -15Z M14 -12 L18 -24 L8 -15Z" fill="#c4622d"/><g transform="translate(0,-6)">${eye}</g></g>${dead?'<text y="24" text-anchor="middle" font-size="9">💫</text>':''}</svg>`}
+function renderSeason(){
+  const M=gm(),c=M.ch,wk=Math.min(6,Math.floor((D.T-c.a)/7)+1),left=Math.max(0,c.b-D.T),pct=Math.min(100,c.L/CH_GOAL*100);
+  $('season').innerHTML=`<div class="hdrow"><h3>${c.th.ic} ${c.th.n}</h3><span class="sub0">فصل ${fa(c.i+1)} • هفته‌ی ${fa(wk)} از ۶</span></div>
+    <div class="se-w">${[1,2,3,4,5,6].map(k=>`<i class="${k<wk?'y':k===wk?'c':''}"></i>`).join('')}</div>
+    <div class="se-g"><div class="se-r" aria-hidden="true">${decoMini(c.th.r)}</div><div><b>جایزه‌ی پایان فصل: ${c.th.rn}</b>
+      <div class="muted" style="font-size:12px">${c.done?'✓ گرفتی! در باغ نشسته.':`${fa(c.L)} از ${fa(CH_GOAL)} روز ثبت در این فصل • ${fa(left)} روز مانده`}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div></div>
+    ${M.rewards.size?`<div class="muted" style="font-size:11.5px;margin-top:6px">جایزه‌های فصل‌های قبل: ${[...M.rewards].map(r=>CHP.find(x=>x.r===r).rn).join('، ')}</div>`:''}`}
+
+/* ---------- badges ---------- */
+function badgeList(){
+  const M=gm(),out=[];
+  BT.forEach(b=>{const v=M.C[b.id],k=b.t.filter(t=>v>=t).length,nx=b.t[k];
+    out.push({key:b.id,ic:b.ic,n:b.n,tier:k,v,nx,u:b.u,t:b.t,earned:k>0,keys:b.t.map((_,i)=>b.id+i).filter(x=>M.earn[x]!=null),dates:b.t.map((_,i)=>M.earn[b.id+i])})});
+  BH.forEach(b=>{const e=M.earn[b.id];out.push({key:b.id,ic:b.ic,n:b.n,hidden:true,earned:e!=null,d:b.d,keys:e!=null?[b.id]:[],dates:[e]})});
+  BS.forEach(b=>{const e=M.earn[b.id];out.push({key:b.id,ic:b.ic,n:b.n,season:true,earned:e!=null,w:b.w,keys:e!=null?[b.id]:[],dates:[e]})});
+  return out}
+const medal=(t,ic)=>`<span class="md ${t>0?TIER[t-1].c:'n'}"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="rb" d="M14 2 L24 18 L34 2 L40 2 L28 24 L20 24 L8 2Z"/><circle class="ring" cx="24" cy="30" r="16"/><circle class="face" cx="24" cy="30" r="12.5"/><path class="gl" d="M15 24 A11 11 0 0 1 28 19" /></svg><b>${ic}</b></span>`;
+function badgeCard(x,i){
+  let st,body,cls='';
+  if(x.hidden&&!x.earned){cls='hid';body=`<span class="md q"><svg viewBox="0 0 48 48"><circle class="ring" cx="24" cy="30" r="16"/><circle class="face" cx="24" cy="30" r="12.5"/></svg><b>؟</b></span><b>نشان مخفی</b><div class="st">پیدایش کن…</div>`}
+  else if(x.season&&!x.earned){cls='sea lock';body=`${medal(0,x.ic)}<b>${x.n}</b><div class="st">فصلی • ${x.w}</div>`}
+  else if(x.t){const t=x.tier;cls=t?'got t'+t:'lock';
+    st=t===3?'طلایی ✓ کامل':t?`${TIER[t-1].n} • ${fmt(x.v)} از ${fmt(x.nx)} تا ${TIER[t].n}`:`${fmt(x.v)} از ${fmt(x.nx)} تا برنزی`;
+    body=`${medal(t,x.ic)}<b>${x.n}</b><div class="st">${st}</div>${t<3?`<div class="bar"><i style="width:${Math.min(100,x.v/x.nx*100)}%"></i></div>`:''}<div class="tp">${[0,1,2].map(k=>`<i class="${k<t?TIER[k].c:''}"></i>`).join('')}</div>`}
+  else{cls='got t3';body=`${medal(3,x.ic)}<b>${x.n}</b><div class="st">${x.hidden?'مخفی • پیدا شد ✓':'فصلی ✓'} ${x.dates[0]!=null?jshort(x.dates[0]):''}</div>`}
+  return `<button class="bd2 tap ${cls}" data-b="${i}" data-keys="${x.keys.join(',')}"><span class="fl"><span class="fr">${body}</span><span class="bk" aria-hidden="true">${coinSvg(30)}</span></span></button>`}
+let BDL=[];
+function renderBadges(){
+  BDL=badgeList();const got=BDL.reduce((s,x)=>s+(x.t?x.tier:x.earned?1:0),0),max=BT.length*3+BH.length+BS.length;
+  $('bdgSub').textContent=`${fa(got)} از ${fa(max)} پله`;
+  $('badges').innerHTML=BDL.map(badgeCard).join('')}
+function playUnlocks(){
+  if(!D||!BDL.length)return;const seen=new Set(lsGet(SEEN_K,[])),cards=[...document.querySelectorAll('#badges .bd2')],nw=[];
+  cards.forEach(c=>{const ks=(c.dataset.keys||'').split(',').filter(Boolean);if(ks.some(k=>!seen.has(k)))nw.push(c);ks.forEach(k=>seen.add(k))});
+  lsSet(SEEN_K,[...seen]);if(!nw.length)return;
+  nw[0].scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});
+  nw.slice(0,8).forEach((c,i)=>setTimeout(()=>{c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');
+    setTimeout(()=>{const r=c.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,i?18:36)},420)},400+i*380))}
+function openBadge(i){
+  const x=BDL[i];if(!x)return;let h;
+  if(x.hidden&&!x.earned)h=`<h3>نشان مخفی ؟</h3><p class="muted">این نشان تا وقتی پیدایش نکنی مخفی می‌ماند. یک راهنمایی: به لحظه‌های خاص روزت ربط دارد ✨</p>`;
+  else if(x.t)h=`<h3>${x.ic} ${x.n}</h3><p class="muted">${x.u}: ${fmt(x.v)}</p><div class="bdt">${x.t.map((t,k)=>`<div class="${k<x.tier?'on '+TIER[k].c:''}">${medal(k+1,x.ic)}<b>${TIER[k].n}</b><span>${fmt(t)} ${x.u}</span><small>${x.dates[k]!=null?'✓ '+jshort(x.dates[k])+' '+fa(d2j(x.dates[k]).jy):k===x.tier?`${fmt(t-x.v)} مانده`:'—'}</small></div>`).join('')}</div>`;
+  else h=`<h3>${x.ic} ${x.n}</h3><p class="muted">${x.d||('ثبت در '+x.w)}</p><p>${x.earned?`✓ گرفتی: ${jlong(x.dates[0])}`:`در ${x.w} چک‌این کن تا این نشان فصلی را بگیری.`}</p>`;
+  openSheet(`<div class="bdsh">${h}<button class="btn tap" onclick="closeSheet()" style="margin-top:12px;width:100%">بستن</button></div>`);
+  if(x.earned){const c=document.querySelector(`#badges .bd2[data-b="${i}"]`);if(c){c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')}
+    setTimeout(()=>confetti(innerWidth/2,innerHeight*.45,26),300)}}
+
+/* ---------- reading: no-loss streak + challenge ---------- */
+function renderReadStreak(){
+  const s=streaks(d=>d.read),c30=cal(D.E-29,D.E),n30=c30.filter(d=>d.read).length,lb=[...D.rows].reverse().find(r=>r.book&&(r.read||r.pages));
+  $('rdStreak').innerHTML=`<div class="rs"><div class="fl ${n30?'on':''}">📖</div><div class="m"><div><b class="big">${cu(n30)}</b> روز مطالعه در ۳۰ روز اخیر</div><div class="muted">بلندترین زنجیره‌ات: ${fa(s.best)} روز${lb?` • آخرین کتاب: «${esc(lb.book)}»`:''}</div></div></div>
+    <div class="dots30">${c30.map(d=>`<i class="${d.read?'y':''}${d.chal?' ch':''}" title="${jstr(d.jdn)}"></i>`).join('')}</div><div class="muted" style="margin-top:6px">سبز = روز مطالعه • ستاره = چالش مطالعه</div>`}
+function starFlower(s=1){return `<g transform="scale(${s})"><circle r="9" fill="url(#gStarG)" opacity=".55"/>${[0,1,2,3,4,5,6,7].map(k=>`<path d="M0 0 Q-2.6 -5 0 -10.5 Q2.6 -5 0 0Z" fill="url(#gStarP)" transform="rotate(${k*45})"/>`).join('')}<circle r="3" fill="#fff6c8"/><circle r="1.6" fill="#ffd24a"/></g>`}
+const STAR_DEFS=`<defs><radialGradient id="gStarP" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff8ac4"/></radialGradient><radialGradient id="gStarG"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient></defs>`;
+function renderChal(){
+  const el=$('chalRow');if(!el)return;const n=D.rows.filter(r=>r.chal).length,x=d2j(D.T),m1=j2d(x.jy,x.jm,1),nm=cal(m1,D.T).filter(d=>d.chal).length,b=BT[1],k=b.t.filter(t=>n>=t).length;
+  el.innerHTML=`<div class="chal-in"><svg class="chal-ic" viewBox="-14 -14 28 28" aria-hidden="true">${STAR_DEFS}<g class="spin6">${starFlower(1.15)}</g></svg>
+    <div class="chal-m"><b>چالش مطالعه: ${cu(n)}</b><small>${fa(nm)} چالش در ${MN[x.jm-1]}</small><small>${k<3?`${fa(b.t[k]-n)} چالش دیگر تا نشان ${TIER[k].n} «کتاب‌خون»`:'نشان طلایی «کتاب‌خون» ✓'}</small><small>هر چالش تمام‌شده یک «گل ستاره» در باغ می‌شکفد</small></div></div>`}
+
+/* ---------- garden: decorations + star flowers (overrides v4/v5 renderGarden) ---------- */
+function decoSVG(id,isNew){
+  const c=`dc dc-${id}${isNew?' dc-new':''}`;
+  switch(id){
+  case 'tree':return `<g class="${c}" transform="translate(24,76)"><path d="M-3 0 Q-2 -14 -2.4 -26 L2.4 -26 Q2 -14 3 0Z" fill="#8a5a3b"/><path d="M0 -18 L-8 -25 M0 -22 L7 -28" stroke="#8a5a3b" stroke-width="2" stroke-linecap="round"/><g class="sw"><circle cx="0" cy="-38" r="15" fill="#3f9b52"/><circle cx="-11" cy="-30" r="10" fill="#4aae5c"/><circle cx="11" cy="-31" r="11" fill="#358a47"/><circle cx="-3" cy="-47" r="9" fill="#5cc06d"/><circle cx="-6" cy="-42" r="4" fill="#fff" opacity=".16"/><circle cx="6" cy="-33" r="2" fill="#ef4b5a"/><circle cx="-8" cy="-27" r="2" fill="#ef4b5a"/><circle cx="3" cy="-44" r="1.8" fill="#ef4b5a"/></g></g>`;
+  case 'bench':return `<g class="${c}" transform="translate(116,70)"><rect x="-15" y="-9" width="30" height="3" rx="1.2" fill="#b0743f"/><rect x="-15" y="-17" width="30" height="2.4" rx="1" fill="#c08452"/><rect x="-15" y="-13.4" width="30" height="2.4" rx="1" fill="#c08452"/><path d="M-12 -17 V0 M12 -17 V0 M-10 -6 V0 M10 -6 V0" stroke="#5b3b22" stroke-width="1.8"/><ellipse cy="1" rx="17" ry="2" fill="rgba(40,60,20,.18)"/></g>`;
+  case 'lantern':return `<g class="${c}" transform="translate(214,70)"><circle class="lglow" cy="-27" r="12" fill="url(#gLan)"/><path d="M0 0 V-22" stroke="#3b3f4a" stroke-width="1.8"/><path d="M-4.5 -22 h9 l-1.5 -9 h-6z" fill="#ffd27a" stroke="#3b3f4a" stroke-width="1.2"/><path d="M-5 -31 h10 l-5 -4z" fill="#3b3f4a"/><circle cy="-26.5" r="1.8" fill="#fff4c2"/></g>`;
+  case 'pond':return `<g class="${c}" transform="translate(268,74)"><ellipse rx="30" ry="8" fill="#6c8f4e" opacity=".5"/><ellipse rx="27" ry="6.6" fill="url(#gPond)"/><ellipse class="rip" rx="8" ry="2" fill="none" stroke="#e8f7ff" stroke-width=".8"/><ellipse cx="-12" cy="-1" rx="9" ry="1.4" fill="#fff" opacity=".35"/><path d="M12 1 a4 2 0 1 0 6 -1 l-3 0z" fill="#4fb36a"/><circle cx="16" cy="-.5" r="1.3" fill="#ff9ad5"/></g>`;
+  case 'birds':return `<g class="${c}"><g class="brd"><path d="M0 0 q4 -5 8 0 q4 -5 8 0" stroke="#3b4256" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><g class="brd b2"><path d="M0 0 q3 -4 6 0 q3 -4 6 0" stroke="#3b4256" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></g>`;
+  case 'ffly':{const r=rng(9);let h='';for(let i=0;i<11;i++)h+=`<circle class="ff" cx="${(20+r()*300).toFixed(0)}" cy="${(70+r()*120).toFixed(0)}" r="1.7" style="--d:${(1.8+r()*2.4).toFixed(1)}s;--dl:-${(r()*3).toFixed(1)}s"/>`;return `<g class="${c}">${h}</g>`}
+  case 'swing':return `<g class="${c}" transform="translate(318,72)"><path d="M-12 0 L-4 -34 L4 -34 L12 0 M-4 -34 H4" stroke="#8a5a3b" stroke-width="2.2" fill="none"/><path d="M-14 -34 H14" stroke="#6e4428" stroke-width="2.6"/><g class="swg"><path d="M-5 -34 V-8 M5 -34 V-8" stroke="#d8c7a0" stroke-width="1"/><rect x="-7" y="-9" width="14" height="2.6" rx="1" fill="#d9784a"/></g></g>`;
+  case 'rainbow':return `<g class="${c}" opacity=".5">${['#ff6b6b','#ffb347','#ffe066','#7ed957','#5bc0ff','#9b7bea'].map((col,k)=>`<path d="M${40+k*5} 70 A${130-k*5} 56 0 0 1 ${300-k*5} 70" stroke="${col}" stroke-width="4.2" fill="none"/>`).join('')}</g>`;
+  case 'kite':return `<g class="${c}"><path d="M86 74 Q70 50 62 26" stroke="#9aa3b5" stroke-width=".7" fill="none"/><g class="kt" transform="translate(62,24)"><path d="M0 -9 L7 0 L0 11 L-7 0Z" fill="#ff6fa8"/><path d="M0 -9 L0 11 M-7 0 L7 0" stroke="#fff" stroke-width=".7"/><path d="M0 11 q3 4 0 7 q-3 4 0 7" stroke="#ffd24a" stroke-width="1.2" fill="none"/></g></g>`;
+  case 'windmill':return `<g class="${c}" transform="translate(160,70)"><path d="M-6 0 L-3.5 -26 L3.5 -26 L6 0Z" fill="#e9dcc3" stroke="#b9a785" stroke-width=".8"/><rect x="-2" y="-8" width="4" height="8" fill="#8a5a3b"/><g transform="translate(0,-26)"><g class="wm">${[0,90,180,270].map(a=>`<path d="M0 0 L2 -15 L-2 -15Z" fill="#fff" stroke="#b9a785" stroke-width=".6" transform="rotate(${a})"/>`).join('')}</g><circle r="1.8" fill="#8a5a3b"/></g></g>`}
+  return ''}
+function decoMini(id){const vb={tree:'-30 -64 60 68',bench:'-20 -22 40 26',lantern:'-14 -42 28 44',pond:'-32 -12 64 20',birds:'0 -8 40 16',ffly:'60 90 120 70',swing:'-18 -38 36 40',rainbow:'30 10 280 64',kite:'48 10 44 66',windmill:'-18 -44 36 46'}[id];
+  const inner=id==='birds'?'<path d="M4 2 q4 -5 8 0 q4 -5 8 0 M22 -2 q3 -4 6 0 q3 -4 6 0" stroke="#3b4256" stroke-width="1.6" fill="none" stroke-linecap="round"/>':decoSVG(id).replace(/ transform="translate\([^)]*\)"/,'');
+  return `<svg viewBox="${vb}" aria-hidden="true">${GARDEN_DEFS}${inner}</svg>`}
+const GARDEN_DEFS=`<defs><radialGradient id="gLan"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient><linearGradient id="gPond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#2f7fc4"/></linearGradient></defs>`;
+let gdNew=null;
+function renderGarden(){
+  const E=D.E,days=[];for(let j=E-29;j<=E;j++)days.push(j>=D.F?day(j):blank(j));
+  const r=rng(E),W=340,rows=[{y:94,s:.9},{y:140,s:1.04},{y:190,s:1.18}],M=gm(),own=shopState().own;
+  const cnt={flower:0,bud:0,sprout:0,none:0,star:0};let plants='';
+  days.forEach((d,i)=>{const k=plantKind(d);cnt[k]++;if(d.chal&&k!=='none')cnt.star++;const row=Math.floor(i/10),c=i%10,R=rows[row];
+    const x=W-(20+c*31+(row%2?13:0)),y=R.y+(r()-.5)*4;
+    plants+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${R.s})">${plantSVG(d,k,i,r)}</g>`});
+  const back=['rainbow','kite','windmill','tree','bench','lantern','pond','swing'].filter(id=>own[id]||M.rewards.has(id)).map(id=>decoSVG(id,id===gdNew)).join('');
+  const front=['birds','ffly'].filter(id=>own[id]).map(id=>decoSVG(id,id===gdNew)).join('');gdNew=null;
+  const bf=cnt.flower>=8?`<g class="bfly"><g transform="scale(1.8)"><g class="w"><path d="M0 0 C-7 -8 -9 2 0 1 C9 2 7 -8 0 0Z" fill="#ff8ab8"/></g><circle r="1" fill="#5a3a4a"/></g></g><g class="bfly b2"><g transform="scale(1.6)"><g class="w"><path d="M0 0 C-6 -7 -8 2 0 1 C8 2 6 -7 0 0Z" fill="#ffd24a"/></g><circle r=".9" fill="#5a3a4a"/></g></g>`:'';
+  $('garden').innerHTML=`<svg viewBox="0 ${back?8:30} ${W} ${back?196:174}" role="img" aria-label="باغ ۳۰ روز">${STAR_DEFS}${GARDEN_DEFS}
+    <path class="gd-ground" d="M0 70 Q90 56 170 64 T340 60 L340 204 L0 204Z"/><path class="gd-ground2" d="M0 112 Q100 100 190 110 T340 106 L340 204 L0 204Z" opacity=".55"/><path class="gd-ground2" d="M0 160 Q120 150 220 158 T340 154 L340 204 L0 204Z" opacity=".6"/>
+    <path class="gd-path" d="M150 204 Q160 160 176 130 T196 70 L204 70 Q190 110 186 132 T172 204Z"/>
+    ${back}${plants}${bf}${front}</svg>`;
+  $('gdSub').textContent=`${fa(cnt.flower)} گل • ${fa(cnt.bud)} غنچه • ${fa(cnt.sprout)} جوانه${cnt.star?` • ${fa(cnt.star)} گل ستاره`:''}`;
+  $('gdLine').textContent=`${jshort(E-29)} تا ${jshort(E)} • ردیف جلو = روزهای تازه‌تر • روی هر گیاه بزن`;
+  const ic=g=>`<svg viewBox="-10 -14 20 22"><g transform="scale(.85)">${flowerHead(g)}</g></svg>`;
+  $('gdLeg').innerHTML=FLW.map((f,g)=>`<span>${ic(g)}${f.n}: ${g<4?EG[g].n:'بدون احساس ثبت‌شده'}</span>`).join('')+
+    `<span><svg viewBox="-12 -12 24 24">${STAR_DEFS}${starFlower(.9)}</svg>گل ستاره: چالش مطالعه</span>`+
+    `<div class="gdef" style="flex-basis:100%">🌼 <b>گل</b> = روز خوب: حال ≥ ${fa(GOOD_MOOD)} از ۱۰ (اگر حال ثبت نشده: امتیاز ≥ ${fa(GOOD_SC)}) • <b>غنچه</b> = حال ${fa(MID_MOOD)} تا ${fa(GOOD_MOOD)} • <b>جوانه</b> = پایین‌تر • <b>خاک خالی</b> = ثبت‌نشده. نوع و رنگ گل = گروه احساسی که آن روز بیشتر از همه ثبت شده. روزی که چالش مطالعه تمام شد، «گل ستاره» می‌شکفد.</div>`;
+  const nOwn=Object.keys(own).length+M.rewards.size;
+  $('gShopRow').innerHTML=`<button class="gshop tap" id="gShopBtn">${coinSvg(22)}<span><b>${cu(M.bal)} سکه</b><small>${nOwn?`${fa(nOwn)} تزئین در باغ`:'باغت را تزئین کن'}</small></span><span class="gs-go">🛍 فروشگاه باغ</span></button>`;
+  $('gShopBtn').onclick=()=>openShop()}
+const _plantSVG5=plantSVG;
+plantSVG=function(d,k,i,r){
+  if(!d.chal||k==='none')return _plantSVG5(d,k,i,r);
+  const sd=(3.4+r()*2).toFixed(1),sdl=(-r()*4).toFixed(1),gd=(i*.04).toFixed(2),h=48,today=d.jdn===D.T||d.jdn===focusDay().j;
+  return `<g class="pl star${today?' sel':''}" data-j="${d.jdn}" role="button" aria-label="${jlong(d.jdn)} • چالش مطالعه"><rect x="-14" y="-66" width="28" height="72" fill="transparent"/><ellipse cx="3" cy="2.4" rx="13" ry="3.6" fill="url(#gsh)"/><ellipse class="mound" cx="0" cy="1" rx="9" ry="3.2"/>
+    <g class="sway" style="--sd:${sd}s;--sdl:${sdl}s"><g class="grow" style="--gd:${gd}s"><path d="M0 0 Q2.4 ${-h/2} 0 ${-h}" stroke="url(#gst)" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+      <path d="M.5 ${-h*.4} q7 -6 10.5 -1 q-5 4.4 -10.5 1z" fill="url(#glf)"/><path d="M-.5 ${-h*.62} q-7 -6 -10 -1 q5 4 10 1z" fill="url(#glf)"/>
+      <g transform="translate(0,${-h})"><g class="head sf">${starFlower(1.05)}</g><path class="spk6 a" d="M-12 -10 l1 -3 1 3 3 1 -3 1 -1 3 -1 -3 -3 -1z" fill="#fff6b0"/><path class="spk6 b" d="M10 -12 l.8 -2.4 .8 2.4 2.4 .8 -2.4 .8 -.8 2.4 -.8 -2.4 -2.4 -.8z" fill="#ffd1ec"/></g></g></g></g>`};
+function openShop(){
+  const M=gm(),own=shopState().own;
+  const items=SHOP.map(it=>{const has=!!own[it.id],can=M.bal>=it.p;
+    return `<div class="sh-it ${has?'own':''}"><div class="sh-pv">${decoMini(it.id)}</div><b>${it.n}</b>
+      ${has?'<span class="sh-ok">✓ در باغ</span>':`<button class="btn ${can?'p':''} tap sh-buy" data-id="${it.id}" ${can?'':'disabled'}>${coinSvg(16)} ${fa(it.p)}</button>${can?'':`<small class="muted">${fa(it.p-M.bal)} سکه‌ی دیگر</small>`}`}</div>`}).join('');
+  const rw=CHP.map(c=>`<div class="sh-it rw ${M.rewards.has(c.r)?'own':''}"><div class="sh-pv">${decoMini(c.r)}</div><b>${c.rn}</b><small class="muted">${M.rewards.has(c.r)?'✓ جایزه گرفتی':'جایزه‌ی '+c.n}</small></div>`).join('');
+  openSheet(`<div class="shop"><div class="sh-h">${coinSvg(34)}<div><h3>فروشگاه باغ</h3><div class="muted"><b class="cu" data-n="${M.bal}">${fmt(M.bal)}</b> سکه داری</div></div></div>
+    <div class="sh-g">${items}</div><h4 class="mdh">جایزه‌های فصل (خریدنی نیست)</h4><div class="sh-g">${rw}</div>
+    <div class="muted" style="font-size:11.5px;margin-top:8px">تزئین‌ها فقط در همین مرورگر ذخیره می‌شوند و در «باغ ۳۰ روز» (تب الگوها) می‌نشینند.</div>
+    <div class="btns"><button class="btn tap" onclick="closeSheet()">بستن</button><button class="btn p tap" onclick="closeSheet();goPt('feel','garden')">🌼 دیدن باغ</button></div></div>`);
+  $('sheet').querySelectorAll('.sh-buy').forEach(b=>b.onclick=e=>{const it=SHOP.find(x=>x.id===b.dataset.id),M2=gm();if(!it||M2.bal<it.p)return;
+    const s=shopState();s.own[it.id]=D.T;if(!lsSet(SHOP_K,s))return;gmReset();gdNew=it.id;
+    const r=b.getBoundingClientRect();confetti(r.left+r.width/2,r.top,30);
+    try{renderGarden();renderGrowth()}catch(err){console.error(err)}openShop()})}
+
+/* ---------- work card ---------- */
+function mergeTasks(a,b){const M=new Map();
+  for(let j=a;j<=b;j++){const d=D.by.get(j);if(!d||!d.tasks||!d.tasks.length)continue;
+    d.tasks.forEach(x=>{const k=tkey(x.t);let o=M.get(k);if(!o){o={t:x.t,p:x.p,pr:x.pr,first:j,last:j,hist:[]};M.set(k,o)}o.p=x.p;o.last=j;o.pr=o.pr||x.pr;o.hist.push([j,x.p])})}
+  return[...M.values()]}
+const tkRow=(o,days)=>`<div class="tk${o.p>=100?' done':''}"><span class="tk-s" aria-label="${o.pr?'اولویت':''}">${o.pr?'★':''}</span><span class="tk-n"><bdi>${esc(o.t)}</bdi>${days>1?`<small>${fa(days)} روز</small>`:''}</span><span class="tk-b"><i style="width:${o.p}%"></i></span><span class="tk-p">${o.p>=100?'✓':fa(o.p)+'٪'}</span></div>`;
+const tkSort=(a,b)=>(b.p<100)-(a.p<100)||(b.pr-a.pr)||(b.p-a.p);
+function renderWork(){
+  const el=$('workCard');if(!el)return;const T=D.T,ws=T-wcol(T),off=!isWork(T);
+  const head=`<div class="hdrow"><h3>💼 کار</h3><span class="sub0">${off?'امروز تعطیل • خلاصه‌ی هفته‌ی کاری':'شنبه تا چهارشنبه • ۸ تا ۱۷'}</span></div>`;
+  const rowsT=D.rows.filter(r=>r.tasks&&r.tasks.length&&r.jdn<=T);
+  if(!rowsT.length){el.innerHTML=head+`<div class="wk-empty"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="10" width="40" height="26" rx="5" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6"/><path d="M17 10 V6 a3 3 0 0 1 3 -3 h8 a3 3 0 0 1 3 3 V10" fill="none" stroke="var(--acc)" stroke-width="1.6"/><path d="M4 20 H44" stroke="var(--acc)" stroke-width="1.4"/><rect x="21" y="17" width="6" height="6" rx="1.5" fill="var(--acc)"/></svg>
+    <div><b>هنوز کاری ثبت نشده</b><div class="muted">در چک‌این ظهر و عصرِ روزهای کاری کارها را با درصد پیشرفت بزن؛ این‌جا کارهای امروز و هفته، کارهای چندروزه و حالت در روزهای پربار نشان داده می‌شود.</div></div></div>`;return}
+  const last=rowsT[rowsT.length-1],lbl=last.jdn===T?'امروز':last.jdn===T-1?'دیروز':jlong(last.jdn);
+  const dayL=[...last.tasks].map(t=>({...t})).sort(tkSort);
+  const wk=mergeTasks(ws,Math.min(ws+4,T)).sort(tkSort),done=wk.filter(o=>o.hist.some(h=>h[1]>=100));
+  const multi=mergeTasks(T-20,T).filter(o=>new Set(o.hist.map(h=>h[0])).size>=2&&o.p<100).sort(tkSort);
+  const strip=[0,1,2,3,4].map(k=>{const j=ws+k,d=D.by.get(j),ts=d&&d.tasks||[],a=ts.length?avg(ts.map(t=>t.p)):null,n=ts.filter(t=>t.p>=100).length,fut=j>T;
+    return `<div class="ws${fut?' f':''}${j===T?' t':''}"><span class="wb"><i style="height:${a==null?0:Math.max(6,a)}%"></i></span><small>${['ش','ی','د','س','چ'][k]}</small><b>${n?'✓'+fa(n):''}</b></div>`}).join('');
+  // mood on high-output vs low-output workdays
+  const W=D.rows.filter(r=>isWork(r.jdn)&&r.tasks&&r.tasks.length&&r.mood!=null).map(r=>({r,o:avg(r.tasks.map(t=>t.p)),n:r.tasks.filter(t=>t.p>=100).length}));
+  const hi=W.filter(x=>x.o>=70||x.n>=2),lo=W.filter(x=>!(x.o>=70||x.n>=2));
+  let moodH;
+  if(hi.length>=3&&lo.length>=3){const mh=avg(hi.map(x=>x.r.mood)),ml=avg(lo.map(x=>x.r.mood)),dd=mh-ml;
+    moodH=`<div class="fb big"><div><span>پربار</span><div class="t"><i style="width:${mh*10}%;background:var(--good)"></i></div><em>${fmt(mh,1)}</em></div><div><span>کم‌بار</span><div class="t"><i style="width:${ml*10}%;background:var(--muted);opacity:.55"></i></div><em>${fmt(ml,1)}</em></div></div>
+    <p class="pm">در ${fa(hi.length)} روز پربار (میانگین پیشرفت ≥ ۷۰٪ یا دست‌کم دو کار تمام‌شده) حالت ${fmt(mh,1)} از ۱۰ بود و در ${fa(lo.length)} روز دیگر ${fmt(ml,1)}. ${Math.abs(dd)<.3?'تفاوت معناداری نیست.':dd>0?'وقتی کار جلو می‌رود، حالت هم بهتر است.':'روزهای پربار کمی سنگین‌تر بوده‌اند؛ شاید فشارشان بالاست.'}</p>`}
+  else moodH=`<div class="insuf">برای مقایسه‌ی حال در روزهای پربار و کم‌بار دست‌کم ۳ روز از هر کدام لازم است (الان ${fa(hi.length)} و ${fa(lo.length)}).</div>`;
+  el.innerHTML=head+`<div class="wk-g"><div><div class="wk-h"><b>${lbl}</b><span class="muted">${fa(dayL.filter(t=>t.p>=100).length)} از ${fa(dayL.length)} تمام</span></div>${dayL.map(t=>tkRow(t,1)).join('')}${last.jdn!==T&&!off?'<div class="muted" style="font-size:11px">کارهای امروز بعد از رول‌آپ شبانه این‌جا می‌آیند.</div>':''}</div>
+    <div><div class="wk-h"><b>این هفته</b><span class="muted">${fa(done.length)} کار تمام‌شده</span></div><div class="wstrip">${strip}</div>${wk.slice(0,6).map(o=>tkRow(o,new Set(o.hist.map(h=>h[0])).size)).join('')||'<div class="muted">این هفته هنوز کاری ثبت نشده.</div>'}</div></div>
+    ${multi.length?`<h4 class="mdh">⏳ کارهای چندروزه‌ی باز</h4>${multi.slice(0,5).map(o=>`<div class="tkm">${tkRow(o,new Set(o.hist.map(h=>h[0])).size)}<div class="tk-tr">${o.hist.map(h=>`<i style="--p:${h[1]}%" title="${jshort(h[0])}"></i>`).join('')}<small>از ${jshort(o.first)}</small></div></div>`).join('')}`:''}
+    ${done.length?`<h4 class="mdh">🎉 تمام‌شده‌های این هفته</h4><div class="tk-done">${done.map(o=>`<span>✓ <bdi>${esc(o.t)}</bdi></span>`).join('')}</div>`:''}
+    <h4 class="mdh">حال در روزهای پربار</h4>${moodH}`}
+
+/* ---------- game → sleep → next-morning mood ---------- */
+function renderGameSleep(){
+  const el=$('gameSleep');if(!el)return;const H=[],L=[];
+  D.rows.forEach(r=>{const g=r.gameMin!=null?r.gameMin:(r.ps===false?0:null);if(g==null)return;const n=D.by.get(r.jdn+1);if(!n)return;
+    const sl=n.sleep,mm=n.slots&&n.slots[0]!=null?n.slots[0]:null;if(sl==null&&mm==null)return;(g>120?H:L).push({j:r.jdn,g,sl,mm})});
+  const head=`<div class="hdrow"><h3>🎮 بازی ← 😴 خواب ← 🌅 حال صبح</h3></div><div class="sub">شب‌های بیش از ۲ ساعت بازی در برابر ۲ ساعت یا کمتر؛ خواب و حال صبحِ فردایش</div>`;
+  if(H.length<3||L.length<3){el.innerHTML=head+`<div class="gs-wait"><span>🌙</span><div><b>هنوز داده‌ی کافی نیست</b><div class="muted">برای این مقایسه دست‌کم ۳ شب از هر طرف لازم است: الان ${fa(H.length)} شب با بیش از ۲ ساعت بازی و ${fa(L.length)} شب با ۲ ساعت یا کمتر (یا بدون بازی). هر شب که بازی ثبت شود و صبح فردایش چک‌این کنی، این‌جا کامل‌تر می‌شود.</div></div></div>`;return}
+  const m=(a,k)=>{const v=a.map(x=>x[k]).filter(x=>x!=null);return{v:v.length?avg(v):null,n:v.length}};
+  const hs=m(H,'sl'),ls=m(L,'sl'),hm=m(H,'mm'),lm=m(L,'mm');
+  const bar=(lab,a,b)=>`<div class="gs-m"><span class="gs-l">${lab}</span><div class="gs-b"><div><small>بیش از ۲ ساعت</small><span class="t"><i style="width:${a.v==null?0:a.v/5*100}%;background:var(--vio)"></i></span><em>${a.v==null?'—':fmt(a.v,1)}</em></div>
+    <div><small>۲ ساعت یا کمتر</small><span class="t"><i style="width:${b.v==null?0:b.v/5*100}%;background:var(--good)"></i></span><em>${b.v==null?'—':fmt(b.v,1)}</em></div></div></div>`;
+  const pts=[...H,...L].filter(x=>x.mm!=null),sv=pts.map(x=>`<circle cx="${(20+Math.min(8,x.g/60)/8*290).toFixed(1)}" cy="${(96-(x.mm-1)/4*80).toFixed(1)}" r="4" fill="${x.g>120?'var(--vio)':'var(--good)'}" opacity=".75"><title>${jshort(x.j)}: ${fa(Math.round(x.g))} دقیقه • حال صبح ${fa(x.mm)}</title></circle>`).join('');
+  const ds=hs.v!=null&&ls.v!=null?ls.v-hs.v:null,dm=hm.v!=null&&lm.v!=null?lm.v-hm.v:null;
+  const say=(d,w)=>d==null?'':Math.abs(d)<.25?`${w} تقریباً یکی است`:d>0?`${w} بعد از شب‌های کم‌بازی ${fmt(Math.abs(d),1)} بهتر است`:`${w} بعد از شب‌های پربازی ${fmt(Math.abs(d),1)} بهتر بوده`;
+  el.innerHTML=head+bar('😴 کیفیت خواب (۱–۵)',hs,ls)+bar('🌅 حال صبح (۱–۵)',hm,lm)+
+    `<svg class="gs-sc" viewBox="0 0 320 112" role="img" aria-label="ساعت بازی و حال صبح"><line x1="20" y1="104" x2="312" y2="104" stroke="var(--line)"/><line x1="${(20+2/8*290).toFixed(1)}" y1="10" x2="${(20+2/8*290).toFixed(1)}" y2="104" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>
+      <text x="${(22+2/8*290).toFixed(1)}" y="12" font-size="8" fill="var(--muted)">۲ ساعت</text>${[0,2,4,6,8].map(h=>`<text x="${(20+h/8*290).toFixed(1)}" y="112" font-size="8" fill="var(--muted)" text-anchor="middle">${fa(h)}س</text>`).join('')}${sv}</svg>
+    <p class="pm">${[say(ds,'خواب'),say(dm,'حال صبح')].filter(Boolean).join('؛ ')}. (${fa(H.length)} شب پربازی، ${fa(L.length)} شب کم‌بازی)</p><div class="muted">همبستگی است، نه علت. محور افقی = ساعت بازی شب، عمودی = حال صبحِ فردا.</div>`}
+
+/* ---------- film ratings + watchlist ---------- */
+function rateTitles(){MDT.forEach(t=>{let best=null,lj=-1;t.days.forEach(x=>{const d=D.by.get(x.j);if(d&&d.rate!=null&&x.j>lj){lj=x.j;best=d.rate}});t.rate=best})}
+const wkey=s=>String(s).toLowerCase().replace(/[.\s(]*\b(19|20)\d{2}\)?\s*$/,'').replace(/^the\s+/,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,'');
+function renderBest(){
+  rateTitles();const rated=MDT.filter(t=>t.rate!=null),list=MDT.map((t,i)=>[t,i]).filter(([t])=>t.rate>=4).sort((a,b)=>b[0].rate-a[0].rate||b[0].last-a[0].last);
+  $('bestSub').textContent=rated.length?`${fa(rated.length)} عنوان امتیاز گرفته`:'';
+  $('mdBest').innerHTML=list.length?`<div class="bestrow">${list.slice(0,14).map(([t,i])=>`<div class="bst${t.rate===5?' gold':''}">${poster(t,i)}<span class="bst-r">${stars5(t.rate)}</span></div>`).join('')}</div>`:
+    `<div class="card hint-c"><span>⭐</span><div><b>${rated.length?'هنوز عنوانی ۴ یا ۵ ستاره نگرفته':'هنوز امتیازی ثبت نشده'}</b><div class="muted">در چک‌این شب بعد از تماشا امتیاز بده؛ ۵ ستاره‌ها با قاب طلایی این‌جا می‌نشینند.</div></div></div>`;
+  const seen=new Set(MDT.map(t=>wkey(t.n))),wl=[];let crossed=0;const seenW=new Set();
+  [...D.rows].reverse().forEach(r=>(r.wish||[]).forEach(w=>{const k=wkey(w);if(!k||seenW.has(k))return;seenW.add(k);if(seen.has(k)){crossed++;return}wl.push({w,j:r.jdn})}));
+  $('wishSub').textContent=wl.length?`${fa(wl.length)} عنوان${crossed?` • ${fa(crossed)} تا را دیدی ✓`:''}`:'';
+  $('mdWish').innerHTML=wl.length?`<div class="wishrow">${wl.map(x=>`<div class="tkt" style="--h:${sHash(x.w)%360}"><span class="tkt-i">🎟</span><b dir="auto"><bdi>${esc(x.w)}</bdi></b><small>اضافه‌شده ${jshort(x.j)}</small></div>`).join('')}</div>`:
+    `<div class="card hint-c"><span>🎟</span><div><b>${crossed?'همه‌ی لیست را دیدی! 🎉':'لیست «می‌خوام ببینم» خالی است'}</b><div class="muted">در چک‌این شب عنوان‌هایی که می‌خواهی ببینی را اضافه کن؛ وقتی دیدی، خودکار از این لیست خط می‌خورد.</div></div></div>`}
+const _renderMedia5=renderMedia;
+renderMedia=function(){_renderMedia5();try{renderBest()}catch(e){console.error('best',e)}};
+const _openTitle5=openTitle;
+openTitle=function(i){_openTitle5(i);const t=MDT[i];if(!t)return;const sh=$('sheet');
+  const m=sh.querySelector('.mdsh-m');if(m&&t.rate!=null)m.insertAdjacentHTML('beforeend',`<div class="mdrate${t.rate===5?' gold':''}">${stars5(t.rate)}<span>امتیاز تو</span></div>`);
+  sh.querySelectorAll('.muted').forEach(e=>{if(/امتیاز جداگانه/.test(e.textContent))e.textContent=t.rate!=null?`امتیاز ${fa(t.rate)} از ۵ از چک‌این شب. حالِ بالا، حالِ ثبت‌شده‌ی همان روزهاست.`:'هنوز امتیازی نداده‌ای؛ در چک‌این شب بعد از تماشا امتیاز بده. حالِ بالا، حالِ ثبت‌شده‌ی همان روزهاست.'})};
+const _renderShelf4=renderShelf;
+renderShelf=function(){_renderShelf4();try{renderChal()}catch(e){console.error('chal',e)}};
+
+/* ---------- monthly Wrapped ---------- */
+function wrapMonth(){const x=d2j(D.T),m1=j2d(x.jy,x.jm,1);
+  if(D.T-m1>=6&&cal(m1,D.T).filter(d=>d.logged).length>=3)return{jy:x.jy,jm:x.jm,a:m1,b:D.T,cur:true};
+  const py=x.jm===1?x.jy-1:x.jy,pm=x.jm===1?12:x.jm-1,a=j2d(py,pm,1);return{jy:py,jm:pm,a,b:m1-1,cur:false}}
+function renderWrapBtn(){const w=wrapMonth();$('wrapT').textContent=`Wrapped ${MN[w.jm-1]}`;$('wrapSub').textContent=`مرور ${MN[w.jm-1]} ${fa(w.jy)} در ۶ اسلاید${w.cur?' • ماه هنوز ادامه دارد':''}`}
+function openWrapped(){
+  if(!D)return;const w=wrapMonth(),days=cal(w.a,w.b),L=days.filter(d=>d.logged),M=gm(),mn=`${MN[w.jm-1]} ${fa(w.jy)}`;
+  const md=L.filter(d=>d.mood!=null),mAvg=md.length?avg(md.map(d=>d.mood)):null,coins=M.daily.filter(x=>x.j>=w.a&&x.j<=w.b).reduce((s,x)=>s+x.c,0);
+  const emo={};L.forEach(d=>(d.emo||[]).forEach(ws=>ws.forEach(x=>emo[x]=(emo[x]||0)+1)));const eTop=Object.entries(emo).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
+  const wks=[];for(let a=w.a;a<=w.b;a+=7){const ds=cal(a,Math.min(a+6,w.b)).filter(d=>d.mood!=null);wks.push(ds.length?avg(ds.map(d=>d.mood)):null)}
+  const inM=t=>t.days.filter(x=>x.j>=w.a&&x.j<=w.b);rateTitles();
+  const tm=MDT.map(t=>({t,n:inM(t)})).filter(o=>o.n.length);
+  const top=tm.sort((a,b)=>((b.t.rate||0)-(a.t.rate||0))||(b.n.reduce((s,x)=>s+(x.ep||1),0)-a.n.reduce((s,x)=>s+(x.ep||1),0)))[0];
+  const nF=days.reduce((s,d)=>s+(d.film?splitFilms(d.film).length:0),0),nE=days.reduce((s,d)=>s+(d.series?(d.ep||1):0),0);
+  const pages=days.reduce((s,d)=>s+(d.pages||0),0),rd=days.filter(d=>d.read).length,bks=[...new Set(days.filter(d=>d.book&&(d.read||d.pages)).map(d=>d.book))],ch=days.filter(d=>d.chal).length;
+  const best=L.length?L.reduce((a,b)=>b.score>a.score?b:a):null;
+  const bd=BDL.length?BDL:badgeList(),earnedM=[];bd.forEach(x=>x.dates.forEach((j,k)=>{if(j!=null&&j>=w.a&&j<=w.b)earnedM.push({ic:x.ic,n:x.n+(x.t?' • '+TIER[k].n:'')})}));
+  const bw=M.wins.filter(x=>x.kill>=w.a&&x.kill<=w.b).length;
+  const panels=[
+    `<div class="sp p0 wr"><div class="sk">Wrapped</div><h2>${mn}</h2><div class="sbig">${cu(L.length)}<small>روز ثبت‌شده از ${fa(days.length)}</small></div>
+      <div class="wr-c">${coinSvg(28)} <b>${cu(coins)}</b> سکه در این ماه</div><div class="sm2">${w.cur?'ماه هنوز ادامه دارد':'ماه تمام شد'} • ورق بزن ←</div></div>`,
+    `<div class="sp p1 wr"><div class="sk">💛 حالِ ماه</div>${mAvg!=null?`<div class="sbig" style="color:#fff">${moodFace(mAvg)} ${fmt(mAvg,1)}<small>از ۱۰</small></div>`:'<h3>حالی ثبت نشده</h3>'}
+      <div class="wr-wk">${wks.map((v,k)=>`<div><span><i style="height:${v==null?4:v*10}%;background:${v==null?'rgba(255,255,255,.2)':moodCol(v)}"></i></span><small>هفته ${fa(k+1)}</small></div>`).join('')}</div>
+      ${eTop.length?`<div class="ecs big">${emoChips(eTop)}</div><div class="sm2">پرتکرارترین احساس‌ها</div>`:''}</div>`,
+    `<div class="sp p2 wr"><div class="sk">🎬 فیلم و سریال</div>${top?`<div class="wr-po">${poster(top.t,MDT.indexOf(top.t),'div')}</div><h3 dir="auto"><bdi>${esc(top.t.n)}</bdi></h3>${top.t.rate!=null?stars5(top.t.rate):'<div class="sm2">پرتماشاترین عنوان ماه</div>'}`:'<h3>این ماه چیزی دیده نشد</h3>'}
+      <div class="sgrid two"><div><b>${cu(nF)}</b><span>فیلم</span></div><div><b>${cu(nE)}</b><span>قسمت سریال</span></div></div></div>`,
+    `<div class="sp p3 wr"><div class="sk">📚 کتاب‌ها</div><div class="sgrid"><div><b>${cu(pages)}</b><span>صفحه</span></div><div><b>${cu(rd)}</b><span>روز مطالعه</span></div><div><b>${cu(ch)}</b><span>چالش مطالعه</span></div><div><b>${cu(bks.length)}</b><span>کتاب</span></div></div>
+      ${bks.length?`<div class="wr-bk">${bks.slice(0,4).map(b=>`<span style="--hu:${hueOf(b)}">${esc(b)}</span>`).join('')}</div>`:''}</div>`,
+    `<div class="sp p4 wr"><div class="sk">🌟 بهترین روز</div>${best?`<h2>${jlong(best.jdn)}</h2><div class="sbig">${cu(best.score)}<small>امتیاز روز</small></div>${best.event&&!NOEV.test(best.event)?`<p class="sm-w">«${esc(best.event.slice(0,120))}»</p>`:''}${(best.emo||[]).flat().length?`<div class="ecs big">${emoChips([...new Set(best.emo.flat())].slice(0,4))}</div>`:''}`:'<h3>روز ثبت‌شده‌ای نیست</h3>'}</div>`,
+    `<div class="sp p0 wr"><div class="sk">🏅 نشان‌های ماه</div>${earnedM.length?`<div class="wr-bd">${earnedM.slice(0,9).map(b=>`<div><span>${b.ic}</span><small>${esc(b.n)}</small></div>`).join('')}</div>`:'<h3>این ماه نشان تازه‌ای نبود</h3><p class="sm-w">ماه بعد منتظرت هستند ✨</p>'}
+      ${bw?`<div class="sm2">👾 ${fa(bw)} غول هفته شکست خورد</div>`:''}<button class="sbtn tap" onclick="closeStory()">بستن</button></div>`];
+  const el=$('story');
+  el.innerHTML=`<div class="st-in"><div class="st-bars">${panels.map(()=>'<i><b></b></i>').join('')}</div><button class="st-x tap" onclick="closeStory()" aria-label="بستن">✕</button>
+    <div class="st-track" id="stTrack">${panels.join('')}</div><div class="st-nav"><button class="tap" onclick="stGo(stI-1)" aria-label="قبلی">→</button><span id="stN"></span><button class="tap" onclick="stGo(stI+1)" aria-label="بعدی">←</button></div></div>`;
+  el.classList.add('on');document.body.style.overflow='hidden';stI=0;stMark();
+  const tr=$('stTrack');let to;
+  tr.addEventListener('scroll',()=>{clearTimeout(to);to=setTimeout(()=>{const i=Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);if(i!==stI){stI=i;stMark()}},60)},{passive:true});
+  tr.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=tr.getBoundingClientRect(),x=e.clientX-r.left;if(x<r.width*.35)stGo(stI+1);else if(x>r.width*.65)stGo(stI-1)})}
+
+/* ---------- magical living sky ---------- */
+function skyW(h,rise,set){const t=(a,b)=>clamp((h-a)/(b-a),0,1);
+  if(h>=rise-1.2&&h<rise)return{dawn:t(rise-1.2,rise),day:0,dusk:0,st:1-t(rise-1.2,rise)*.8};
+  if(h>=rise&&h<rise+1.3)return{dawn:1,day:t(rise,rise+1.3),dusk:0,st:.2*(1-t(rise,rise+1.3))};
+  if(h>=rise+1.3&&h<set-1.2)return{dawn:0,day:1,dusk:0,st:0};
+  if(h>=set-1.2&&h<set)return{dawn:0,day:1,dusk:t(set-1.2,set),st:.22*t(set-.3,set)};
+  if(h>=set&&h<set+1.3){const k=t(set,set+1.3);return{dawn:0,day:0,dusk:1-k,st:.25+.75*k}}
+  return{dawn:0,day:0,dusk:0,st:1}}
+const _skyTick4=skyTick;
+skyTick=function(){
+  const ph=_skyTick4(),sky=$('sky');if(!sky)return ph;const h=tehHour(),{rise,set}=skyPhase(h),w=skyW(h,rise,set);
+  const g=sky.querySelector('.sky-g');if(g){g.querySelector('.g-night').style.opacity=1;g.querySelector('.g-dawn').style.opacity=w.dawn.toFixed(3);g.querySelector('.g-day').style.opacity=w.day.toFixed(3);g.querySelector('.g-dusk').style.opacity=w.dusk.toFixed(3)}
+  const st=$('skyStars');if(st)st.style.opacity=(w.st*(sky.dataset.wx==='rain'?.15:1)).toFixed(3);
+  sky.dataset.tp=h>=rise-.5&&h<11?'morning':h>=set-.7&&h<set+2.6?'evening':(h>=set+2.6||h<rise-.5)?'night':'day';
+  return ph};
+function sky6Build(){
+  const r=rng(1405),st=$('skyStars');let h='';
+  for(let i=0;i<45;i++){const sp=i%7===3,big=r()<.18;
+    h+=`<i class="${sp?'spk':''}" style="left:${(r()*100).toFixed(1)}%;top:${(r()*88).toFixed(1)}%;--s:${(big?1.9+r()*1.1:.8+r()*1.2).toFixed(1)}px;--o:${(.5+r()*.5).toFixed(2)};--d:${(1.8+r()*4).toFixed(1)}s;--dl:-${(r()*6).toFixed(1)}s;--sd:${(7+r()*8).toFixed(1)}s"></i>`}
+  st.innerHTML=h;
+  let du='';for(let i=0;i<14;i++)du+=`<i style="left:${(r()*100).toFixed(1)}%;bottom:${(8+r()*40).toFixed(0)}%;--s:${(1.6+r()*2.4).toFixed(1)}px;--d:${(11+r()*12).toFixed(1)}s;--dl:-${(r()*20).toFixed(1)}s;--dx:${(r()*40-20).toFixed(0)}px"></i>`;
+  $('skyDust').innerHTML=du;
+  let ff='';for(let i=0;i<12;i++)ff+=`<i style="left:${(4+r()*92).toFixed(1)}%;top:${(42+r()*40).toFixed(0)}%;--d:${(7+r()*8).toFixed(1)}s;--b:${(1.6+r()*2.4).toFixed(1)}s;--dl:-${(r()*8).toFixed(1)}s;--dx:${(r()*50-25).toFixed(0)}px;--dy:${(r()*-26-6).toFixed(0)}px"></i>`;
+  $('skyFly').innerHTML=ff}
+let sky6Wx=null;
+skyClouds=function(wx){
+  if(wx===sky6Wx)return;sky6Wx=wx;
+  const n={clear:2,fair:3,cloudy:5,rain:6}[wx]||3,r=rng(77),f=[],b=[];
+  for(let i=0;i<n;i++){const w=wx==='clear'?80+r()*40:96+r()*90,d=90+r()*70;
+    f.push(`<div class="cloud" style="--y:${(10+r()*(wx==='rain'||wx==='cloudy'?36:38)).toFixed(0)}%;--w:${w.toFixed(0)}px;--o:${(wx==='clear'?.75:.85+r()*.15).toFixed(2)};--d:${d.toFixed(0)}s;--dl:-${(r()*d).toFixed(0)}s">${CLOUD}</div>`)}
+  for(let i=0;i<n+2;i++){const w=46+r()*50,d=200+r()*120;
+    b.push(`<div class="cloud bk" style="--y:${(3+r()*30).toFixed(0)}%;--w:${w.toFixed(0)}px;--o:${(.35+r()*.25).toFixed(2)};--d:${d.toFixed(0)}s;--dl:-${(r()*d).toFixed(0)}s">${CLOUD}</div>`)}
+  $('skyClouds').innerHTML=f.join('');$('skyClouds2').innerHTML=b.join('')};
+
+/* ---------- version stamp + cache busting ---------- */
+function verCheck(){
+  if(location.protocol==='file:'||typeof BUILD==='undefined')return;
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.build||j.build===BUILD)return;const k='dash_reload_'+j.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
+    const u=new URL(location.href);u.searchParams.set('v',j.build);location.replace(u.toString())}).catch(()=>{})}
+const _openProfile2=openProfile;
+openProfile=function(){_openProfile2();$('sheet').insertAdjacentHTML('beforeend',`<div class="ver">نسخه‌ی داشبورد ${fa(typeof BUILD==='undefined'?'dev':BUILD)}</div>`)};
+
+/* ---------- orchestration ---------- */
+const _renderAll4=renderAll;
+renderAll=function(){gmReset();_renderAll4();if(!D)return;
+  for(const f of [renderWork,renderGameSleep]){try{f()}catch(e){console.error(f.name,e)}}};
+const _tab3=tab;
+tab=function(t){_tab3(t);if((ALIAS[t]||t)==='gr'){xpCenter();setTimeout(playUnlocks,450)}};
+(function v6init(){
+  try{sky6Build();sky6Wx=null;skyClouds($('sky').dataset.wx||'fair');skyTick()}catch(e){console.error('sky6',e)}
+  $('badges').addEventListener('click',e=>{const b=e.target.closest('.bd2[data-b]');if(b)openBadge(+b.dataset.b)});
+  $('mdBest').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openTitle(+b.dataset.k)});
+  verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
 })();
 </script>
 </body>
